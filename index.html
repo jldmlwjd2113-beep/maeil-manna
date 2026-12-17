@@ -3375,7 +3375,7 @@ function dgBody(){
   const D=window.DG||[],done=dgDone();const q=dgQ.trim();
   const hit=s=>!q||s.toLowerCase().includes(q.toLowerCase());
   if(dgTab===2){const P=window.DGP||[];return P.map(([g,ps])=>{const f=ps.filter(p=>hit(p.flat(2).join(' ')));return f.length?`<h3 class="dgh">${g} 인물 <small>${f.length}명</small></h3>${f.map(dgPerson).join('')}`:''}).join('')||'<p class="meta2">찾는 인물이 없어요.</p>'}
-  const parts=D.filter(p=>dgTab===0?(p[0]!==8&&p[0]!==10):(p[0]===8||p[0]===10));
+  const parts=D.filter(p=>dgTab===0?(p[0]!==8&&p[0]!==10):(p[0]<=8||p[0]===10));
   const out=parts.map(([n,nm,ls])=>{const f=ls.filter(L=>hit(L.flat(2).join(' ')));if(!f.length)return '';const dn=ls.filter(L=>done.has(L[0])).length;
     return `<section class="dgpart"><h3 class="dgh"><span>제${n}권</span> ${esc(nm)} <small>${dn}/${ls.length}과</small></h3>${f.map(L=>dgLesson(L,done)).join('')}</section>`}).join('');
   return out||'<p class="meta2">찾는 주제가 없어요.</p>';
