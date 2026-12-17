@@ -155,8 +155,8 @@ textarea:focus,input:focus{outline:2px solid color-mix(in srgb,var(--mc) 60%,tra
 .dc.done .r,.dc.done.red .n{color:inherit}
 .dc.done .r{opacity:1}
 .dc.part{box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--mc) 70%,transparent)}
-.dc.note::after{content:"";position:absolute;top:8px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
-.dc.done.note::after{background:currentColor}
+.dc.wn::after{content:"";position:absolute;top:8px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.dc.done.wn::after{background:currentColor}
 .dc.now{outline:2px solid var(--ink);outline-offset:-1px}
 .dc.cur{border-color:var(--mc);border-width:2px}
 @media(min-width:600px){.dc{min-height:96px;padding:8px 10px}.dc .r{font-size:13px}.dc .et{display:block;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--k);font-weight:600}.dc.done .et{color:inherit}.dc.rv .et{font-size:13px}}
@@ -3014,7 +3014,7 @@ function renderMonth(){
   $('#mGrid').innerHTML=blanks+days.map(e=>{
     const ev=evOn(e.key,list),red=e.w===0||ev.some(x=>x.k==='hol'),c=e.items[0],n=nDone(e);
     const rv=ev.find(x=>x.k==='rev');
-    const cls=['dc',red&&'red',rv&&'rv',isDone(e)?'done':n?'part':'',hasNote(e)&&'note',e.i===tIdx&&'now',e.i===sel&&'cur'].filter(Boolean).join(' ');
+    const cls=['dc',red&&'red',rv&&'rv',isDone(e)?'done':n?'part':'',hasNote(e)&&'wn',e.i===tIdx&&'now',e.i===sel&&'cur'].filter(Boolean).join(' ');
     const vis=ev.filter(x=>x.k!=='reg'),main=vis.filter(x=>x.k!=='term');
     const top=rv||main.find(x=>x.k==='camp'||x.k==='hol')||main[0]||vis[0];
     const more=top&&!rv?main.filter(x=>x!==top).length:0;
