@@ -578,28 +578,58 @@ dialog::backdrop{background:rgba(16,12,30,.45);backdrop-filter:blur(3px)}
 .pqc .pqk{font-size:12px;font-weight:800;color:#B08A3E;letter-spacing:.02em}
 .pqc p{font-family:var(--serif);font-size:16px;line-height:1.75;margin:6px 0 4px}
 .pqc cite{font-style:normal;font-size:13px;color:var(--sub);font-weight:700}
-.amc{border-left:4px solid #3E7B5B}
-.amc .amtp{margin:-4px 2px 10px;font-size:13px;font-weight:800;color:#3E7B5B}
-.amtx{margin:0;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,#3E7B5B 7%,var(--card));font-family:var(--serif);font-size:16.5px;line-height:1.8;transition:filter .35s}
-.amtx.hid{filter:blur(7px);user-select:none}
-.amrf{margin:8px 4px 0;text-align:right;font-weight:800;color:#3E7B5B;font-size:14px}
-.amtools{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
-.amtools button{flex:1;min-width:130px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:13.5px;font-weight:700;color:inherit;cursor:pointer}
-.amtools button[aria-pressed=true]{background:#3E7B5B;color:#fff;border-color:#3E7B5B}
-.amside{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.ams{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);font:inherit;color:inherit;cursor:pointer;min-width:0}
-.ams .aml{font-size:11.5px;font-weight:800;color:var(--sub)}
-.ams b{font-size:13.5px}
-.ams .amt{font-size:12.5px;line-height:1.55;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 성구 암송 카드: 깊은 숲빛 + 금빛, 본문 명조 */
+.amc{--g1:#1E4A3B;--g2:#2A6350;--gold:#E9CB85;--cream:#F8F4E8;margin-top:14px;position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:22px 20px 18px;color:var(--cream);background:radial-gradient(120% 90% at 100% 0%,#3E8C70 0%,transparent 55%),linear-gradient(150deg,var(--g1) 0%,var(--g2) 48%,#163a2f 100%);box-shadow:0 18px 32px -24px rgba(22,58,47,.85);animation:liveIn .6s cubic-bezier(.2,.9,.25,1.1) backwards}
+.amc::before{content:"";position:absolute;right:-70px;top:-80px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(233,203,133,.30),transparent 68%);z-index:-1;animation:amGlow 8s ease-in-out infinite alternate}
+.amc::after{content:"\201C";position:absolute;left:8px;top:70px;font:700 130px/1 var(--serif);color:rgba(233,203,133,.13);z-index:-1;pointer-events:none}
+@keyframes amGlow{to{transform:translate(-40px,26px) scale(1.18)}}
+.amhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.amkick{display:inline-flex;align-items:center;gap:8px;margin:0;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.01em}
+.amkick svg{width:21px;height:21px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.amno{font-size:12.5px;font-weight:600;color:rgba(248,244,232,.68);font-variant-numeric:tabular-nums;white-space:nowrap}
+.amno b{font-size:21px;font-weight:800;color:var(--gold);margin-right:2px}
+.ambar{height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin:10px 0 12px;overflow:hidden}
+.ambar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#C49D52,#F3DCA2);box-shadow:0 0 10px rgba(243,220,162,.55);animation:amBar 1.3s .25s cubic-bezier(.2,.9,.25,1) backwards}
+@keyframes amBar{from{width:0}}
+.amtp{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;margin:0 0 14px;font-size:12.5px;font-weight:600;color:rgba(248,244,232,.78)}
+.amchip{padding:4px 11px;border-radius:99px;background:rgba(233,203,133,.15);border:1px solid rgba(233,203,133,.38);color:#F3DCA2;font-weight:800}
+.amv{margin:0;padding:18px 18px 14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.amtx{margin:0;font-family:var(--serif);font-size:17.5px;line-height:1.95;word-break:keep-all;color:#FCF9F0}
+.amtx .w{border-radius:6px;padding:0 1px;transition:filter .35s ease,background-color .3s,color .3s}
+.amtx.hid .w{color:transparent;background:linear-gradient(180deg,rgba(233,203,133,.30),rgba(233,203,133,.18));box-shadow:inset 0 -2px 0 rgba(233,203,133,.35);cursor:pointer;user-select:none;-webkit-user-select:none}
+.amtx.hid .w:hover{background:rgba(233,203,133,.42)}
+.amtx.hid .w.on{color:#FFF4D6;background:rgba(233,203,133,.14);box-shadow:none;animation:amPop .35s cubic-bezier(.2,.9,.25,1.4)}
+@keyframes amPop{40%{scale:1.12}}
+.amrf{margin:10px 0 0;text-align:right;font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--gold)}
+.amrf::before{content:"— "}
+.amhint{margin:9px 0 0;text-align:center;font-size:12px;font-weight:600;color:rgba(248,244,232,.72)}
+.amtools{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.amtools button{flex:1;min-width:128px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);color:var(--cream);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.25,1.4),background-color .25s,color .25s,border-color .25s}
+.amtools button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.amtools button:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.amtools button:active{transform:scale(.95)}
+.amtools button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--g1)}
+.amtools button:focus-visible,.ams:focus-visible{outline:3px solid rgba(233,203,133,.7);outline-offset:2px}
+.amside{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ams{display:flex;flex-direction:column;gap:3px;text-align:left;padding:11px 13px;border-radius:16px;border:1px solid rgba(255,255,255,.11);background:rgba(8,28,22,.22);font:inherit;color:inherit;cursor:pointer;min-width:0;transition:transform .3s cubic-bezier(.2,.9,.25,1.3),background-color .25s}
+.ams:hover{transform:translateY(-2px);background:rgba(8,28,22,.34)}
+.ams.nx{text-align:right}
+.ams .aml{font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:.01em}
+.ams b{font-size:14px;font-weight:700;color:#fff}
+.ams .amt{font-family:var(--serif);font-size:12.5px;line-height:1.6;color:rgba(248,244,232,.72);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ams.open .amt{display:block}
-@media(max-width:420px){.amside{grid-template-columns:1fr}}
-.amall .amh{margin:18px 2px 6px;font-weight:800;color:#3E7B5B;font-size:14px}
-.amall .ami{display:flex;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);margin:6px 0}
-.amall .ami.now{border-color:#3E7B5B;background:color-mix(in srgb,#3E7B5B 8%,var(--card))}
-.amall .amn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:12px;font-weight:800}
-.amall .now .amn{background:#3E7B5B;color:#fff}
-.amall p{margin:4px 0 0;font-size:14px;line-height:1.65}
+@media(max-width:420px){.amside{grid-template-columns:1fr}.ams.nx{text-align:left}}
+@media(prefers-reduced-motion:reduce){.amc,.amc::before,.ambar i{animation:none}}
+.amall .amh{margin:20px 2px 8px;display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;color:#2A6350;font-size:15px}
+.amall .amh::after{content:"";flex:1;height:1px;background:var(--line)}
+.amall .ami{display:flex;gap:11px;padding:12px 13px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin:7px 0;transition:transform .3s cubic-bezier(.2,.9,.25,1.3),border-color .25s}
+.amall .ami:hover{transform:translateX(3px);border-color:color-mix(in srgb,#2A6350 45%,var(--line))}
+.amall .ami.now{border:0;color:#F8F4E8;background:linear-gradient(150deg,#1E4A3B,#2A6350);box-shadow:0 12px 24px -18px rgba(22,58,47,.9)}
+.amall .amn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.amall .now .amn{background:#E9CB85;color:#1E4A3B}
+.amall p{margin:4px 0 0;font-family:var(--serif);font-size:14.5px;line-height:1.7;word-break:keep-all}
 .amall small{color:var(--sub);font-weight:700}
+.amall .now small{color:#E9CB85}
 .gp .pql{list-style:none;padding:0;gap:10px}
 .gp .pql li{padding:14px 16px;border-radius:14px;background:var(--soft)}
 .gp .pql li.on{background:#F6EEDC;outline:2px solid #B08A3E}
@@ -714,7 +744,7 @@ dialog::backdrop{background:rgba(16,12,30,.45);backdrop-filter:blur(3px)}
     <div class="hhday" id="hhDay"></div>
   </article>
   <button class="pqc" id="pqCard" data-act="pq"></button>
-  <section class="card amc" id="amCard"></section>
+  <section class="amc" id="amCard" aria-label="이번 주 성구 암송"></section>
   <section class="card"><h2>오늘의 말씀 <small id="chCount"></small></h2><ul class="reads" id="reads"></ul><p class="donemsg" id="doneMsg"></p><div class="guide" id="todayGuide"></div></section>
   <section class="card" id="todayEvCard" hidden><h2>오늘의 일정</h2><ul class="evl" id="todayEv"></ul></section>
   <section class="card"><h2>묵상 <span class="saved" id="sv"></span></h2>
@@ -3743,18 +3773,21 @@ function openDG(t){
 }
 /* 성구 암송: 매 주일(일요일)마다 다음 구절로 자동으로 넘어감. 기준: 2026-12-20 주일 = 12번째(계 22:18-19). 마지막 다음은 처음으로 */
 const AM_BASE=Date.UTC(2026,11,20),AM_K=11,WK=7*864e5;
+const AM_EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3.2 4.4M6.6 6.6C4.4 8 2.8 10.2 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',AM_SEE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c1-2.5 5-7 10-7s9 4.5 10 7c-1 2.5-5 7-10 7S3 14.5 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',AM_LIST='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>';
 function amIdx(y,mo,d){const t=Date.UTC(y,mo-1,d),sun=t-new Date(t).getUTCDay()*864e5,n=(window.AM||[]).length||1;return {k:((AM_K+Math.round((sun-AM_BASE)/WK))%n+n)%n,sun}}
 const amD=t=>{const a=new Date(t);return [a.getUTCFullYear(),a.getUTCMonth()+1,a.getUTCDate()]};
 function amRange(sun){const [,m1,d1]=amD(sun),[,m2,d2]=amD(sun+6*864e5);return `${m1}월 ${d1}일(주일) ~ ${m2!==m1?m2+'월 ':''}${d2}일`}
 function renderAm(e){
   const A=window.AM,c=$('#amCard');if(!c)return;if(!A||!A.length){c.hidden=true;return}
   const {k,sun}=amIdx(e.y,e.mo,e.d),n=A.length,x=A[k];
-  const side=(i,lb)=>`<button type="button" class="ams" data-act="amsee"><span class="aml">${lb} · ${i+1}번</span><b>${esc(A[i][1])}</b><span class="amt">${esc(A[i][3])}</span></button>`;
-  c.innerHTML=`<h2>이번 주 성구 암송 <small>${k+1} / ${n}</small></h2>
-  <p class="amtp">${esc(x[0])}에 대하여 · ${amRange(sun)}</p>
-  <blockquote class="amtx" id="amTx">${esc(x[3])}</blockquote><p class="amrf">${esc(x[1])}</p>
-  <div class="amtools"><button type="button" data-act="amhide" aria-pressed="false">가리고 외워 보기</button><button type="button" data-act="amlist">전체 ${n}구절 보기</button></div>
-  <div class="amside">${side((k-1+n)%n,'지난주')}${side((k+1)%n,'다음주')}</div>`;
+  const side=(i,lb,nx)=>`<button type="button" class="ams${nx?' nx':''}" data-act="amsee" aria-label="${lb} 암송 구절 펼치기"><span class="aml">${nx?'':'‹ '}${lb} · ${i+1}번${nx?' ›':''}</span><b>${esc(A[i][1])}</b><span class="amt">${esc(A[i][3])}</span></button>`;
+  c.innerHTML=`<div class="amhd"><h2 class="amkick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M12 7v6M9 10h6"/></svg>이번 주 성구 암송</h2><span class="amno"><b>${k+1}</b>/ ${n}</span></div>
+  <div class="ambar" role="progressbar" aria-label="암송 진행" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${k+1}"><i style="width:${((k+1)/n*100).toFixed(1)}%"></i></div>
+  <p class="amtp"><span class="amchip">${esc(x[0])}에 대하여</span><span>${amRange(sun)}</span></p>
+  <figure class="amv"><blockquote class="amtx" id="amTx">${x[3].split(' ').map(w=>`<span class="w" data-act="amw">${esc(w)}</span>`).join(' ')}</blockquote><figcaption class="amrf">${esc(x[1])}</figcaption></figure>
+  <p class="amhint" id="amHint" hidden>가려진 낱말을 누르면 하나씩 보여요</p>
+  <div class="amtools"><button type="button" data-act="amhide" aria-pressed="false">${AM_EYE}가리고 외워 보기</button><button type="button" data-act="amlist">${AM_LIST}전체 ${n}구절 보기</button></div>
+  <div class="amside">${side((k-1+n)%n,'지난주')}${side((k+1)%n,'다음주',1)}</div>`;
 }
 function openAm(){
   gCur=null;const A=window.AM||[],n=A.length,e=plan[sel],{k,sun}=amIdx(e.y,e.mo,e.d);let tp='';
@@ -3836,7 +3869,8 @@ document.addEventListener('click',ev=>{
   else if(a==='med'){openMed()}
   else if(a==='dg'){dgQ='';openDG(+b.dataset.t);$('#gdlg').scrollTop=0}
   else if(a==='dgv'){dgVerse(b)}
-  else if(a==='amhide'){const t=$('#amTx'),on=!t.classList.contains('hid');t.classList.toggle('hid',on);b.setAttribute('aria-pressed',on);b.textContent=on?'본문 다시 보기':'가리고 외워 보기'}
+  else if(a==='amhide'){const t=$('#amTx'),on=!t.classList.contains('hid');t.classList.toggle('hid',on);t.querySelectorAll('.w.on').forEach(w=>w.classList.remove('on'));$('#amHint').hidden=!on;b.setAttribute('aria-pressed',on);b.innerHTML=on?AM_SEE+'본문 다시 보기':AM_EYE+'가리고 외워 보기'}
+  else if(a==='amw'){if(b.parentElement.classList.contains('hid'))b.classList.toggle('on')}
   else if(a==='amsee'){b.classList.toggle('open')}
   else if(a==='amlist'){openAm()}
   else if(a==='qago'){const t=$('#qa'+b.dataset.i);if(t){t.open=true;t.scrollIntoView({behavior:'smooth',block:'center'})}}
