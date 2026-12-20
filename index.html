@@ -340,6 +340,11 @@ dialog::backdrop{background:rgba(16,12,30,.45);backdrop-filter:blur(3px)}
 .bk.now b::after{content:'읽는 중';margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--mc);color:var(--mt)}
 .ghead{font-size:14px;color:var(--sub);margin:0 2px 10px}
 #gdlg{max-height:calc(100dvh - 32px);overflow:auto}
+#gdlg .totopw{position:sticky;bottom:0;height:0;pointer-events:none;z-index:5}
+#gdlg .totop{position:absolute;right:16px;bottom:18px;display:inline-flex;align-items:center;gap:6px;padding:11px 16px 11px 13px;border:0;border-radius:999px;background:#B08A3E;color:#fff;font:inherit;font-size:14px;font-weight:800;box-shadow:0 8px 22px -8px rgba(0,0,0,.55);cursor:pointer;opacity:0;transform:translateY(12px) scale(.9);transition:opacity .2s,transform .2s;pointer-events:none}
+#gdlg .totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#gdlg.scrolled .totop{opacity:1;transform:none;pointer-events:auto}
+#gdlg .totop:active{transform:scale(.94)}
 .gp{padding:24px 22px 26px;display:grid;gap:16px}
 .gp .top2{display:flex;align-items:flex-start;gap:10px}
 .gp .top2 div{flex:1}
@@ -1002,7 +1007,7 @@ main,dialog,.nmsheet{zoom:var(--uz,1)}
   <div class="row"><button class="btn ghost" data-act="import">붙여넣은 백업 적용</button><button class="btn warn" data-act="reset" id="resetBtn">모든 기록 초기화</button></div>
 </div></dialog>
 
-<dialog id="gdlg" aria-label="성경 안내"><div class="gp" id="gBody"></div></dialog>
+<dialog id="gdlg" aria-label="성경 안내"><div class="gp" id="gBody"></div><div class="totopw"><button type="button" class="totop" id="gTop" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>맨 위로</span></button></div></dialog>
 <dialog id="pendlg" class="pend" aria-label="펜으로 쓰기"><div class="penw">
   <div class="penbar"><b id="penT">묵상 손글씨</b>
     <div class="pentools" role="toolbar" aria-label="펜 도구">
@@ -4337,6 +4342,7 @@ function openJW(){
   const d=$('#gdlg');if(!d.open)d.showModal();d.scrollTop=0;
 }
 $('#gdlg').addEventListener('click',e=>{if(e.target.id==='gdlg')e.target.close()});
+{const d=$('#gdlg');d.addEventListener('scroll',()=>d.classList.toggle('scrolled',d.scrollTop>500),{passive:true});d.addEventListener('close',()=>d.classList.remove('scrolled'));$('#gTop').addEventListener('click',e=>{e.stopPropagation();d.scrollTo({top:0,behavior:'smooth'})})}
 
 /* 공통 */
 function renderHeader(){$('#streak').textContent=streaks().cur+'일'}
