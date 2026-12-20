@@ -325,6 +325,8 @@ dialog::backdrop{background:rgba(16,12,30,.45);backdrop-filter:blur(3px)}
 .gchip svg{width:16px;height:16px;color:var(--mc)}
 .medcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:20px;border-radius:24px;background:var(--mc);color:var(--mt);margin-bottom:14px}
 .medcard b{display:block;font-size:19px;font-weight:800;margin-bottom:4px}
+.jecard>div{flex:1;min-width:0}
+.jecard b{white-space:nowrap;letter-spacing:-.3px;overflow:hidden}
 .medcard span{font-size:14px;opacity:.85;line-height:1.5}
 .medcard .ico{width:30px;height:30px;flex:none;margin-left:auto}
 .seg2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -928,10 +930,10 @@ main,dialog,.nmsheet{zoom:var(--uz,1)}
 
 <!-- 성경 -->
 <section id="v-bible" class="view">
-  <button class="medcard pancard" data-act="pan" data-t="all"><div><b>성경 파노라마</b><span>한눈에 꿰뚫는 성경 총정리 · 시대순으로 보는 구약과 신약</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <button class="medcard" data-act="hh" style="background:#2F5E8F;color:#fff"><div><b>하나님과 함께하는 하루</b><span>아침에 시작하고 · 낮에 지내고 · 저녁에 마치는 법 (매튜 헨리)</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-  <button class="medcard" data-act="je" style="background:#7A5A22;color:#fff"><div><b>조나단 에드워즈의 70가지 결심문</b><span>하나님의 영광을 위해 살기로 한 70가지 다짐 · 오늘의 결심</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <button class="medcard" data-act="med"><div><b>성경묵상방법</b><span>관찰 · 해석 · 적용, 신앙일기 쓰는 법</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="medcard jecard" data-act="je" style="background:#7A5A22;color:#fff"><div><b>조나단 에드워즈의 70가지 결심문</b><span>하나님의 영광을 위해 살기로 한 70가지 다짐 · 오늘의 결심</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="medcard pancard" data-act="pan" data-t="all"><div><b>성경 파노라마</b><span>한눈에 꿰뚫는 성경 총정리 · 시대순으로 보는 구약과 신약</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <button class="medcard dgcard" data-act="dg" data-t="2"><div><b>인물별 · 주제별 · 교리별 성경연구</b><span>인물별 52주 · 주제별 100과 · 교리별 52과</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <div class="seg seg2" role="tablist"><button role="tab" id="tOT" data-act="testa" data-s="0" aria-selected="true">구약 39권</button><button role="tab" id="tNT" data-act="testa" data-s="1" aria-selected="false">신약 27권</button></div>
   <p class="ghead">성경아카데미 내용을 권별로 한 쪽에 정리했어요. 책을 누르면 핵심을 볼 수 있어요.</p>
@@ -3961,7 +3963,9 @@ const chN=b=>(window.G&&G[b]&&G[b].ch&&G[b].ch.length)||0;
 /* 앱 전체 글씨 크기: 화면 전체를 함께 확대해서 배치가 흐트러지지 않게 함 */
 const UZ=[1,1.1,1.2,1.3,1.4],UZ_N=['작게','보통','크게','더 크게','최대'];
 const uzGet=()=>{try{const s=localStorage.getItem('manna2027.uz'),v=+s;return s!==null&&v>=0&&v<=4?v:1}catch(e){return 1}};
-function uzApply(v){document.documentElement.style.setProperty('--uz',UZ[v]);document.querySelectorAll('[data-act=uz]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))}
+function uzApply(v){document.documentElement.style.setProperty('--uz',UZ[v]);document.querySelectorAll('[data-act=uz]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));fitOneLine()}
+function fitOneLine(){requestAnimationFrame(()=>document.querySelectorAll('.jecard b').forEach(b=>{if(!b.clientWidth)return;b.style.fontSize='';let fs=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>b.clientWidth&&fs>11){fs-=.5;b.style.fontSize=fs+'px'}}))}
+addEventListener('resize',fitOneLine);addEventListener('load',()=>{fitOneLine();if(window.ResizeObserver){const ro=new ResizeObserver(fitOneLine);document.querySelectorAll('.jecard>div').forEach(d=>ro.observe(d))}})
 function uzSet(v){try{localStorage.setItem('manna2027.uz',v)}catch(e){}uzApply(v)}
 uzApply(uzGet());
 const RCS_N=['작게','보통','크게','아주 크게'];
