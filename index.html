@@ -752,6 +752,16 @@ main,dialog,.nmsheet{zoom:var(--uz,1)}
 .gp .chs ol{list-style:none;padding:0;gap:0}
 .gp .chs li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
 .gp .chs li b{display:inline-block;min-width:3.2em;color:#17694B;background:#E3F3EC;border-radius:6px;padding:0 6px;margin-right:6px;text-align:center;font-size:13px}
+.gp .jetd{padding:16px 18px;border-radius:18px;background:#F6EEDC;color:#5A4318;border-left:4px solid #B08A3E}
+.gp .jetd .kick{color:#8A6A2A}.gp .jetd p{margin:6px 0 0;font-size:17px;line-height:1.65}
+.gp .jel{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.gp .jel li{display:grid;grid-template-columns:2.6em 1fr auto;gap:10px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.gp .jel .jn{font-family:var(--serif);font-weight:800;font-size:20px;color:#B08A3E;text-align:center}
+.gp .jel b{display:block;font-size:16px;margin-bottom:3px;color:var(--ink)}
+.gp .jel p{margin:0;font-size:15.5px;line-height:1.7}
+.gp .jel .jok{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);font-size:16px;color:#B08A3E;background:var(--card)}
+.gp .jel li.ok .jok{background:#B08A3E;border-color:#B08A3E;color:#fff}
+.gp .jel li.ok p{opacity:.75}
 .gp .hhtabs{display:flex;gap:8px;flex-wrap:wrap}
 .gp .hhtabs button{flex:1;min-width:110px;text-align:center;padding:10px 8px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px;color:inherit;text-decoration:none}
 .gp .hh{display:grid;gap:12px;padding-top:16px;border-top:1px solid var(--line);scroll-margin-top:12px}
@@ -920,8 +930,9 @@ main,dialog,.nmsheet{zoom:var(--uz,1)}
 <section id="v-bible" class="view">
   <button class="medcard pancard" data-act="pan" data-t="all"><div><b>성경 파노라마</b><span>한눈에 꿰뚫는 성경 총정리 · 시대순으로 보는 구약과 신약</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <button class="medcard" data-act="hh" style="background:#2F5E8F;color:#fff"><div><b>하나님과 함께하는 하루</b><span>아침에 시작하고 · 낮에 지내고 · 저녁에 마치는 법 (매튜 헨리)</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="medcard" data-act="je" style="background:#7A5A22;color:#fff"><div><b>조나단 에드워즈의 70가지 결심문</b><span>하나님의 영광을 위해 살기로 한 70가지 다짐 · 오늘의 결심</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <button class="medcard" data-act="med"><div><b>성경묵상방법</b><span>관찰 · 해석 · 적용, 신앙일기 쓰는 법</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-  <button class="medcard dgcard" data-act="dg" data-t="2"><div><b>인물별 · 주제별 · 교리별 성경연구</b><span>성경 인물 39명 · 주제별 100과 · 교리별 52과</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="medcard dgcard" data-act="dg" data-t="2"><div><b>인물별 · 주제별 · 교리별 성경연구</b><span>인물별 52주 · 주제별 100과 · 교리별 52과</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <div class="seg seg2" role="tablist"><button role="tab" id="tOT" data-act="testa" data-s="0" aria-selected="true">구약 39권</button><button role="tab" id="tNT" data-act="testa" data-s="1" aria-selected="false">신약 27권</button></div>
   <p class="ghead">성경아카데미 내용을 권별로 한 쪽에 정리했어요. 책을 누르면 핵심을 볼 수 있어요.</p>
   <div class="bgrid" id="bGrid"></div>
@@ -1793,6 +1804,84 @@ window.DGPW=[
 [52,'예수 그리스도','성경의 모든 인물이 가리키는 중심으로, 사람이 되신 하나님의 아들이며 우리의 구원자요 다시 오실 왕이십니다.',[['이름의 뜻','예수는 “여호와는 구원”, 그리스도는 “기름 부음 받은 자”라는 뜻입니다.'],['말씀이 육신이 되심','태초에 계신 말씀이 처녀에게서 나셔서 우리 가운데 거하셨습니다.'],['죄 없는 삶','모든 일에 시험을 받으셨으나 죄는 없으셨습니다.'],['십자가','우리 죄를 위해 대신 죽으시고 다 이루셨습니다.'],['부활과 승천','사흘 만에 살아나 하늘에 오르시고 하나님 우편에 계십니다.'],['다시 오실 왕','약속대로 다시 오셔서 만물을 새롭게 하십니다.']],['요 1:1-14','히 4:15','사 53:5','요 19:30','고전 15:3-4','행 1:11','계 22:20'],'지금까지 공부한 인물들 속에서 예수 그리스도를 어떻게 발견했나요?']
 ]]
 ];
+
+/* 조나단 에드워즈의 70가지 결심문 (1722–1723, 퍼블릭 도메인 원문)
+   — 원문의 뜻을 따라 우리말로 새로 옮겨 다듬음. [짧은 제목, 결심] */
+window.JE={
+pre:'나는 하나님의 도우심 없이는 아무것도 할 수 없음을 압니다. 그러므로 이 결심들이 하나님의 뜻에 맞는 한, 그리스도를 위하여 은혜로 지킬 수 있게 해 주시기를 겸손히 구합니다.',
+rule:'이 결심문을 일주일에 한 번씩 꼭 다시 읽을 것.',
+r:[
+['하나님의 영광','하나님의 영광과 나의 참된 유익과 기쁨에 가장 도움이 되는 일이라면, 지금이든 먼 훗날이든 시간을 따지지 않고 평생 그 일을 하겠다. 내 의무와 모든 사람의 유익에 가장 좋은 일이라면 어떤 어려움이 아무리 많고 커도 하겠다.'],
+['더 나은 방법','앞의 결심을 더 잘 지킬 수 있는 새로운 방법과 길을 끊임없이 찾겠다.'],
+['넘어졌을 때','혹시 내가 넘어지고 무디어져 이 결심들 가운데 무엇을 지키지 못했다면, 정신이 들었을 때 기억나는 모든 것을 회개하겠다.'],
+['영광이 되지 않는 일','영혼에 관한 일이든 몸에 관한 일이든, 크든 작든, 하나님의 영광에 이르지 않는 일은 하지 않겠다. 피할 수 있다면 그런 일을 그대로 두지도 않겠다.'],
+['시간','한순간의 시간도 헛되이 잃지 않고, 할 수 있는 가장 유익한 방법으로 쓰겠다.'],
+['힘껏 살기','살아 있는 동안 온 힘을 다해 살겠다.'],
+['마지막 시간','내 생애의 마지막 시간이라면 하기 두려울 일은 결코 하지 않겠다.'],
+['남의 허물 앞에서','말과 행동에서 마치 나보다 악한 사람이 없는 것처럼, 나도 남과 똑같은 죄와 허물을 지은 사람처럼 처신하겠다. 다른 사람의 잘못을 볼 때는 그것을 오직 내 죄를 부끄러워하고 하나님께 고백하는 기회로 삼겠다.'],
+['죽음을 생각함','무슨 일에서든 나의 죽음과 죽음 뒤에 있을 일을 자주 깊이 생각하겠다.'],
+['고통 중에','고통을 느낄 때 순교자들의 고난과 지옥의 고통을 생각하겠다.'],
+['말씀의 궁금증','성경 진리 가운데 풀어야 할 문제가 떠오르면, 사정이 허락하는 한 곧바로 그것을 풀기 위해 힘쓰겠다.'],
+['교만의 기쁨','어떤 것을 즐기는 이유가 교만이나 허영을 채우기 위해서라면 즉시 그것을 버리겠다.'],
+['도울 사람','사랑과 나눔이 꼭 필요한 사람을 찾으려고 늘 애쓰겠다.'],
+['복수하지 않기','복수하려는 마음으로는 어떤 일도 하지 않겠다.'],
+['작은 분노도','이성이 없는 짐승 같은 것들에게조차 조금의 화도 품지 않겠다.'],
+['험담하지 않기','참된 유익을 위한 경우가 아니면, 누구의 명예든 조금이라도 깎아내리는 나쁜 말을 하지 않겠다.'],
+['죽을 때의 바람','죽음을 맞을 때 “그렇게 살았더라면” 하고 바랄 그 모습대로 지금 살겠다.'],
+['가장 맑은 때처럼','가장 경건하고 복음과 천국이 가장 또렷하게 보일 때 옳다고 여기는 그대로 언제나 살겠다.'],
+['마지막 나팔','한 시간 안에 마지막 나팔 소리를 듣게 된다면 하기 두려울 일은 결코 하지 않겠다.'],
+['절제','먹고 마시는 일에 가장 엄격한 절제를 지키겠다.'],
+['남에게서 싫은 것','다른 사람이 하는 것을 보고 내가 업신여기거나 낮추어 볼 만한 일이라면 나도 결코 하지 않겠다.'],
+['천국의 복','내가 낼 수 있는 모든 힘과 열심과 간절함을 다해, 천국에서 누릴 복을 할 수 있는 한 많이 얻도록 애쓰겠다.'],
+['동기 살피기','하나님의 영광을 위한 것 같지 않아 보이는 행동을 자주 골라 그 처음 의도와 목적을 따져 보겠다. 하나님의 영광을 위한 것이 아니라면 넷째 결심을 어긴 것으로 여기겠다.'],
+['잘못의 뿌리','뚜렷하게 잘못한 일이 있으면 그 원인을 끝까지 찾아내겠다. 그리고 다시 그러지 않도록 조심하며 그 원인과 온 힘으로 싸우겠다.'],
+['하나님의 사랑을 의심케 하는 것','내 안에서 하나님의 사랑을 조금이라도 의심하게 만드는 것이 무엇인지 꾸준히 살피고, 모든 힘을 다해 그것과 싸우겠다.'],
+['확신을 흐리는 것','구원의 확신을 약하게 만드는 것을 발견하면 버리겠다.'],
+['게을리하지 않기','하나님의 영광을 위한 경우가 아니면 무엇이든 일부러 빠뜨리지 않고, 내가 빠뜨린 일들을 자주 점검하겠다.'],
+['성경 공부','성경을 꾸준히, 한결같이, 자주 공부하여 그 지식이 자라는 것을 스스로 분명히 느끼겠다.'],
+['참된 기도','하나님이 들어주시리라 기대할 수 없는 것은 기도로 여기지 않고, 받아 주시리라 바랄 수 없는 것은 죄의 고백으로 여기지 않겠다.'],
+['매주 자라기','매주 지난주보다 신앙이 한 걸음 더 높아지고 은혜를 더 실천하도록 힘껏 애쓰겠다.'],
+['남을 비판하는 말','그리스도인의 명예와 사람에 대한 사랑, 가장 낮은 겸손과 내 허물에 대한 자각, 그리고 황금률에 온전히 맞지 않는 한 누구를 거스르는 말도 하지 않겠다. 그런 말을 했다면 이 기준에 엄격히 비추어 보겠다.'],
+['충성','“충성된 자를 누가 만날 수 있으랴”(잠 20:6)는 말씀이 내게 해당하지 않도록, 맡은 일에 철저하고 확고하게 충성하겠다.'],
+['화평','다른 면에서 지나친 손해가 없다면 언제나 화평을 이루고 지키고 넓히는 일을 하겠다.'],
+['참말','무엇을 이야기할 때는 꾸밈없고 순수한 사실만 말하겠다.'],
+['마음이 흔들릴 때','내가 의무를 다했는지 의심되어 마음의 평안이 흔들리면, 그 일과 그 의문이 어떻게 풀렸는지를 적어 두겠다.'],
+['나쁘게 말하지 않기','특별히 선한 이유가 있는 경우가 아니면 누구에 대해서도 나쁘게 말하지 않겠다.'],
+['하루의 점검','매일 밤 잠자리에 들기 전, 어디서 게을렀는지, 무슨 죄를 지었는지, 어디서 나를 부인했는지 물어보겠다. 매주, 매달, 매년의 끝에도 그렇게 하겠다.'],
+['주일의 말','주일에는 우스갯소리나 경박한 말을 하지 않겠다.'],
+['옳은지 의심되는 일','옳은지 그른지 크게 의심되는 일은, 나중에 따져 보겠다는 생각으로 먼저 하지 않겠다. 다만 그 일을 하지 않는 것도 똑같이 옳은지 의심될 때는 예외로 하겠다.'],
+['먹고 마심의 점검','매일 밤 잠들기 전, 먹고 마시는 일에서 할 수 있는 가장 좋은 길로 행했는지 물어보겠다.'],
+['더 잘할 수 있었던 것','매일, 매주, 매달, 매년의 끝에 어떤 점에서 더 잘할 수 있었는지 스스로 물어보겠다.'],
+['헌신을 새롭게','세례 때 드렸고 교회에 들어올 때 다시 엄숙히 드린 하나님께 대한 헌신을 자주 새롭게 하겠다. 오늘도 엄숙히 새롭게 드린다.'],
+['내 것이 아님','지금부터 죽는 날까지 내가 나의 것인 양 살지 않고, 전적으로 하나님의 것으로 살겠다.'],
+['신앙의 목적','신앙의 목적 외에 다른 어떤 목적도 내 행동에 영향을 주지 않게 하고, 어떤 작은 일도 신앙의 목적이 이끄는 대로만 하겠다.'],
+['감정의 주인','신앙에 도움이 되지 않는 즐거움이나 괴로움, 기쁨이나 슬픔, 어떤 감정도 조금이라도 품지 않겠다.'],
+['부모님','아버지와 어머니께 조금도 짜증스러운 마음을 품지 않고, 말이나 눈빛으로도 내색하지 않겠다. 가족 누구에게나 그렇게 조심하겠다.'],
+['좋은 성품','선하고 너그럽고 온유하며, 조용하고 화평하며, 자족하고 긍휼히 여기며, 겸손하고 순종하며, 부지런하고 인내하며 절제하고 용서하는 성품에 맞지 않는 것은 무엇이든 힘써 버리겠다. 그리고 매주 그렇게 했는지 엄격히 살피겠다.'],
+['영혼의 상태','내가 참으로 그리스도께 속했는지 가장 정밀하고 부지런하게 내 영혼의 상태를 끊임없이 살펴서, 죽을 때 이 일을 소홀히 한 것을 후회하지 않게 하겠다.'],
+['할 수 있는 한','내가 막을 수 있는 한 그런 일은 결코 없게 하겠다.'],
+['내세의 눈으로','저 세상에 들어갔을 때 가장 좋고 가장 지혜로웠다고 판단할 그 길대로 지금 행하겠다.'],
+['마지막 날의 후회','마지막 날에 “그렇게 했더라면” 하고 후회하지 않도록, 그때 바랄 그대로 모든 면에서 행하겠다.'],
+['노인들의 말','노인들이 인생을 다시 산다면 이렇게 살겠다고 말하는 것을 자주 듣는다. 내가 늙었을 때 “그렇게 했더라면” 하고 바랄 그대로 지금 살겠다.'],
+['주께 맡기기','마음이 가장 맑고 기쁠 때마다 그 기회를 살려 내 영혼을 주 예수 그리스도께 던지고 맡기며, 그분을 믿고 의지하고 온전히 드리겠다. 그리하여 나의 구속자를 아는 확신을 얻겠다.'],
+['칭찬받을 일','누군가에 대한 칭찬을 들을 때 그것이 나에게도 칭찬받을 일이라면 본받으려고 힘쓰겠다.'],
+['천국과 지옥을 본 사람처럼','이미 천국의 복과 지옥의 고통을 보고 온 사람처럼 힘껏 행하겠다.'],
+['포기하지 않는 싸움','아무리 실패하더라도 내 안의 부패와 싸우는 일을 결코 포기하거나 늦추지 않겠다.'],
+['불행이 두려울 때','불행과 역경이 두려울 때는 내가 의무를 다했는지 살피고 다하기로 결심하겠다. 그 다음은 하나님의 섭리가 정하시는 대로 맡기고, 오직 내 의무와 내 죄에만 마음을 쓰겠다.'],
+['대화의 얼굴','대화할 때 싫증 내거나 짜증 내거나 화난 기색을 보이지 않고, 사랑과 기쁨과 친절을 나타내겠다.'],
+['화가 날 때','성내고 싶은 마음이 가장 크게 일어날 때 가장 힘써 너그럽게 행하겠다. 다른 면에서 손해가 될 것 같아도 그때만큼은 온유함을 나타내겠다.'],
+['감정이 흐트러질 때','마음이 조금이라도 흐트러지거나 속에 불편함이 일어나거나 겉으로 어긋나게 드러나면 가장 엄격하게 나 자신을 살피겠다.'],
+['나태','핑계가 무엇이든, 신앙에 온전히 집중하지 못하게 마음을 풀어지게 하는 나태에 빠지지 않겠다.'],
+['주께 하듯','의무로만 일하지 않고, 에베소서 6:6-8 말씀대로 기쁘고 자원하는 마음으로 사람에게 하듯 하지 않고 주께 하듯 하겠다. 누구든지 선을 행하면 주께 그대로 받을 줄 알겠다.'],
+['온전한 그리스도인','어느 시대에 온전한 그리스도인이 단 한 사람만 있다고 해도, 내가 그 한 사람이 되려고 온 힘을 다하는 것처럼 살겠다.'],
+['말할 수 없는 탄식','사도 바울이 말한 “말할 수 없는 탄식”(롬 8:26)과 시편 기자의 “주의 규례를 항상 사모함”(시 119:20)이 내 안에 있다면 힘껏 키우고, 간절히 구하는 일을 지치지 않고 이어 가겠다.'],
+['마음을 열어 놓기','평생 힘써, 내 모든 죄와 시험과 어려움, 슬픔과 두려움, 소망과 소원을 숨김없이 하나님께 아뢰며 내 영혼을 하나님 앞에 활짝 열어 놓겠다.'],
+['친절한 태도','의무상 달리 해야 할 때가 아니면 어디서 누구와 있든 늘 부드럽고 친절한 얼굴과 말과 행동을 지키겠다.'],
+['고난 뒤에','고난을 겪은 뒤에는 그 일로 내가 무엇이 나아졌는지, 무엇을 얻었는지, 무엇을 얻을 수 있었는지 물어보겠다.'],
+['솔직한 고백','내 안에서 발견되는 약함이나 죄를 스스로 솔직히 인정하겠다. 신앙에 관한 것이라면 모두 하나님께 고백하고 필요한 도움을 구하겠다.'],
+['본받을 일','다른 사람이 하는 것을 보고 나도 그렇게 했더라면 하고 바라게 되는 일을 언제나 하겠다.'],
+['선한 말','내가 하는 모든 말에 남을 위하는 선한 마음이 담기게 하겠다.']
+]};
 
 /* 본문 속 인물·지역 사전 (앱 자체 정리). p: 인물 {이름:[설명,[관련책]]}, g: 지역 {이름:[설명,[관련책]]} */
 window.NM={
@@ -4260,6 +4349,17 @@ function openHH(t){
   const d=$('#gdlg');if(!d.open)d.showModal();
   if(t!=null)requestAnimationFrame(()=>$('#hh'+t).scrollIntoView({block:'start'}));else d.scrollTop=0;
 }
+const JEK='mm-je';function jeDone(){try{return new Set(JSON.parse(localStorage.getItem(JEK)||'[]'))}catch(e){return new Set()}}
+function openJE(){
+  gCur=null;const J=window.JE;if(!J)return;const done=jeDone(),doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5),ti=(doy-1)%J.r.length,[tt,tx]=J.r[ti];
+  $('#gBody').innerHTML=`<div class="top2"><div><p class="kick">조나단 에드워즈 · 1722–1723</p><h2>70가지 결심문</h2></div><button class="ib" data-act="gclose" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="theme">${esc(J.pre)}</p>
+  <div class="jetd"><p class="kick">오늘의 결심 · ${ti+1}번</p><p><b>${esc(tt)}</b> — ${esc(tx)}</p></div>
+  <p class="meta2">${esc(J.rule)} 마음에 새긴 결심은 오른쪽 동그라미를 눌러 표시하세요. <b id="jeCnt">${done.size}/${J.r.length}</b></p>
+  <ol class="jel">${J.r.map(([t,x],i)=>`<li class="${done.has(i+1)?'ok':''}"><span class="jn">${i+1}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div><button class="jok" data-act="jeok" data-i="${i+1}" aria-label="${i+1}번 결심 표시" aria-pressed="${done.has(i+1)}">✓</button></li>`).join('')}</ol>
+  <p class="src">출처: 조나단 에드워즈, 『결심문』(Resolutions, 1722–1723) · 원문의 뜻을 따라 우리말로 다듬음</p>`;
+  const d=$('#gdlg');if(!d.open)d.showModal();d.scrollTop=0;
+}
 $('#gdlg').addEventListener('click',e=>{if(e.target.id==='gdlg')e.target.close()});
 
 /* 공통 */
@@ -4362,6 +4462,8 @@ document.addEventListener('click',ev=>{
   else if(a==='dgok'){const s=dgDone(),n=/^[dp]/.test(b.dataset.no)?b.dataset.no:+b.dataset.no;s.has(n)?s.delete(n):s.add(n);localStorage.setItem(DGK,JSON.stringify([...s]));const ok=s.has(n);b.classList.toggle('ok',ok);b.textContent=ok?'✓ 공부했어요':'공부 완료 표시';const dn=b.closest('details').querySelector('.dno');dn&&dn.classList.toggle('ok',ok)}
   else if(a==='pan'){openPan(b.dataset.t)}else if(a==='read'){openRead(b.dataset.b,+b.dataset.c)}else if(a==='rmark'){toggleRead(b.dataset.b,+b.dataset.c)}else if(a==='rless'){readLess(b.dataset.b,+b.dataset.c)}else if(a==='rcs'){rcsStep(+b.dataset.d)}else if(a==='vsel'){vSel(b)}else if(a==='hl'){vHl(b.dataset.k)}else if(a==='wv'){vWave()}else if(a==='hlx'){vClear()}else if(a==='vcopy'){vCopy()}else if(a==='paulgo'){const t=b.closest('details').querySelectorAll('.paulm')[+b.dataset.i];if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='pq'){openPQ(+b.dataset.t)}
+  else if(a==='je'){openJE()}
+  else if(a==='jeok'){const s=jeDone(),i=+b.dataset.i;s.has(i)?s.delete(i):s.add(i);localStorage.setItem(JEK,JSON.stringify([...s]));const li=b.closest('li');li.classList.toggle('ok',s.has(i));b.setAttribute('aria-pressed',s.has(i));$('#jeCnt').textContent=`${s.size}/${window.JE.r.length}`}
   else if(a==='hh'){openHH(b.dataset.t!=null?+b.dataset.t:null)}
   else if(a==='hhgo'){$('#hh'+b.dataset.t).scrollIntoView({block:'start',behavior:'smooth'})}
   else if(a==='gclose'){$('#gdlg').close()}
