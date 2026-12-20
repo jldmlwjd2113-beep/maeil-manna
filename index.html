@@ -327,7 +327,8 @@ dialog::backdrop{background:rgba(16,12,30,.45);backdrop-filter:blur(3px)}
 .medcard b{display:block;font-size:19px;font-weight:800;margin-bottom:4px}
 .jecard>div{flex:1;min-width:0}
 .jecard b{white-space:nowrap;letter-spacing:-.3px;overflow:hidden}
-.medcard span{font-size:14px;opacity:.85;line-height:1.5}
+.medcard span{display:block;font-size:14px;opacity:.85;line-height:1.55;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+.medcard span .mby{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.18);font-style:normal;font-size:12.5px;font-weight:700;vertical-align:1px}
 .medcard .ico{width:30px;height:30px;flex:none;margin-left:auto}
 .seg2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -937,12 +938,12 @@ main,dialog,.nmsheet{zoom:var(--uz,1)}
 
 <!-- 성경 -->
 <section id="v-bible" class="view">
-  <button class="medcard" data-act="hh" style="background:#2F5E8F;color:#fff"><div><b>하나님과 함께하는 하루</b><span>아침에 시작하고 · 낮에 지내고 · 저녁에 마치는 법 (매튜 헨리)</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-  <button class="medcard" data-act="med"><div><b>성경묵상방법</b><span>관찰 · 해석 · 적용, 신앙일기 쓰는 법</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-  <button class="medcard jecard" data-act="je" style="background:#7A5A22;color:#fff"><div><b>조나단 에드워즈의 70가지 결심문</b><span>하나님의 영광을 위해 살기로 한 70가지 다짐 · 오늘의 결심</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-  <button class="medcard jecard" data-act="jw" style="background:#2F6359;color:#fff"><div><b>존 웨슬리의 22가지 자기 성찰 질문</b><span>날마다 나를 돌아보는 22가지 질문 · 오늘의 질문</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-  <button class="medcard pancard" data-act="pan" data-t="all"><div><b>성경 파노라마</b><span>한눈에 꿰뚫는 성경 총정리 · 시대순으로 보는 구약과 신약</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-  <button class="medcard dgcard" data-act="dg" data-t="2"><div><b>인물별 · 주제별 · 교리별 성경연구</b><span>인물별 52주 · 주제별 100과 · 교리별 52과</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="medcard" data-act="hh" style="background:#2F5E8F;color:#fff"><div><b>하나님과 함께하는 하루</b><span>아침에 시작하고&nbsp;· 낮에 지내고&nbsp;· 저녁에&nbsp;마치는&nbsp;법 <em class="mby">매튜&nbsp;헨리</em></span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="medcard" data-act="med"><div><b>성경묵상방법</b><span>관찰&nbsp;· 해석&nbsp;· 적용, 신앙일기&nbsp;쓰는&nbsp;법</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="medcard jecard" data-act="je" style="background:#7A5A22;color:#fff"><div><b>조나단 에드워즈의 70가지 결심문</b><span>하나님의 영광을 위해 살기로 한 70가지&nbsp;다짐&nbsp;· 오늘의&nbsp;결심</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="medcard jecard" data-act="jw" style="background:#2F6359;color:#fff"><div><b>존 웨슬리의 22가지 자기 성찰 질문</b><span>날마다 나를 돌아보는 22가지&nbsp;질문&nbsp;· 오늘의&nbsp;질문</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="medcard pancard" data-act="pan" data-t="all"><div><b>성경 파노라마</b><span>한눈에 꿰뚫는 성경&nbsp;총정리&nbsp;· 시대순으로 보는 구약과&nbsp;신약</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="medcard dgcard" data-act="dg" data-t="2"><div><b>인물별 · 주제별 · 교리별 성경연구</b><span>인물별&nbsp;52주&nbsp;· 주제별&nbsp;100과&nbsp;· 교리별&nbsp;52과</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <div class="seg seg2" role="tablist"><button role="tab" id="tOT" data-act="testa" data-s="0" aria-selected="true">구약 39권</button><button role="tab" id="tNT" data-act="testa" data-s="1" aria-selected="false">신약 27권</button></div>
   <p class="ghead">성경아카데미 내용을 권별로 한 쪽에 정리했어요. 책을 누르면 핵심을 볼 수 있어요.</p>
   <div class="bgrid" id="bGrid"></div>
