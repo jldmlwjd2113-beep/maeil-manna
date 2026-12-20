@@ -4119,7 +4119,7 @@ function panHTML(k){
   <div class="phero ${k}"><p class="pk">${k==='ot'?'이스라엘 역사의 산과 골짜기':'복음이 퍼져 간 흐름'}</p>${g}${lb}</div>
   <div><h3>성경의 맥</h3><div class="pspine">${P.spine.map((t,i)=>`<span>${esc(t)}</span>`).join('<i>›</i>')}</div></div>
   <div><h3>중심 기둥</h3><div class="pcols">${P.pillars.map(([a,b2,c])=>`<div class="pcol"><div class="cap"></div><div class="shaft"><b>${esc(a)}</b><span>${esc(b2)}</span></div><small>${esc(c)}</small></div>`).join('')}</div></div>
-  <div><h3>핵심 골격 <small class="kv">${k==='ot'?'39권':'27권'}</small></h3><div class="pshelf">${P.shelf.map(([nm,c,bs])=>`<div class="pgrp" style="--c:${c}"><p>${esc(nm)} <small>${bs.length}권</small></p><div class="bks">${bs.map((b,j)=>`<button class="bk" data-act="book" data-b="${b}" style="height:${(BOOK[b]||b).length*15+24+((j*7)%3)*4}px">${esc(BOOK[b]||b)}</button>`).join('')}</div></div>`).join('')}</div></div>
+  <div><h3>핵심 골격 <small class="kv">${k==='ot'?'39권':'27권'}</small></h3><div class="pshelf">${P.shelf.map(([nm,c,bs])=>`<div class="pgrp" style="--c:${c}"><p>${esc(nm)} <small>${bs.length}권</small></p><div class="bks">${bs.map((b,j)=>`<button class="bk" data-act="book" data-b="${b}" style="height:132px">${esc(BOOK[b]||b)}</button>`).join('')}</div></div>`).join('')}</div></div>
   <div><h3>시대별 흐름</h3><div class="ptl">${P.eras.map((e,i)=>`<section class="era" style="--c:${e.c}">
     <div class="eh"><span class="no">${i+1}</span><div><b>${esc(e.t)}</b><small>${esc(e.d)} · ${esc(e.r)}</small></div></div>
     ${e.m?mapSVG(e.m,k+i):""}
