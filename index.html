@@ -403,7 +403,10 @@ dialog::backdrop{background:rgba(16,12,30,.45);backdrop-filter:blur(3px)}
 .rtot{padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin:0 0 12px}
 .rtot b{color:var(--ink,#2A2118);font-size:14.5px}.rtot span{margin-left:auto;font-weight:700;color:#2E8B4A}
 .bk .bkp{font-style:normal;font-size:11.5px;font-weight:800;color:#2E8B4A;margin-top:auto}
-.bk.full{border-color:#7DBB8A;background:linear-gradient(var(--card),#F1F9F2)}
+.bk.full{--fc:var(--x1,#2E8B4A);border-color:color-mix(in srgb,var(--fc) 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--fc) 24%,var(--card)) 0%,color-mix(in srgb,var(--fc) 9%,var(--card)) 70%);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent)}
+.bk.full span{color:var(--ink);opacity:.92}
+.bk.full .bkp{align-self:flex-start;display:inline-flex;align-items:center;gap:3px;padding:3px 10px;border-radius:999px;background:var(--fc);color:#fff!important;font-size:12px;letter-spacing:.02em;box-shadow:0 3px 8px -4px var(--fc)}
+.bk.full:has(.bkp.x2){--fc:var(--x2)}.bk.full:has(.bkp.x3){--fc:var(--x3)}.bk.full:has(.bkp.x4){--fc:var(--x4)}.bk.full:has(.bkp.x5){--fc:var(--x5)}
 /* 마우스 커서: 작은 십자가 (누를 수 있는 곳에서는 조금 크고 진하게) */
 html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='M10 2h4v6h6v4h-6v10h-4V12H4V8h6z' fill='%23E02424' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 10 8,auto}
 :is(button,a[href],summary,label,select,[data-act],[role=tab],[role=button]):not(:disabled){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M10 2h4v6h6v4h-6v10h-4V12H4V8h6z' fill='%23B80F0F' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 12 10,pointer!important}
@@ -805,7 +808,8 @@ main,dialog,.nmsheet{zoom:var(--uz,1)}
 .bk:is(:hover,:focus-visible){background-color:color-mix(in srgb,var(--mc) 10%,var(--card))}
 .bk:is(:hover,:focus-visible) i{color:var(--mc)}
 .bk:is(:hover,:focus-visible) span{color:color-mix(in srgb,var(--ink) 78%,var(--mc))}
-.bk.full:is(:hover,:focus-visible){background:linear-gradient(var(--card),#E3F3E6)}
+.bk.full:is(:hover,:focus-visible){background:linear-gradient(135deg,color-mix(in srgb,var(--fc) 32%,var(--card)) 0%,color-mix(in srgb,var(--fc) 14%,var(--card)) 70%)}
+.bk.full:is(:hover,:focus-visible) span{color:var(--ink)}
 .pqc:is(:hover,:focus-visible){background-color:color-mix(in srgb,#B08A3E 9%,var(--card));border-left-color:#8E6A24}
 .pqc:is(:hover,:focus-visible) .pqk{color:#8E6A24}
 .medcard{background-size:170% 170%;background-position:0% 0%}
