@@ -796,6 +796,34 @@ main,dialog,.nmsheet{zoom:var(--uz,1)}
 .diary{counter-reset:d;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .diary span{font-size:14px;padding:9px 12px;border-radius:12px;background:var(--soft)}
 .diary span::before{counter-increment:d;content:counter(d) '. ';color:var(--mc);font-weight:800}
+.gp .sds{display:grid;gap:14px;margin-top:6px;padding-top:20px;border-top:1px solid var(--line)}
+.gp .sds .kick{color:var(--mc)}
+.gp .sdh{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.01em;margin:-6px 0 0}
+.gp .sdw{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.gp .sdw li{position:relative;padding:0 0 0 16px;font-size:15px;line-height:1.7;word-break:keep-all}
+.gp .sdw li::before{content:'';position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--mc)}
+.gp .sdt{margin:0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--mc) 12%,var(--card));font-size:14.5px;line-height:1.7;word-break:keep-all}
+.gp .sdt b{color:var(--mc);margin-right:4px}
+.gp .sdl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.gp .sdl details{border-radius:14px;background:var(--soft);overflow:hidden}
+.gp .sdl summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font-size:15.5px}
+.gp .sdl summary::-webkit-details-marker{display:none}
+.gp .sdl summary::after{content:'';margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.gp .sdl details[open] summary::after{transform:rotate(225deg) translate(-2px,0)}
+.gp .sdl .sdn{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--mc);color:var(--mt);font-size:13px;font-weight:800}
+.gp .sdl summary b{color:var(--ink);word-break:keep-all}
+.gp .sdl details p{margin:0;padding:0 16px 4px 54px;font-size:14.5px;line-height:1.75;word-break:keep-all}
+.gp .sdl details cite{display:block;padding:2px 16px 14px 54px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--mc)}
+.gp .sdhard{padding:14px 16px;border-radius:14px;border-left:4px solid var(--mc);background:var(--soft)}
+.gp .sdhard b{display:block;margin-bottom:4px;color:var(--ink)}.gp .sdhard p{margin:0;font-size:14.5px;line-height:1.75;word-break:keep-all}
+.gp .sdhelp{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.gp .sdhelp li{padding:11px 14px;border-radius:12px;background:var(--soft)}
+.gp .sdhelp b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:2px}.gp .sdhelp p{margin:0;font-size:14px;line-height:1.7;word-break:keep-all}
+.gp .sdres{padding:16px;border-radius:16px;background:var(--mc);color:var(--mt)}
+.gp .sdchips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.gp .sdchips span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:rgba(255,255,255,.16);font-size:13.5px;font-weight:800;white-space:nowrap}
+.gp .sdchips i{font-style:normal;font-size:11px;opacity:.8}
+.gp .sdres p{margin:0;font-size:14px;line-height:1.7;word-break:keep-all}
 /* ── 살아 움직이는 입체 효과: 마우스 기울임 · 따라오는 빛 · 키보드 포커스 · 날짜 이동 슬라이드 ── */
 .medcard,.bk,.pqc,.hero{--rx:0deg;--ry:0deg;--ty:0px;--sc:1;--mx:50%;--my:50%;position:relative;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty)) scale(var(--sc));transition:transform .45s cubic-bezier(.2,.9,.25,1.15),box-shadow .35s ease,border-color .45s ease,filter .3s,background-color .5s ease,background-position .9s ease,color .4s;transform-style:preserve-3d}
 .medcard,.bk,.pqc{overflow:hidden}
@@ -3611,11 +3639,42 @@ const BI={
 const MED={
 why:['성경을 읽는 가장 큰 유익은 삶의 변화예요. 구원받은 뒤에도 삶이 그대로라면 말씀을 제대로 묵상하지 않았다는 신호예요.',[['모든 성경은 하나님의 감동으로 된 것으로 교훈과 책망과 바르게 함과 의로 교육하기에 유익하니 이는 하나님의 사람으로 온전케 하며 모든 선한 일을 행하기에 온전케 하려 함이니라','딤후 3:16-17']]],
 heart:[['간절히 사모하는 마음','갓난 아이들같이 순전하고 신령한 젖을 사모하라','벧전 2:2'],['하나님의 음성을 듣는 설렘','하나님의 말씀을 받을 때에 사람의 말로 아니하고 하나님의 말씀으로 받음이니','살전 2:13'],['전심으로 순종하려는 마음','사람이 하나님의 뜻을 행하려 하면 이 교훈이 하나님께로서 왔는지 알리라','요 7:17'],['기도로 읽기','내 눈을 열어서 주의 법의 기이한 것을 보게 하소서','시 119:18'],['경건의 훈련','오직 경건에 이르기를 연습하라','딤전 4:7']],
-steps:[['관찰','육하원칙(누가·언제·어디서·무엇을·왜·어떻게)으로 읽고, 반복해서 자세히 봐요.'],['해석','앞뒤 문맥을 살피고, 막히면 주석을 참고해요. 난해한 곳은 예수님이 답인 경우가 많아요.'],['적용','가장 중요한 단계예요. 반성과 다짐, 새 기도제목으로 이어져야 해요.']],
+steps:[['관찰','육하원칙(누가·언제·어디서·무엇을·왜·어떻게)으로 읽고, 반복해서 자세히 봐요.'],['해석','앞뒤 문맥을 살펴요. 난해한 곳은 예수님이 답인 경우가 많아요.'],['적용','가장 중요한 단계예요. 반성과 다짐, 새 기도제목으로 이어져야 해요.']],
 diary:['본문','본문 요약(주제)','등장인물','언제 벌어진 일인가','어려운 내용','본문에 나타난 하나님(예수님)','중심 교훈','내 생활에의 적용'],
 sample:['창 9:20-28 · 노아와 세 아들',[['질서','은혜를 잊고 하나님이 세우신 질서를 엎은 함. 부족한 윗사람이라도 섬기는 것이 순종이에요.'],['비난과 불평','같은 일을 보고 함은 허물을, 셈과 야벳은 은혜를 봤어요. 축복과 저주는 환경이 아니라 선택에서 갈려요.'],['평소의 마음','시험은 평소의 마음을 드러내요. 죄는 그때그때 자백하고, 분을 내어도 하루를 넘기지 말아요.']]],
 ways:['하루 몇 절 깊이 묵상 (QT)','하루 몇 장씩 1년 1독','한 권씩 공부 (성경아카데미)','주제별 공부','인물별 공부 (최고의 인물, 예수님)'],
-tips:['새 권을 시작하기 전에 배경을 먼저 익히면 큰 도움이 돼요. 이 앱의 권별 안내를 먼저 읽어 보세요.','하루 분량 중 최소 한 장은 묵상 방법대로 깊이 보고, 나머지는 주제만 정리해도 괜찮아요.','콩나물 물주기처럼: 막히는 곳은 (?) 표시하고 일단 넘어가 하루 분량을 채워요. 나중에 전도인에게 물어보세요.','기록해야 정리되고 반성할 수 있어요. 묵상은 꼭 신앙일기로 남겨요.']
+tips:['새 권을 시작하기 전에 배경을 먼저 익히면 큰 도움이 돼요. 이 앱의 권별 안내를 먼저 읽어 보세요.','하루 분량 중 최소 한 장은 묵상 방법대로 깊이 보고, 나머지는 주제만 정리해도 괜찮아요.','콩나물 물주기처럼: 막히는 곳은 (?) 표시하고 일단 넘어가 하루 분량을 채워요. 나중에 전도인에게 물어보세요.','기록해야 정리되고 반성할 수 있어요. 묵상은 꼭 신앙일기로 남겨요.'],
+sds:{src:'서도석 목사 『성경공부방법과 그 생활』 (생명의말씀선교회)',
+why:['성경은 information(지식)이 아니라 transformation(변화)을 주려고 기록되었어요. 읽고도 삶이 그대로라면 잘못 읽은 거예요.','하나님과 동행한다는 것은 곧 말씀과 동행하는 삶이에요. 말씀을 가까이하면 죄를 이기고, 멀리하면 죄가 가까워져요.','교회에서 배우는 것은 혼자 읽도록 자극할 뿐, 개인이 직접 읽는 것을 대신할 수 없어요. 물고기를 받기보다 잡는 법을 배워요.'],
+taste:'한약 먹듯 억지로, 잡곡밥 먹듯 참으며 읽는 단계를 지나 아이스크림처럼 달게 읽게 돼요. 말씀의 입맛은 꾸준히 읽어야 길러져요.',
+ways:[
+['기도로 읽어라','성경을 기록하신 성령께서 직접 풀어 주셔야(‘저자 직강’) 깨달아져요. 내 무능함을 인정하고, 깨달은 대로 순종하겠다는 마음으로 구하세요.','눅 11:13 · 시 119:18'],
+['성경 자체를 읽어라','해설서나 신앙서적보다 성경 본문을 먼저, 직접 읽어요. 베뢰아 사람들처럼 들은 말씀이 그러한가 날마다 확인해요.','사 34:16 · 행 17:11'],
+['유익한 신앙서적을 읽어라','주식은 성경, 신앙서적은 간식이에요. 시대를 넘어 앞서간 성도들과 교제하게 해 줘요. 이미 검증된 추천도서를 고르세요.','고전 14:36'],
+['관찰 → 해석 → 적용 순서로','관찰 없이 해석하면 처음 각도가 조금 틀어진 비행기처럼 엉뚱한 곳에 닿아요. 적용 없는 해석은 정성껏 요리해 버리는 음식과 같아요. 적용할 때 물어보세요: 본받을 모범인가? 피해야 할 죄인가? 내게 주신 약속인가? 배울 기도인가?','막 4:24 · 고전 10:31'],
+['꾸준히, 반복해서 읽어라','기도하고 아무 데나 펼치는 읽기는 엉뚱한 결론을 낳아요. 밥을 날마다 먹듯 정해 놓고 읽고, 되새김질하듯 곱씹어요.','시 1:2 · 잠 8:34'],
+['자투리 시간을 활용하라','출퇴근길에 듣는 성경, 지갑 속 말씀, 눈앞에 붙여 둔 구절. “시간이 없었던 게 아니라 마음이 없었다”는 말을 듣지 않도록요.','엡 5:16'],
+['중요한 말씀은 암송하라','먼저 성경 66권의 순서, 그리고 복음과 하나님의 임재에 관한 구절을 외워요. 외우려 애쓰는 과정 자체가 묵상이에요.','시 119:11'],
+['순종의 의지를 가지고 읽어라','행하려는 만큼 깨달아져요. 운전을 원리만으로 못 하듯 경건도 연습해야 익숙해져요.','요 7:17 · 딤전 4:7'],
+['신약에 익숙해진 뒤 구약을 함께','처음 읽는다면 신약부터 읽어요. 그다음엔 앞바퀴와 뒷바퀴처럼 ‘신약 몇 장, 구약 몇 장’ 함께 읽어 나가요.','갈 3:24'],
+['때로는 넓게, 때로는 좁게','카메라처럼 한 구절을 깊이 보기도 하고, 한 권을 단번에 읽기도 해요(짧게는 에베소서·소예언서, 길게는 창세기·사도행전). 앞뒤 문맥을 꼭 함께 봐요.','눅 24:27'],
+['주제별로 공부하라','지금 내 삶에서 부딪힌 문제(유혹·염려 등)와 관련된 주제부터 시작하면 흥미가 붙어요. 성구사전이 도움이 돼요.','딤후 3:16'],
+['인물별로 공부하라','베드로·바울·다니엘이 어떻게 그런 사람이 되었는지, 가룟 유다·아나니아와 삽비라는 왜 실패했는지 살펴 내 삶에 적용해요.','롬 15:4'],
+['기록하며 읽어라','성경노트(바인더가 정리하기 좋아요)와 성경 여백에 깨달음을 적어요. 성경은 손때가 묻도록 보세요.','합 2:2'],
+['지리를 알고 읽어라','성경지도를 곁에 두면 현장감이 생겨요. 남풍은 덥고 서쪽 구름은 비를 몰고 오는 땅(눅 12:54-55), 예루살렘으로 ‘올라가고’ 여리고로 ‘내려가는’ 지형처럼요.','눅 10:30'],
+['그 자리에 있는 것처럼 읽어라','풍랑 속에 잠드신 예수님의 피곤함, 위선을 향한 분노를 느끼며 읽으면 말씀이 살아나요.','막 4:38'],
+['새로운 마음으로 읽어라','“이미 아는 말씀”이라는 생각이 성경공부를 망쳐요. 너무 익숙해지면 다른 판의 성경이나 외국어 성경으로 읽어 보세요.','시 119:18']],
+hard:'모르는 구절은 마음에 담아 두고 계속 읽어 나가요. 난해한 구절에 매달리기보다 이미 깨달은 말씀에 순종하며 살아가면, 필요한 때에 하나님이 깨닫게 하세요. 잘못 알던 것도 적당한 때에 바로잡아 주세요.',
+help:[
+['해설 성경은 나중에','해설 없는 성경으로 먼저 스스로 묵상하고, 해설은 참고로만 봐요. 사람의 해설은 무오한 말씀이 아니에요.'],
+['끝 장을 기억하고 시작','한 권을 시작할 때 몇 장까지인지 기억하면 구조가 잡혀요. 창세기 50장: 1–5 창조 · 6–10 노아 · 11 바벨탑 · 12–21 아브라함 · 21–24 이삭 · 25–36 야곱 · 37–50 요셉'],
+['예언은 여러 번 이루어져요','선지자 당대, 가까운 미래, 마지막 때, 그리스도 안에서의 구원으로 거듭 성취돼요. 자세히 읽되 넓게 적용해요.'],
+['과거형으로 쓴 예언','반드시 이루어질 일을 못 박아 말할 때 과거형을 써요(사 53:6).'],
+['비유만으로 교리를 만들지 않기','비유에서 얻은 해석은 분명하게 말씀한 다른 성경과 견주어 확인해요. 복음의 핵심은 쉬운 말로 분명히 적혀 있어요.'],
+['하나님의 손·발·후회하심','보이지 않는 하나님을 사람이 이해하도록 사람의 말로 표현한 것이에요.'],
+['모순처럼 보이는 두 진리','하나님의 주권과 사람의 믿음처럼 서로 맞서 보이는 말씀은, 빌딩을 위에서 내려다보듯 하나님의 관점으로 둘 다 믿어요.']],
+resolve:['결심하라','행동하라','점검하라','계속하라'],
+resolveP:'‘아침 몇 장, 저녁 몇 장’처럼 구체적으로 정해요. 아침엔 말씀으로 하루를 열고, 잠들기 전엔 한 구절을 묵상하며 하루를 닫아요. Stick to the Bible — 주님 오시는 날까지 성경에 꼭 붙어 있어요.'}
 };
 /* 하나님과 함께하는 하루 (매튜 헨리) 요약: [때, 제목, 본문, 요절, 핵심 요점[[소제목, 설명]], 실천, 포인트] */
 const HH=[
@@ -4301,7 +4360,15 @@ function openMed(){
   <div><h3>신앙일기 틀</h3><div class="diary">${M.diary.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="meta2" style="margin-top:8px">오늘 화면 묵상란의 ‘신앙일기 틀’ 버튼을 누르면 이 틀이 바로 들어가요.</p></div>
   <div><h3>예시 · ${esc(M.sample[0])}</h3><ul>${M.sample[1].map(([t,p])=>`<li><b>${esc(t)}</b> — ${esc(p)}</li>`).join('')}</ul></div>
   <div><h3>성경을 읽는 다섯 가지 방법</h3><ul>${M.ways.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
-  <div><h3>꾸준히 읽는 요령</h3><ul>${M.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
+  <div><h3>꾸준히 읽는 요령</h3><ul>${M.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+  <section class="sds"><p class="kick">더 깊이 · 성경공부방법과 그 생활</p><h3 class="sdh">효과적인 성경공부 16가지</h3>
+  <ul class="sdw">${M.sds.why.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <p class="sdt"><b>말씀의 입맛</b> ${esc(M.sds.taste)}</p>
+  <ol class="sdl">${M.sds.ways.map(([t,p,r],i)=>`<li><details${i<1?' open':''}><summary><span class="sdn">${i+1}</span><b>${esc(t)}</b></summary><p>${esc(p)}</p><cite>${esc(r)}</cite></details></li>`).join('')}</ol>
+  <div class="sdhard"><b>모르는 부분이 있을 때</b><p>${esc(M.sds.hard)}</p></div>
+  <div><h3>읽을 때 도움이 되는 조언</h3><ul class="sdhelp">${M.sds.help.map(([t,p])=>`<li><b>${esc(t)}</b><p>${esc(p)}</p></li>`).join('')}</ul></div>
+  <div class="sdres"><div class="sdchips">${M.sds.resolve.map((t,i)=>`<span><i>${i+1}</i>${esc(t)}</span>`).join('')}</div><p>${esc(M.sds.resolveP)}</p></div>
+  <p class="src">참고: ${esc(M.sds.src)}</p></section>`;
   const d=$('#gdlg');if(!d.open)d.showModal();d.scrollTop=0;
 }
 function openHH(t){
