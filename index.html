@@ -353,6 +353,11 @@ dialog::backdrop{background:rgba(16,12,30,.45);backdrop-filter:blur(3px)}
 .gp h2{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.2;margin-top:2px;word-break:keep-all;text-wrap:balance}
 .gp .theme{font-size:18px;font-weight:800;line-height:1.45;word-break:keep-all;text-wrap:pretty;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--mc) 14%,var(--card))}
 .gp .meta2{font-size:14px;color:var(--sub)}
+.gp .bvid{display:flex;align-items:center;gap:14px;padding:13px 15px;border-radius:16px;background:var(--soft);color:var(--ink);text-decoration:none;transition:transform .15s}
+.gp .bvid:active{transform:scale(.98)}.gp .bvid:focus-visible{outline:3px solid var(--mc);outline-offset:2px}
+.gp .bvid .pl{flex:none;display:grid;place-items:center;width:54px;height:40px;border-radius:11px;background:#D7261E}
+.gp .bvid .pl svg{width:24px;height:24px;fill:#fff}
+.gp .bvid .tx{display:grid;gap:2px;min-width:0}.gp .bvid b{font-size:16px;line-height:1.35}.gp .bvid small{font-size:12.5px;color:var(--sub)}
 .gp h3{font-size:14px;font-weight:800;color:var(--sub);margin-bottom:8px;letter-spacing:.02em}
 .gp ol,.gp ul{margin:0;padding-left:20px;display:grid;gap:7px}
 .gp li{font-size:15px;line-height:1.6}
@@ -4411,11 +4416,17 @@ function gdHTML(b){
   ${g.act?`<div class="todo"><b>실천사항</b><ul>${L(g.act)}</ul></div>`:''}
   ${g.ch?`<details class="chs" open><summary>장별 요약 · ${g.ch.length}장</summary><ol>${g.ch.map((t,i)=>`<li value="${i+1}"><b>${i+1}장</b> ${esc(t)}</li>`).join('')}</ol></details>`:''}`;
 }
+/* 책별 강의 영상: 책 약자 → [주소, 제목, 채널]. 다른 책도 한 줄씩 추가하면 돼요 */
+const BV={
+창:['https://www.youtube.com/watch?v=lm8ctsamieg&list=PLXQRWxrKn9OaZcNDOvieFkegIvHYX7Vbv&index=1','성경아카데미 1. 창세기','생명의말씀선교회 · 유튜브']
+};
+function bvHTML(b){const v=BV[b];return v?`<a class="bvid" href="${esc(v[0])}" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tx"><small>${esc(BOOK[b])} 강의 영상 보기</small><b>${esc(v[1])}</b><small>${esc(v[2])}</small></span></a>`:''}
 function openBook(b){  gCur=b;$('#gdlg').dataset.rb='';const x=BI[b],nt=NT.has(b),idx=ORDER.indexOf(b);
   const sp=spans(b).map(([a,z])=>`<button class="gchip" data-act="day" data-i="${a.i}">${a.y===PY?YY(PY)+'년 ':''}${a.mo}.${a.d}${z.i!==a.i?' – '+(z.mo!==a.mo?z.mo+'.':'')+z.d:''}</button>`).join('');
   const pv=ORDER[idx-1],nx=ORDER[idx+1];
   $('#gBody').innerHTML=`<div class="top2"><div><p class="kick">${nt?'신약':'구약'} ${nt?idx-38:idx+1}번째 책</p><h2>${esc(BOOK[b])}</h2></div><button class="ib" data-act="gclose" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p class="theme">${esc(x[0])}</p><p class="meta2">${esc(x[1])}</p>
+  ${bvHTML(b)}
   <div><h3>개역한글 본문 읽기 <small class="kv">장을 누르면 본문이 열려요</small></h3>${readBar(b)}${readGrid(b,chN(b),0)}</div>
   <div><h3>핵심</h3><ol>${x[2].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>
   <div><h3>구성</h3><p class="outline">${esc(x[3])}</p></div>
