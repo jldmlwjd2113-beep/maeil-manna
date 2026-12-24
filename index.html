@@ -358,7 +358,7 @@ dialog::backdrop{background:rgba(16,12,30,.45);backdrop-filter:blur(3px)}
 .gp .bvid:active{transform:scale(.98)}.gp .bvid:focus-visible{outline:3px solid var(--mc);outline-offset:2px}
 .gp .bvid .pl{flex:none;display:grid;place-items:center;width:54px;height:40px;border-radius:11px;background:#D7261E}
 .gp .bvid .pl svg{width:24px;height:24px;fill:#fff}
-.gp .bvid .tx{display:grid;gap:2px;min-width:0}.gp .bvid b{font-size:16px;line-height:1.35}.gp .bvid small{font-size:12.5px;color:var(--sub)}
+.gp .bvid .tx{display:grid;gap:2px;min-width:0}.gp .bvid b{text-wrap:balance;font-size:16px;line-height:1.35}.gp .bvid small{font-size:12.5px;color:var(--sub)}
 .gp h3{font-size:14px;font-weight:800;color:var(--sub);margin-bottom:8px;letter-spacing:.02em}
 .gp ol,.gp ul{margin:0;padding-left:20px;display:grid;gap:7px}
 .gp li{font-size:15px;line-height:1.6}
@@ -4458,9 +4458,36 @@ const BV={
 학:['https://www.youtube.com/watch?v=ZRuSTEe808k&list=PLXQRWxrKn9OaZcNDOvieFkegIvHYX7Vbv&index=36','성경아카데미 37. 학개','생명의말씀선교회 · 유튜브'],
 슥:['https://www.youtube.com/watch?v=T0ztKEGvcqQ&list=PLXQRWxrKn9OaZcNDOvieFkegIvHYX7Vbv&index=37','성경아카데미 38. 스가랴','생명의말씀선교회 · 유튜브'],
 말:['https://www.youtube.com/watch?v=W0RJKn0Zas0&list=PLXQRWxrKn9OaZcNDOvieFkegIvHYX7Vbv&index=38','성경아카데미 39. 말라기','생명의말씀선교회 · 유튜브'],
+마:['https://www.youtube.com/watch?v=PUjHRn4N7RE&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=1','성경아카데미 40. 마태복음','생명의말씀선교회 · 유튜브'],
+막:['https://www.youtube.com/watch?v=WsiYO44U7yk&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=2','성경아카데미 41. 마가복음','생명의말씀선교회 · 유튜브'],
+눅:['https://www.youtube.com/watch?v=TCI6scWtNjE&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=3','성경아카데미 42. 누가복음','생명의말씀선교회 · 유튜브'],
+요:['https://www.youtube.com/watch?v=RcLZl-Dl-8M&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=4','성경아카데미 43. 요한복음','생명의말씀선교회 · 유튜브'],
+행:['https://www.youtube.com/watch?v=5HTJjx6YJSc&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=5','성경아카데미 44. 사도행전','생명의말씀선교회 · 유튜브'],
+롬:[['https://www.youtube.com/watch?v=1zZ-IH43mJQ&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=6','성경아카데미 45. 로마서 1부','생명의말씀선교회 · 유튜브'],['https://www.youtube.com/watch?v=SLooiHAzxlQ&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=7','성경아카데미 45. 로마서 2부','생명의말씀선교회 · 유튜브']],
+고전:[['https://www.youtube.com/watch?v=Arc5U7L6Q9U&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=8','성경아카데미 46. 고린도전서 1부','생명의말씀선교회 · 유튜브'],['https://www.youtube.com/watch?v=BNDcpLrx9l4&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=9','성경아카데미 47. 고린도전서 2부','생명의말씀선교회 · 유튜브']],
+고후:['https://www.youtube.com/watch?v=A30DPeXNi7M&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=10','성경아카데미 48. 고린도후서','생명의말씀선교회 · 유튜브'],
+갈:['https://www.youtube.com/watch?v=DBDURNzx_h0&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=11','성경아카데미 49. 갈라디아서','생명의말씀선교회 · 유튜브'],
+엡:['https://www.youtube.com/watch?v=rHA41NoryX4&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=12','성경아카데미 50. 에베소서','생명의말씀선교회 · 유튜브'],
+빌:['https://www.youtube.com/watch?v=DMdCYa8SvG8&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=13','성경아카데미 51. 빌립보서','생명의말씀선교회 · 유튜브'],
+골:['https://www.youtube.com/watch?v=BlN5jDO1gl8&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=14','성경아카데미 52. 골로새서','생명의말씀선교회 · 유튜브'],
+살전:['https://www.youtube.com/watch?v=x5XyYDO7ekU&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=15','성경아카데미 53. 데살로니가전서','생명의말씀선교회 · 유튜브'],
+살후:['https://www.youtube.com/watch?v=aaXtk4tCCAE&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=16','성경아카데미 54. 데살로니가후서','생명의말씀선교회 · 유튜브'],
+딤전:['https://www.youtube.com/watch?v=lkUtNx8fNRg&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=17','성경아카데미 55. 디모데전서','생명의말씀선교회 · 유튜브'],
+딤후:['https://www.youtube.com/watch?v=VYDA4SKMasQ&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=18','성경아카데미 56. 디모데후서','생명의말씀선교회 · 유튜브'],
+딛:['https://www.youtube.com/watch?v=XilZ8XJ3Gxw&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=19','성경아카데미 57. 디도서','생명의말씀선교회 · 유튜브'],
+몬:['https://www.youtube.com/watch?v=Px9c87S3-Y4&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=20','성경아카데미 58. 빌레몬서','생명의말씀선교회 · 유튜브'],
+히:['https://www.youtube.com/watch?v=giH81nLIWNE&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=21','성경아카데미 59. 히브리서','생명의말씀선교회 · 유튜브'],
+약:['https://www.youtube.com/watch?v=jwNLhG8eReY&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=22','성경아카데미 60. 야고보서','생명의말씀선교회 · 유튜브'],
+벧전:['https://www.youtube.com/watch?v=4AZRshnWiKU&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=23','성경아카데미 61. 베드로전서','생명의말씀선교회 · 유튜브'],
+벧후:['https://www.youtube.com/watch?v=IUwLzpG57qc&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=24','성경아카데미 62. 베드로후서','생명의말씀선교회 · 유튜브'],
+요일:['https://www.youtube.com/watch?v=8t1Ln63twzw','성경아카데미 요한일서 (2021년)','생명의말씀선교회 · 유튜브'],
+요이:['https://www.youtube.com/watch?v=Li7A4HYeeGQ','성경아카데미 요한이서 (2021년)','생명의말씀선교회 · 유튜브'],
+요삼:['https://www.youtube.com/watch?v=71p1kXl601A','성경아카데미 요한삼서 (2021년)','생명의말씀선교회 · 유튜브'],
+유:['https://www.youtube.com/watch?v=SsW90LOjgIg&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=25','성경아카데미 65. 유다서','생명의말씀선교회 · 유튜브'],
+계:['https://www.youtube.com/watch?v=8nI0cFPG-0E&list=PLXQRWxrKn9OYWWAGHlli3NuEx9hiSjoEw&index=26','성경아카데미 66. 요한계시록','생명의말씀선교회 · 유튜브'],
 mid:['https://www.youtube.com/watch?v=_RQfqGT1jok&list=PLXQRWxrKn9OaZcNDOvieFkegIvHYX7Vbv&index=39','성경아카데미 중간시대','생명의말씀선교회 · 유튜브','신구약 중간시대']
 };
-function bvHTML(b){const v=BV[b];return v?`<a class="bvid" href="${esc(v[0])}" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tx"><small>${esc(v[3]||BOOK[b])} 강의 영상 보기</small><b>${esc(v[1])}</b><small>${esc(v[2])}</small></span></a>`:''}
+function bvHTML(b){const l=BV[b];return l?(Array.isArray(l[0])?l:[l]).map(v=>`<a class="bvid" href="${esc(v[0])}" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tx"><small>${esc(v[3]||BOOK[b])} 강의 영상 보기</small><b>${esc(v[1])}</b><small>${esc(v[2])}</small></span></a>`).join(''):''}
 function openBook(b){  gCur=b;$('#gdlg').dataset.rb='';const x=BI[b],nt=NT.has(b),idx=ORDER.indexOf(b);
   const sp=spans(b).map(([a,z])=>`<button class="gchip" data-act="day" data-i="${a.i}">${a.y===PY?YY(PY)+'년 ':''}${a.mo}.${a.d}${z.i!==a.i?' – '+(z.mo!==a.mo?z.mo+'.':'')+z.d:''}</button>`).join('');
   const pv=ORDER[idx-1],nx=ORDER[idx+1];
