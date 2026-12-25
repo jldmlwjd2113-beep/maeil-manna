@@ -1286,7 +1286,7 @@ body>.ttbar{bottom:calc(100px + env(safe-area-inset-bottom))}
   <div class="row"><button class="btn" data-act="copy">백업 복사</button><button class="btn ghost" data-act="pick">파일에서 불러오기</button><input type="file" id="file" accept=".json,.txt,application/json" hidden></div>
   <label class="sr" for="bk">백업 내용</label>
   <textarea id="bk" placeholder="복사해 둔 백업 내용을 여기에 붙여넣고 '붙여넣은 백업 적용'을 누르세요."></textarea>
-  <div class="row"><button class="btn ghost" data-act="import">붙여넣은 백업 적용</button><button class="btn warn" data-act="reset" id="resetBtn">모든 기록 초기화</button></div>
+  <div class="row"><button class="btn ghost" data-act="import">붙여넣은 백업 적용</button><button class="btn warn" data-act="reset" id="resetBtn">모든 기록 지우고 새로 시작</button></div>
 </div></dialog>
 
 <dialog id="gdlg" aria-label="성경 안내"><div class="gp" id="gBody"></div><div class="totopw"><button type="button" class="totop" id="gTop" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>맨 위로</span></button></div></dialog>
@@ -3454,21 +3454,21 @@ window.PQ365=`토머스 왓슨|성경은 어두운 인생길을 비추는 등불
 새뮤얼 러더퍼드|하나님을 향한 소망을 잃지 않는 사람은 어두운 날에도 영혼의 빛을 간직한다.
 리처드 백스터|우리의 마지막 소망은 이 땅에서의 성공이 아니라 하나님과 영원히 함께하는 안식이다.`.split('\n').map(l=>l.split('|'));
 
-/* 성경 질의응답 — ① 홍정현, 『대답할 것을 항상 예비하되』 1–4권의 질문을 해당 성경 책·장·절에 연결하고, 답은 약 200자(짧은 원답은 짧게)로 요약·재구성함(원문 옮김 아님)
+/* 성경 질의응답 — ① 홍정현, 『대답할 것을 항상 예비하되』 1–4권의 질문을 해당 성경 책·장·절에 연결하고, 답은 약 200자, 1권 앞 11개는 약 400~700자(짧은 원답은 짧게)로 요약·재구성함(원문 옮김 아님)
    ② 깨어있는 사람들 성경질의응답 게시판 참고(성경 구절 질문만) 핵심 요약
    [책, 장, '절', 질문, 답 요약, 권] */
 window.QA=[
-['딤후',3,'16','성경 66권은 어떻게 정해졌고, 외경과 위경은 무엇인가요?','구약 39권은 B.C. 1,500~400년, 신약 27권은 A.D. 50~96년에 기록되었고, 영감이 인정된 이 66권을 정경이라 합니다. 구약 이후 예수님 오시기 전까지 쓰인 책은 교훈되는 내용이 있어도 영감의 기준에서 벗어나 외경이라 하고, 신약 완성 뒤 남의 이름을 빌려 쓴 도마복음 같은 허위 문서는 위경이라 합니다. 마르시온 같은 이단이 일어나자 성령께서 교회가 읽던 말씀을 하나로 모으셨습니다.',1],
-['출',3,'13-14','하나님은 어떻게 처음부터 존재하실 수 있나요?','하나님은 모세에게 "나는 스스로 있는 자"라고 하셨습니다. 스스로 존재하시며 만물을 있게 하신 분입니다. "어떻게 처음부터 존재하는가"는 시간이 있기에 가능한 질문인데, 하나님은 천지를 창조하실 때 시간과 공간과 물질을 만드셨습니다. 시간이 없다면 먼저와 나중을 묻는 질문 자체가 성립하지 않으므로, 모든 것의 원인이신 하나님의 근원을 묻는 것은 논리적으로 맞지 않습니다.',1],
-['마',18,'10','전지전능하신 하나님이 왜 천사들에게 보고를 받으시나요?','하나님은 아무리 어리고 작은 자라도 지키도록 천사들을 보내시고, 그 천사들은 늘 하나님의 얼굴을 뵙고 보고합니다(마 18:10). 성도 곁에는 여러 수호천사가 있습니다. 하나님은 혼자 다 하실 수 있지만, 헌신한 사람에게 일을 맡겨 보람과 영광을 주시듯 천사들에게도 일을 맡기십니다. 천사는 구원 얻을 후사들을 섬기라고 보내신 영이며(히 1:14), 장차 성도가 천사를 판단하게 됩니다.',1],
-['대상',5,'1-2','장자권이 요셉에게 갔는데 예수님은 왜 유다의 후손으로 오셨나요?','야곱의 맏아들 르우벤은 아버지의 첩과 동침한 죄로 장자권을 잃었고, 그 명분은 요셉에게 넘어가 에브라임과 므낫세 두 지파로 갑절의 복을 받았습니다. 그러나 그리스도가 유다 지파로 오신 것은 장자권과 무관한 하나님의 일방적인 주권과 은혜입니다. 야곱은 "홀이 유다를 떠나지 아니하며 실로가 오시기까지" 하고 예언했고, 역대기 족보도 그리스도가 오실 유다 지파부터 시작합니다.',1],
-['삼상',16,'14','구약시대의 성령과 신약시대의 성령이 다른가요?','구약시대에는 성령이 구원의 보증으로 오신 것이 아니어서, 하나님의 일을 이루시려 한 사람에게 임했다가 떠나기도 하셨습니다. 거짓 선지자 발람에게도 임하셨고, 불순종한 사울에게서는 떠나셨습니다. 그래서 다윗은 "주의 성신을 거두지 마소서" 하고 기도했습니다. 신약시대에는 구원받을 때 성령께서 보증으로 그 사람 안에 내주하시며, 몸이 구속될 때까지 결코 떠나지 않으십니다.',1],
-['창',1,'3','전능하신 하나님께서 왜 6일에 걸쳐 창조하셨나요?','하나님은 한순간에 다 지으실 수 있지만 6일의 과정으로 창조의 순서를 보이시고, 사람의 영혼에 일어날 일도 미리 보여 주셨습니다. 혼돈하고 공허한 땅에 빛이 비치자 질서와 생명이 생겼듯, 복음의 빛이 마음에 비치면 영혼에 질서가 생기고 그리스도의 형상을 이루어 갑니다(고후 4:6). 또 6일의 창조는 선악의 구분, 홍수, 이스라엘의 구별, 교회 등 인류 역사도 함축하고 있습니다.',1],
-['창',1,'14-16','첫째 날의 빛과 넷째 날의 빛은 어떻게 다른가요?','창세기 1장은 무에서 유를 내는 "창조"와 이미 있는 것의 형태를 바꾸는 "만들다"를 구분합니다. 1절에서 해·달·별의 재료를 포함한 물질계 전체가 창조되었고, 첫째 날에는 그 물질 덩어리(태양의 원형)에 빛을 발하게 하셨습니다. 넷째 날에는 지금과 같은 태양계로 만드셔서 낮에는 해가, 밤에는 달과 별이 땅에 비추게 하셨습니다. 그러므로 두 빛은 같은 물리적인 빛입니다.',1],
-['창',2,'15','아담 두 사람뿐인데 에덴을 무엇으로부터 "지키게" 하셨나요?','에덴동산은 교회의 그림자입니다. 흙에 생기를 불어넣어 생령이 된 아담을 동산에 두셨듯 구원받은 성도를 교회에 두시고, 동산에 강이 흘렀듯 성도 가운데 성령이 흐르십니다. 두 사람뿐인데도 지키게 하신 것은 마귀가 와서 노리고 있었기 때문입니다. 마찬가지로 마귀가 교회를 무너뜨리려 틈을 엿보므로, 바울은 성령이 하나 되게 하신 것을 힘써 지키라고 했습니다(엡 4:3).',1],
-['창',4,'17','아담과 하와의 자녀들은 누구와 결혼했나요?','아담과 하와는 많은 자녀를 낳아 결혼이라는 제도로 짝지어 출가시켰습니다. 성경에는 친족끼리 결혼한 예가 많아, 사라는 아브라함의 이복동생이었고 이삭과 리브가도 친족이었습니다. 하나님은 결혼 제도 없는 근친상간은 죄로 심판하셨지만, 결혼을 통한 친족 간 혼인은 성경적으로 문제가 되지 않았습니다. 세월이 흘러 유전적 문제의 소지가 커지자 대부분의 나라가 법으로 금하게 되었습니다.',1],
-['창',6,'1-4','"하나님의 아들들"과 "네피림"은 누구인가요?','네피림은 보통 사람과 비교할 수 없는 거구의 사람들이었습니다. "하나님의 아들들"을 천사로 보는 주장은 틀린 것입니다. 네피림은 두 무리가 섞이기 전부터 있었고, 천사는 영적 존재라 자식을 낳지 못합니다(막 12:25). 하나님의 아들들은 짐승의 제사로 메시야를 기다리던 셋의 후손, 사람의 딸들은 가인의 후손입니다. 셋의 후손이 구별되지 못하고 섞여 살다가 홍수의 징계를 받았습니다.',1],
-['신',7,'1-2','사랑의 하나님이 왜 가나안 족속을 진멸하라 하셨나요?','하나님은 본질이 사랑이시지만, 참사랑은 불의를 기뻐하지 않고 진리와 함께합니다(고전 13:6). 하나님은 처음부터 가나안 족속을 무조건 치라 하지 않으셨고, "아모리 족속의 죄악이 아직 관영치 아니하다" 하시며 400년 정도를 오래 참으셨습니다. 그들이 돌이킬 수 없을 만큼 가증한 일로 땅을 채우자 비로소 진멸을 명하셨으니, 이스라엘이 의로워서가 아니라 그 민족들이 악하기 때문이었습니다.',1],
+['딤후',3,'16','성경 66권은 어떻게 정해졌고, 외경과 위경은 무엇인가요?','구약 39권은 B.C. 1,500년부터 400년까지, 신약 27권은 A.D. 50년부터 96년까지 기록되었습니다. 하나님의 영감으로 된 것이 인정된 이 66권을 정경이라 합니다. 구약이 끝난 뒤 예수님이 오시기 전까지 쓰인 책은 외경입니다. 재미있고 교훈이 되는 내용이 있어 많이 읽혔지만 영감의 기준에서 벗어나 정경에 들지 못했습니다. 신약이 완성된 뒤에 나온 도마복음 같은 책은 위경입니다. 내용이 성경과 어긋나고 대부분 남의 이름을 빌려 쓴 허위 문서입니다. 사도에게 직접 배운 속사도나 그 뒤 교부들의 글도 많지만, 살아 있는 꽃과 조화가 다르듯 성경과는 비교할 수 없습니다. 사도들은 처음에 구약성경으로 예수님의 죽으심과 부활을 증명하며 전도했고, 시간이 지나며 신약이 기록되었습니다. 교회들은 서신을 서로 바꾸어 돌려 읽었습니다(골 4:16). 성경 전체를 다 가져야만 신앙생활을 잘하는 것은 아니어서, 다윗도 제한된 성경만으로 힘 있게 살았습니다. 그런데 마르시온이 누가복음과 바울 서신 10편만 정경이라 주장하며 물의를 일으켰고, 그 뒤에도 이단적인 주장이 이어져 성경을 모을 필요가 커졌습니다. 그래서 성령께서 교회가 이미 익숙하게 읽던 말씀을 하나로 모으셨습니다. 이사야 34:16은 여호와의 책에 빠진 것도 짝이 없는 것도 없으며 그의 신이 모으셨다고 합니다. 흩어진 짐승을 짝과 함께 모으시듯, 서로 다른 시대에 기록된 66권도 제자리에 완벽하게 모으셨다는 말씀입니다.',1],
+['출',3,'13-14','하나님은 어떻게 처음부터 존재하실 수 있나요?','하나님은 모세에게 "나는 스스로 있는 자"라고 말씀하셨습니다(출 3:13-14). 스스로 존재하시면서 만물을 있게 하신 분이라는 뜻입니다. "어떻게 처음부터 존재할 수 있는가"라는 질문은 시간이 있기 때문에 나올 수 있습니다. 그런데 하나님은 천지를 창조하실 때 시간과 공간과 물질을 만드셨고, 그 전에는 시간이 없었습니다. 하나님은 시작도 끝도 없는 분, 곧 영원부터 영원까지 하나님이십니다(시 90:2). 시간이 없다면 무엇이 먼저이고 나중인지를 묻는 일 자체가 사라집니다. 사람은 시간과 공간 안에 살기에 늘 순서를 생각하고, 그 안에는 스스로 존재하는 것이 없기에 존재의 근원을 따집니다. 그러나 시간과 공간이 없는 곳에서는 발생의 순서나 근원을 묻는 질문이 더는 성립하지 않습니다. "그 총각의 아내는 누구인가"라는 물음이 말이 되지 않는 것과 같습니다. 하나님은 원래부터 계셨고 모든 것을 창조하신 분입니다. 그러므로 모든 것의 원인이신 하나님께 다시 근원을 묻는 질문은 논리적으로 성립할 수 없습니다.',1],
+['마',18,'10','전지전능하신 하나님이 왜 천사들에게 보고를 받으시나요?','하나님은 아무리 어리고 부족한 사람이라도 돌보도록 천사들을 보내셨고, 그 천사들은 항상 하나님의 얼굴을 뵙고 보고합니다(마 18:10). 거지 나사로가 죽었을 때도 그 영혼은 천사들에게 받들려 갔습니다(눅 16:22). 두 곳 모두 "천사들"이라고 여럿으로 기록되어 있으니, 구원받은 성도 한 사람의 배후에는 여러 수호천사가 있는 것입니다. 그렇다면 모든 것을 아시는 하나님이 왜 굳이 보고를 받으실까요? 하나님이 천사들에게 할 일과 역할을 주셨기 때문입니다. 하나님은 사람을 구원하는 일도 혼자 다 하실 수 있습니다. 그런데도 그리스도인들에게 일을 나누어 맡기시는 것은, 자신을 기꺼이 드린 사람들에게 보람을 주시고 마침내 영광을 주시기 위해서입니다. 천사들에게 일을 맡기시는 것도 마찬가지입니다. 하나님은 누구의 도움도 필요 없으시지만 하시는 일의 일부를 천사들에게 맡기십니다. 천사들은 구원 얻을 후사들을 섬기라고 보내심을 받은 영입니다(히 1:14). 대단한 영적 피조물이지만 주님의 피로 구속받은 성도들을 섬기고 지키는 존재입니다. 바울은 그 영광스러운 천사들을 판단하는 놀라운 특권이 성도에게 주어졌다고 했습니다(고전 6:3).',1],
+['대상',5,'1-2','장자권이 요셉에게 갔는데 예수님은 왜 유다의 후손으로 오셨나요?','야곱의 맏아들 르우벤은 아버지의 첩과 동침한 죄로 장자권을 잃었고, 그 명분은 요셉에게 넘어갔습니다. 그래서 요셉은 에브라임과 므낫세 두 지파를 이루어 갑절의 복을 받았습니다. 그러나 그리스도께서 유다 지파로 오신 것은 장자권과 상관없는, 하나님의 일방적인 주권이자 은혜입니다. 범죄한 아담과 하와가 부탁하지 않았는데도 하나님이 먼저 여자의 후손을 약속하신 것처럼, 아브라함과 유다와 다윗을 통해 오신 것도 하나님의 주권입니다. 야곱은 "홀이 유다를 떠나지 아니하며 … 실로가 오시기까지 미치리니"라고 예언했습니다(창 49:8-10). 홀은 통치의 지팡이, 실로는 메시아를 가리키며, 이 말씀대로 그리스도께서 유다 지파로 오셔서 사단의 세력과 죄와 사망을 정복하셨습니다. 르우벤은 많은 재능을 받았지만 물이 끓는 것처럼 불안정하고 충동적이어서 꾸준하지 못한 삶을 살았습니다(창 49:3-4). 그 명분은 신앙생활을 가장 잘한 요셉에게 돌아갔습니다. 구약의 장자권은 출생과 관계가 있지만, 에서와 야곱처럼 합당하지 않으면 다른 형제에게 넘어갈 수 있었습니다. 다만 족보는 장자의 명분대로 기록하지 않습니다(대상 5:1-2). 역대기의 족보가 유다 지파부터 나오는 것은 유다를 통해 다윗이 나고, 다윗을 통해 그리스도께서 오실 것이기 때문입니다. 그래도 장자의 명분은 여전히 요셉에게 있습니다.',1],
+['삼상',16,'14','구약시대의 성령과 신약시대의 성령이 다른가요?','두 시대의 성령의 사역은 다릅니다. 구약시대에는 성령이 구원의 보증으로 들어오신 것이 아니어서, 특별한 일을 이루시려고 한 사람에게 임했다가 떠나실 수 있었습니다. 구원받지 않은 거짓 선지자 발람에게도 성령이 잠깐 임하셔서, 저주하려던 그가 도리어 이스라엘을 축복했습니다(민 24:1-2). 사울 왕에게도 임하셨으나 불순종하자 떠나셨습니다(삼상 16:14). 이런 역사는 그 사람의 구원과는 상관이 없었습니다. 그래서 큰 죄를 지은 다윗은 주의 성신을 거두지 말아 달라고 기도했습니다(시 51:11). 그러나 신약시대에는 구원받을 때 성령께서 그 사람 안에 들어와 거하십니다. 베드로는 죄 사함을 받을 때 성령을 선물로 받는다고 했고(행 2:38), 바울은 하나님이 우리에게 인 치시고 보증으로 성령을 주셨다고 했습니다(고후 1:21-22, 엡 1:13-14). 도장을 찍어 자기 것임을 나타내듯, 성령은 우리가 하나님의 자녀요 소유라는 보증입니다. 보증으로 오신 성령이 떠나신다면 구원을 다시 받아야 한다는 말이 됩니다. 그러므로 성령은 우리 몸이 구속되는 날까지 떠나지 않으십니다(엡 4:30). 성도가 불순종할 때 근심하시고 탄식하시지만 결코 떠나지 않으십니다. 예수님도 보혜사가 영원히 함께 있게 하겠다고 약속하셨습니다(요 14:16-17).',1],
+['창',1,'3','전능하신 하나님께서 왜 6일에 걸쳐 창조하셨나요?','전능하신 하나님은 한순간에 모든 것을 창조하실 수 있지만 6일이라는 과정을 택하셨습니다. 창세기 1장은 비유가 아니라 실제 창조입니다. 하나님은 이로써 창조의 순서를 보여 주시고, 사람의 영혼에 이루어질 일도 미리 보여 주셨습니다. 고린도후서 4:6은 어두운 데 빛을 비추신 하나님이 우리 마음에 빛을 비추셨다고 하여, 사람의 마음을 지구에 비유합니다. 혼돈하고 공허하며 어두웠던 태초의 땅은 거듭나기 전의 우리 마음과 같습니다. 빛이 비치면서 땅이 아름답게 바뀌었듯, 복음이 마음에 비치고 성령이 역사하시면 영혼에 질서가 생기고 생명이 충만해져 점점 그리스도의 형상을 이룹니다. 6일의 과정은 인류 역사도 함축합니다. 빛과 어둠이 나뉜 것은 아담이 선악을 알게 된 일과, 궁창 위아래의 물이 나뉜 것은 대홍수와 통합니다. 바다에서 육지가 드러난 것처럼 하나님은 열국 가운데 이스라엘을 구별하시고, 식물의 씨처럼 말씀의 씨를 주셨습니다. 그 말씀대로 그리스도께서 오셨고 복음으로 교회가 생겼으니, 성경에서 해는 예수님을, 달은 교회를 상징합니다. 물고기와 새는 세상에 속한 사람과 하나님께 속한 사람이 나뉠 것을 예표합니다. 성경을 지나치게 영적으로만 푸는 것은 옳지 않지만, 창세기 1장은 이처럼 성경 전체를 함축하고 있습니다.',1],
+['창',1,'14-16','첫째 날의 빛과 넷째 날의 빛은 어떻게 다른가요?','창세기 1장에는 "창조하다"와 "만들다"라는 두 말이 나옵니다. 창조는 없는 데서 있게 하는 것이고, 만드는 것은 이미 있는 것의 형태를 바꾸는 것입니다. 이 장에서 창조라는 말은 전혀 새로운 종류가 생길 때 쓰였습니다. 1절에서는 해와 달과 별과 지구를 포함한 물질계 전체를, 다섯째 날에는 물질과 식물에는 없는 혼을 가진 물고기와 새를(창 1:21), 여섯째 날에는 하나님의 형상을 따라 영적인 존재인 사람을 창조하셨습니다(창 1:27). 땅의 짐승과 육축에는 "만드시니"라고 했는데(창 1:25), 혼을 가진 존재는 이미 다섯째 날에 창조되었기 때문입니다. 이 두 말을 구분하면 답을 쉽게 찾을 수 있습니다. 1절에서 물질계가 창조될 때 해와 달과 별을 만드는 데 필요한 모든 재료도 이미 마련되었습니다. 하나님은 첫째 날에 태양의 원형이 되는 물질 덩어리에 빛을 발하게 하셨습니다(창 1:3-5). 그리고 넷째 날에는 지금과 같은 태양계로 만드셔서 낮에는 해가, 밤에는 달과 별이 땅에 비치게 하셨습니다(창 1:15-17). 그러므로 첫째 날의 빛과 넷째 날의 빛은 똑같은 물리적인 빛입니다.',1],
+['창',2,'15','아담 두 사람뿐인데 에덴을 무엇으로부터 "지키게" 하셨나요?','하나님은 에덴동산을 창설하시고, 생기를 불어넣어 생령이 된 아담을 그곳에 두셨습니다. 아가서에서 솔로몬이 술람미 여인을 동산에 비유했듯(아 4:12), 동산은 성도와 교회의 그림자입니다. 흙덩이에 불과한 것에 생기를 넣어 살게 하신 사람을 에덴에 두신 것처럼, 하나님은 구원받아 생명을 얻은 성도를 교회에 두십니다. 에덴에 강이 흘렀듯 구원받은 사람들 가운데 성령이 흐르시고, 동산에 살아가는 데 필요한 것이 다 있었듯 교회에는 신앙생활에 필요한 모든 것이 있습니다. 동산에 두 사람뿐이었는데도 지키라고 하신 것은 마귀가 와 있었기 때문입니다. 창조의 둘째 날에는 "하나님의 보시기에 좋았더라"는 말씀이 나오지 않는데, 궁창을 만드실 때 마귀가 와 있었기 때문이라고 추정할 수 있습니다. 성경도 마귀를 "공중의 권세 잡은 자"라고 합니다(엡 2:2). 마귀가 노리고 있었으므로 동산을 지키라고 하신 것입니다. 이처럼 마귀는 지금도 교회를 무너뜨리려고 틈을 엿보고 있습니다. 그래서 바울은 성도들에게 성령이 하나 되게 하신 것을 힘써 지키라고 했습니다(엡 4:3).',1],
+['창',4,'17','아담과 하와의 자녀들은 누구와 결혼했나요?','아담과 하와는 많은 자녀를 낳았고, 결혼이라는 제도를 통해 자녀들을 짝지어 출가시켰습니다. 성경에는 가까운 친족끼리 결혼한 예가 많이 나옵니다. 아브라함의 아내 사라는 이복동생이었고, 이삭과 리브가도 친족이었습니다. 하나님은 결혼이라는 제도 없이 근친상간을 했을 때는 죄로 여기시고 심판하셨습니다. 그러나 가까운 친족이라도 결혼이라는 제도를 통했을 때는 성경적으로 문제가 되지 않았습니다. 또 옛날에는 친족끼리 결혼하더라도 해로운 열성인자를 가지고 있을 확률이 그리 높지 않았던 것으로 보입니다. 세월이 흐르면서 근친 간의 결혼으로 생물학적인 문제가 있는 아이가 태어날 소지가 높아졌습니다. 그래서 오늘날에는 건강한 자손을 위해 거의 모든 나라가 근친 간의 결혼을 법으로 금지하고 있습니다.',1],
+['창',6,'1-4','"하나님의 아들들"과 "네피림"은 누구인가요?','네피림은 원문의 말을 그대로 옮긴 것으로, 대신할 적합한 말이 없었기 때문입니다. 보통 사람과 비교할 수 없을 만큼 큰 거구의 사람들이었습니다. "하나님의 아들들"을 천사로 보고, 천사가 사람과 결혼해 네피림을 낳았다는 주장은 틀렸습니다. 네피림은 두 무리가 섞이기 전에도 땅에 있었고(창 6:4), 천사는 영적인 존재라 자식을 낳을 수 없습니다(막 12:25). 성경에서 하나님의 아들은 천사를 가리킬 때도 있고 구원받은 사람을 가리킬 때도 있습니다. 창세기 6장에서는 5장에 나오는 셋의 후손을 말하며, 사람의 딸들은 4장에 나오는 가인의 후손입니다. 홍수 전에도 정결한 짐승으로 제사를 드리며 장차 오실 메시아를 기다리던 사람들이 있었는데, 이들이 셋의 후손이었습니다. 그러나 그들은 구별된 삶을 살지 못하고 사람의 딸들과 섞여 세상적으로 변해 갔고, 노아와 그 식구들만 구별되어 살았습니다. 당시 구원받은 사람이 여덟 명뿐이었던 것은 아닙니다. 홍수 때 육체로 살아남은 사람이 여덟 명이었고, 나머지 하나님의 아들들은 징계로 죽임을 당했습니다. 가인의 후손은 믿지 않아 육과 영이 멸망했지만, 셋의 후손은 육체는 죽었어도 영은 주님이 죗값을 치르실 때까지 옥에 있었습니다. 그리스도께서 옥에 있는 영들을 찾아가 구해 주셨습니다(벧전 3:19-20).',1],
+['신',7,'1-2','사랑의 하나님이 왜 가나안 족속을 진멸하라 하셨나요?','하나님은 본질이 사랑이시며(요일 4:16), 성경 전체가 하나님의 사랑을 말씀합니다. 그러나 성경이 말하는 참사랑은 불의를 기뻐하지 않고 진리와 함께합니다(고전 13:6). 하나님을 등지는 것은 곧 진리를 대적하는 것입니다. 하나님은 그런 사람도 불쌍히 여기시고 오래 참으시지만, 끝까지 등지고 거짓을 고집하면 결국 심판이 있습니다. 잘못을 무조건 감싸 주는 것은 사랑이 아닙니다. 가나안 일곱 족속을 진멸하라는 명령은(신 7:1-2) 잔인하고 부당해 보이기 쉽지만, 하나님은 처음부터 무조건 죽이라고 하지 않으셨습니다. 아브라함에게 그 땅을 약속하실 때, 후손이 사 대 만에 돌아올 것이라 하시며 아모리 족속의 죄악이 아직 가득 차지 않았다고 이유를 밝히셨습니다(창 15:13-16). 그들의 죄가 가득 차기까지 400년 정도의 시간이 있었던 것입니다. 하나님은 그동안 오래 참으시며 돌이킬 기회를 주셨습니다. 그러나 그들이 돌이킬 수 없을 만큼 더럽고 가증한 일로 온 땅을 채우자(스 9:11), 그때에야 이스라엘을 통해 심판하셨습니다. 하나님은 이스라엘에게도 자신들의 의로움 때문에 그 땅을 얻었다고 생각하지 말라고 하셨습니다. 그 민족들이 악하기 때문에 쫓아내신 것이라고 여러 차례 말씀하셨습니다(신 9:4).',1],
 ['신',24,'16','조상의 죄 때문에 후손 이스라엘이 환난을 당하는 것은 억울하지 않나요?','예수님은 자신을 못 박은 사람들의 죄까지 지셨고, 사도들의 복음을 듣고 마음이 찔린 유대인들이 구원받아 초대교회를 이루었습니다. 끝까지 복음을 거부한 사람들은 하나님이 얼굴을 숨기시고 내버려 두셔서 비참한 역사를 겪었습니다. 그러나 하나님은 죄를 깨닫고 돌이키는 사람은 언제나 건지셨습니다. 저주가 선포된 가운데서도 라합과 모압 여인 룻이 구원받았듯, 개인적으로 억울하다고 할 수 없습니다.',1],
 ['살전',4,'16-17','7년 환난 전에 성도가 휴거된다는 근거는 무엇인가요?','예언 해석에는 언약주의, 세대주의, 역사주의 관점이 있는데, 이스라엘을 빼고 보면 계시록을 이해할 수 없습니다. 성경에는 유대인, 이방인, 하나님의 교회의 세 부류가 있고, 주님의 재림은 두 단계로 이루어집니다. 7년 환난 직전에 성도들이 공중으로 들림받는 공중 재림(살전 4:17)과, 환난 끝에 성도들과 함께 감람산에 오시는 지상 재림(슥 14:4)입니다. 이는 초대교회부터 가르쳐 온 교리와 일치합니다.',1],
 ['마',24,'9-13','"너희를 죽이리니"라는 말씀은 성도가 죽음을 각오해야 한다는 뜻인가요?','마태복음 24장은 주로 유대인에게 하신 말씀으로, "너희"는 유대인을 가리킵니다. 마지막 시대의 징조로 반유대주의가 득세하고, 7년 환난 때 유대인이 극심한 박해를 받게 될 것을 말씀하신 것입니다. 성경은 이를 "야곱의 환난의 때"라 합니다(렘 30:7). 한편 누가복음 21장의 비슷한 말씀은 교회사 속에서 성도들이 받을 핍박을 말씀하며, "머리털 하나도 상치 아니하리라" 약속하셨습니다.',1],
@@ -4075,33 +4075,33 @@ const BI={
 };
 /* 성경묵상방법(예시) 요약 */
 const MED={
-why:['성경을 읽는 가장 큰 유익은 삶의 변화예요. 구원받은 뒤에도 삶이 그대로라면 말씀을 제대로 묵상하지 않았다는 신호예요.',[['모든 성경은 하나님의 감동으로 된 것으로 교훈과 책망과 바르게 함과 의로 교육하기에 유익하니 이는 하나님의 사람으로 온전케 하며 모든 선한 일을 행하기에 온전케 하려 함이니라','딤후 3:16-17']]],
+why:['성경을 읽는 가장 큰 유익은 삶의 변화예요. 구원받은 뒤에도 삶이 그대로라고 느껴진다면, 말씀 앞에 조금 더 오래 머물러 보라는 다정한 초대예요.',[['모든 성경은 하나님의 감동으로 된 것으로 교훈과 책망과 바르게 함과 의로 교육하기에 유익하니 이는 하나님의 사람으로 온전케 하며 모든 선한 일을 행하기에 온전케 하려 함이니라','딤후 3:16-17']]],
 heart:[['간절히 사모하는 마음','갓난 아이들같이 순전하고 신령한 젖을 사모하라','벧전 2:2'],['하나님의 음성을 듣는 설렘','하나님의 말씀을 받을 때에 사람의 말로 아니하고 하나님의 말씀으로 받음이니','살전 2:13'],['전심으로 순종하려는 마음','사람이 하나님의 뜻을 행하려 하면 이 교훈이 하나님께로서 왔는지 알리라','요 7:17'],['기도로 읽기','내 눈을 열어서 주의 법의 기이한 것을 보게 하소서','시 119:18'],['경건의 훈련','오직 경건에 이르기를 연습하라','딤전 4:7']],
-steps:[['관찰','육하원칙(누가·언제·어디서·무엇을·왜·어떻게)으로 읽고, 반복해서 자세히 봐요.'],['해석','앞뒤 문맥을 살펴요. 난해한 곳은 예수님이 답인 경우가 많아요.'],['적용','가장 중요한 단계예요. 반성과 다짐, 새 기도제목으로 이어져야 해요.']],
+steps:[['관찰','육하원칙(누가·언제·어디서·무엇을·왜·어떻게)으로 읽고, 반복해서 자세히 봐요.'],['해석','앞뒤 문맥을 살펴요. 난해한 곳은 예수님이 답인 경우가 많아요.'],['적용','가장 중요한 단계예요. 나를 돌아보고 다짐하는 마음이 새 기도제목으로 이어지게 해요.']],
 diary:['본문','본문 요약(주제)','등장인물','언제 벌어진 일인가','어려운 내용','본문에 나타난 하나님(예수님)','중심 교훈','내 생활에의 적용'],
 sample:['창 9:20-28 · 노아와 세 아들',[['질서','은혜를 잊고 하나님이 세우신 질서를 엎은 함. 부족한 윗사람이라도 섬기는 것이 순종이에요.'],['비난과 불평','같은 일을 보고 함은 허물을, 셈과 야벳은 은혜를 봤어요. 축복과 저주는 환경이 아니라 선택에서 갈려요.'],['평소의 마음','시험은 평소의 마음을 드러내요. 죄는 그때그때 자백하고, 분을 내어도 하루를 넘기지 말아요.']]],
 ways:['하루 몇 절 깊이 묵상 (QT)','하루 몇 장씩 1년 1독','한 권씩 공부 (성경아카데미)','주제별 공부','인물별 공부 (최고의 인물, 예수님)'],
-tips:['새 권을 시작하기 전에 배경을 먼저 익히면 큰 도움이 돼요. 이 앱의 권별 안내를 먼저 읽어 보세요.','하루 분량 중 최소 한 장은 묵상 방법대로 깊이 보고, 나머지는 주제만 정리해도 괜찮아요.','콩나물 물주기처럼: 막히는 곳은 (?) 표시하고 일단 넘어가 하루 분량을 채워요. 나중에 전도인에게 물어보세요.','기록해야 정리되고 반성할 수 있어요. 묵상은 꼭 신앙일기로 남겨요.'],
+tips:['새 권을 시작하기 전에 배경을 먼저 익히면 큰 도움이 돼요. 이 앱의 권별 안내를 먼저 읽어 보세요.','하루 분량 중 최소 한 장은 묵상 방법대로 깊이 보고, 나머지는 주제만 정리해도 괜찮아요.','콩나물 물주기처럼: 막히는 곳은 (?) 표시하고 일단 넘어가 하루 분량을 채워요. 나중에 전도인에게 물어보세요.','기록하면 마음이 정리되고 나를 돌아볼 수 있어요. 묵상은 꼭 신앙일기로 남겨요.'],
 sds:{src:'서도석 목사 『성경공부방법과 그 생활』 (생명의말씀선교회)',
-why:['성경은 information(지식)이 아니라 transformation(변화)을 주려고 기록되었어요. 읽고도 삶이 그대로라면 잘못 읽은 거예요.','하나님과 동행한다는 것은 곧 말씀과 동행하는 삶이에요. 말씀을 가까이하면 죄를 이기고, 멀리하면 죄가 가까워져요.','교회에서 배우는 것은 혼자 읽도록 자극할 뿐, 개인이 직접 읽는 것을 대신할 수 없어요. 물고기를 받기보다 잡는 법을 배워요.'],
+why:['성경은 information(지식)이 아니라 transformation(변화)을 주려고 기록되었어요. 읽은 말씀이 오늘 내 삶을 조금씩 새롭게 빚어 가도록 마음을 열어 드려요.','하나님과 동행한다는 것은 곧 말씀과 동행하는 삶이에요. 말씀을 가까이하면 죄를 이기고, 멀리하면 죄가 가까워져요.','교회에서 배우는 것은 혼자 읽도록 자극할 뿐, 개인이 직접 읽는 것을 대신할 수 없어요. 물고기를 받기보다 잡는 법을 배워요.'],
 taste:'한약 먹듯 억지로, 잡곡밥 먹듯 참으며 읽는 단계를 지나 아이스크림처럼 달게 읽게 돼요. 말씀의 입맛은 꾸준히 읽어야 길러져요.',
 ways:[
-['기도로 읽어라','성경을 기록하신 성령께서 직접 풀어 주셔야(‘저자 직강’) 깨달아져요. 내 무능함을 인정하고, 깨달은 대로 순종하겠다는 마음으로 구하세요.','눅 11:13 · 시 119:18'],
+['기도로 읽어라','성경을 기록하신 성령께서 직접 풀어 주셔야(‘저자 직강’) 깨달아져요. 내 힘으로는 다 알 수 없음을 겸손히 고백하고, 깨달은 대로 순종하겠다는 마음으로 구하세요.','눅 11:13 · 시 119:18'],
 ['성경 자체를 읽어라','해설서나 신앙서적보다 성경 본문을 먼저, 직접 읽어요. 베뢰아 사람들처럼 들은 말씀이 그러한가 날마다 확인해요.','사 34:16 · 행 17:11'],
 ['유익한 신앙서적을 읽어라','주식은 성경, 신앙서적은 간식이에요. 시대를 넘어 앞서간 성도들과 교제하게 해 줘요. 이미 검증된 추천도서를 고르세요.','고전 14:36'],
 ['관찰 → 해석 → 적용 순서로','관찰 없이 해석하면 처음 각도가 조금 틀어진 비행기처럼 엉뚱한 곳에 닿아요. 적용 없는 해석은 정성껏 요리해 버리는 음식과 같아요. 적용할 때 물어보세요: 본받을 모범인가? 피해야 할 죄인가? 내게 주신 약속인가? 배울 기도인가?','막 4:24 · 고전 10:31'],
 ['꾸준히, 반복해서 읽어라','기도하고 아무 데나 펼치는 읽기는 엉뚱한 결론을 낳아요. 밥을 날마다 먹듯 정해 놓고 읽고, 되새김질하듯 곱씹어요.','시 1:2 · 잠 8:34'],
-['자투리 시간을 활용하라','출퇴근길에 듣는 성경, 지갑 속 말씀, 눈앞에 붙여 둔 구절. “시간이 없었던 게 아니라 마음이 없었다”는 말을 듣지 않도록요.','엡 5:16'],
+['자투리 시간을 활용하라','출퇴근길에 듣는 성경, 지갑 속 말씀, 눈앞에 붙여 둔 구절. 바쁜 하루 틈틈이 말씀이 내 마음을 찾아오게 해요.','엡 5:16'],
 ['중요한 말씀은 암송하라','먼저 성경 66권의 순서, 그리고 복음과 하나님의 임재에 관한 구절을 외워요. 외우려 애쓰는 과정 자체가 묵상이에요.','시 119:11'],
 ['순종의 의지를 가지고 읽어라','행하려는 만큼 깨달아져요. 운전을 원리만으로 못 하듯 경건도 연습해야 익숙해져요.','요 7:17 · 딤전 4:7'],
 ['신약에 익숙해진 뒤 구약을 함께','처음 읽는다면 신약부터 읽어요. 그다음엔 앞바퀴와 뒷바퀴처럼 ‘신약 몇 장, 구약 몇 장’ 함께 읽어 나가요.','갈 3:24'],
 ['때로는 넓게, 때로는 좁게','카메라처럼 한 구절을 깊이 보기도 하고, 한 권을 단번에 읽기도 해요(짧게는 에베소서·소예언서, 길게는 창세기·사도행전). 앞뒤 문맥을 꼭 함께 봐요.','눅 24:27'],
 ['주제별로 공부하라','지금 내 삶에서 부딪힌 문제(유혹·염려 등)와 관련된 주제부터 시작하면 흥미가 붙어요. 성구사전이 도움이 돼요.','딤후 3:16'],
-['인물별로 공부하라','베드로·바울·다니엘이 어떻게 그런 사람이 되었는지, 가룟 유다·아나니아와 삽비라는 왜 실패했는지 살펴 내 삶에 적용해요.','롬 15:4'],
+['인물별로 공부하라','베드로·바울·다니엘이 어떻게 그런 사람이 되었는지, 가룟 유다·아나니아와 삽비라는 왜 넘어졌는지 살펴 내 삶에 비추어 봐요.','롬 15:4'],
 ['기록하며 읽어라','성경노트(바인더가 정리하기 좋아요)와 성경 여백에 깨달음을 적어요. 성경은 손때가 묻도록 보세요.','합 2:2'],
 ['지리를 알고 읽어라','성경지도를 곁에 두면 현장감이 생겨요. 남풍은 덥고 서쪽 구름은 비를 몰고 오는 땅(눅 12:54-55), 예루살렘으로 ‘올라가고’ 여리고로 ‘내려가는’ 지형처럼요.','눅 10:30'],
 ['그 자리에 있는 것처럼 읽어라','풍랑 속에 잠드신 예수님의 피곤함, 위선을 향한 분노를 느끼며 읽으면 말씀이 살아나요.','막 4:38'],
-['새로운 마음으로 읽어라','“이미 아는 말씀”이라는 생각이 성경공부를 망쳐요. 너무 익숙해지면 다른 판의 성경이나 외국어 성경으로 읽어 보세요.','시 119:18']],
+['새로운 마음으로 읽어라','“이미 아는 말씀”이라는 생각이 들 때면 새 은혜를 놓치기 쉬워요. 너무 익숙해지면 다른 판의 성경이나 외국어 성경으로 읽어 보세요.','시 119:18']],
 hard:'모르는 구절은 마음에 담아 두고 계속 읽어 나가요. 난해한 구절에 매달리기보다 이미 깨달은 말씀에 순종하며 살아가면, 필요한 때에 하나님이 깨닫게 하세요. 잘못 알던 것도 적당한 때에 바로잡아 주세요.',
 help:[
 ['해설 성경은 나중에','해설 없는 성경으로 먼저 스스로 묵상하고, 해설은 참고로만 봐요. 사람의 해설은 무오한 말씀이 아니에요.'],
@@ -4203,7 +4203,7 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=normS(JSON.parse(raw))}catch(e)
 function rollYear(o){if(!o.ry){o.ry=YR;return false}if(o.ry>=YR)return false;if(Object.keys(o.r).length)o.rh[o.ry]=o.r;o.r={};o.rx={};o.ry=YR;return true}
 if(rollYear(S)){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let storageOk=true;
-const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(storageOk&&!CL){storageOk=false;toast('이 브라우저에서는 저장이 되지 않아요. 백업 복사를 이용해 주세요.')}}};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(storageOk&&!CL){storageOk=false;toast('이 브라우저에는 기록을 담아 둘 수 없어요. 소중한 기록이 사라지지 않도록 백업을 복사해 두세요.')}}};
 const save=()=>{saveLocal();cloudSave()};
 
 /* 개인별 클라우드 저장: 로그인한 사람마다 자기 기록(data/users/<id>/state) */
@@ -4214,7 +4214,7 @@ async function cloudPush(){
   const j=JSON.stringify(S);if(j===lastCloud){clT=null;setSync();return}
   clBusy=true;
   try{await CL.ref.set({j,t:Date.now()});lastCloud=j;setSync()}
-  catch(e){setSync('계정 저장 실패 · 이 기기에는 저장됨');const s=document.getElementById('syncInfo');if(s)s.textContent='계정 저장 실패: '+((e&&e.message)||e)}
+  catch(e){setSync('이 기기에 저장했어요 · 계정은 대기 중');const s=document.getElementById('syncInfo');if(s)s.textContent='계정에는 아직 담지 못했어요: '+((e&&e.message)||e)}
   finally{clBusy=false;clT=null;if(clAgain){clAgain=false;cloudPush()}}
 }
 function mergeS(a,b){
@@ -4256,13 +4256,13 @@ function applyCloud(j){
       if(s)s.textContent='읽기 체크와 묵상 기록은 이 휴대폰(브라우저)에 저장돼요. 사람마다 자기 휴대폰에 자기 기록이 따로 남아요. 휴대폰을 바꾸기 전에는 아래 백업을 복사해 두세요.';return}
     setSync('계정 연결 중…');
     const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-    if(!db)return why('저장소 연결 안 됨');
-    if(!user)return why('로그인 정보 없음');
-    const id=await user.id();if(!id)return why('로그인 정보 없음');
+    if(!db)return why('저장소에 아직 연결되지 않았어요');
+    if(!user)return why('로그인하지 않은 상태예요');
+    const id=await user.id();if(!id)return why('로그인하지 않은 상태예요');
     try{const me=await user.me();WHO=(me&&me.name)||''}catch(e){}
     const ref=db.doc('data/users/'+id+'/state');
     let snap=null;
-    for(let t=0;t<3&&!snap;t++){try{snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))])}catch(e){SYNC_WHY='계정 읽기 실패: '+((e&&e.message)||e);await new Promise(r=>setTimeout(r,1500))}}
+    for(let t=0;t<3&&!snap;t++){try{snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))])}catch(e){SYNC_WHY='계정 기록을 아직 불러오지 못했어요: '+((e&&e.message)||e);await new Promise(r=>setTimeout(r,1500))}}
     if(!snap)return setSync();
     const j=snap.exists?(snap.data()||{}).j:null;
     CL={ref};SYNC_WHY='';
@@ -4338,7 +4338,7 @@ function renderReads(){
   $('#ringTx').textContent=`${n}/${tot}`;
   const dm=$('#doneMsg');
   dm.className='donemsg'+(n===tot?' ok':'');
-  dm.textContent=n===tot?'오늘 읽을 말씀을 모두 마쳤어요. 묵상과 기도로 마무리해 보세요.':`${tot-n}개 본문이 남았어요.`;
+  dm.textContent=n===tot?'오늘 말씀을 모두 읽으셨네요. 참 귀한 걸음이에요. 마음에 남은 말씀을 품고 기도로 하루를 마무리해 보세요.':`${tot-n}개 본문이 기다리고 있어요. 천천히 읽어도 괜찮아요.`;
   $('#todayGuide').innerHTML='<span>권별 안내</span>'+booksOf(e).map(b=>`<button class="gchip" data-act="book" data-b="${b}">${ARR}${esc(BOOK[b])}</button>`).join('');
 }
 
@@ -4365,13 +4365,13 @@ function renderMonth(){
   }).join('');
   const ms=`${m.y}-${pad(m.mo)}-01`,me=`${m.y}-${pad(m.mo)}-31`;
   const mev=list.filter(x=>x.s<=me&&x.e>=ms&&x.k!=='term'&&x.k!=='reg');
-  $('#mEv').innerHTML=mev.length?mev.map(x=>evLi(x)).join(''):'<li class="empty">이달에는 등록된 일정이 없어요.</li>';
+  $('#mEv').innerHTML=mev.length?mev.map(x=>evLi(x)).join(''):'<li class="empty">이달은 아직 비어 있어요. 함께할 기쁜 일정을 적어 보세요.</li>';
 }
 
 /* 일정 */
 function renderSchedule(){
   const list=allEv(),nx=list.find(x=>x.e>=TK&&x.k!=='term'&&x.k!=='reg');
-  $('#nextEv').innerHTML=nx?`<p>다가오는 일정</p><h1>${esc(nx.t)}</h1><p class="meta">${esc(fmtR(nx))}${nx.sub?'<br>'+esc(nx.sub):''}</p><span class="dd">${dday(nx)}</span>`:`<p>다가오는 일정</p><h1>${YR}년 일정을 모두 마쳤어요</h1>`;
+  $('#nextEv').innerHTML=nx?`<p>다가오는 일정</p><h1>${esc(nx.t)}</h1><p class="meta">${esc(fmtR(nx))}${nx.sub?'<br>'+esc(nx.sub):''}</p><span class="dd">${dday(nx)}</span>`:`<p>다가오는 일정</p><h1>${YR}년 일정을 은혜 가운데 모두 마쳤어요</h1>`;
   const RVS=EV.filter(x=>x.k==='rev'&&x.s.startsWith(YR+'-'));
   $('#revs').innerHTML=RVS.length?'':`<p class="empty">${YR}년 대전도 집회 일정은 교회 일정이 정해지면 앱 업데이트로 들어와요.</p>`;
   if(RVS.length)$('#revs').innerHTML=RVS.map(x=>{const a=dOf(x.s),b=dOf(x.e),dd=dday(x);return `<div class="rev${dd==='지난 일정'?' past':''}" style="--k:${MO[moIdx(a.getFullYear(),a.getMonth()+1)].c}"><div class="cal"><b>${a.getMonth()+1}월</b><span>${a.getDate()}–${b.getMonth()!==a.getMonth()?(b.getMonth()+1)+'/':''}${b.getDate()}일</span></div><div><h3>${esc(x.sub.split(' · ')[1]||'')}</h3><p>${WD[a.getDay()]}요일부터 ${b.getMonth()!==a.getMonth()?(b.getMonth()+1)+'월 '+b.getDate()+'일 ':''}${WD[b.getDay()]}요일까지 · ${RV}</p><em>${dd}</em></div></div>`}).join('');
@@ -4384,7 +4384,7 @@ function renderSchedule(){
     const g=f.filter(x=>x.s>=ms&&x.s<=me);
     if(g.length)h+=`<div class="mgroup"><h3 style="--c:${m.c}"><i></i>${m.y===PY?PY+'년 12월':m.mo+'월'}</h3><ul class="evl">${g.map(x=>evLi(x,true)).join('')}</ul></div>`;
   });
-  $('#yList').innerHTML=h||'<p class="empty">해당하는 일정이 없어요.</p>';
+  $('#yList').innerHTML=h||'<p class="empty">여기에 담긴 일정이 아직 없어요.</p>';
 }
 
 /* 진도 */
@@ -4402,7 +4402,7 @@ function renderProgress(){
   const notes=plan.filter(hasNote).length;
   const YN=Y27.length;
   $('#yPct').textContent=Math.round(done/YN*100)+'%';
-  $('#yDays').textContent=`${YN}일 중 ${done}일을 완주했어요`;
+  $('#yDays').textContent=`${YN}일 중 ${done}일을 말씀과 함께 걸어왔어요`;
   $('#yFill').style.width=done/YN*100+'%';
   $('#yStats').innerHTML=[[cur+'일','연속 읽기'],[best+'일','최장 연속'],[ch.toLocaleString()+'장','읽은 장'],[notes+'일','묵상·기도 기록']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   $('#yBooks').innerHTML=Object.entries(K).map(([k,[a,t,c]])=>`<div class="brow"><span>${k}</span><div class="btrack" style="--c:${c}"><i style="width:${a/t*100}%"></i></div><small>${a} / ${t}장</small></div>`).join('')+'<p style="font-size:13px;color:var(--sub);margin-top:8px">구약 1독 · 신약 1독 · 시편과 잠언 2독</p>';
@@ -4418,18 +4418,18 @@ function renderNotes(){
     const e=plan[sel],g=st(e.key).g||[],open=new Set([...document.querySelectorAll('.pl[open]')].map(x=>+x.dataset.i));
     $('#plDay').innerHTML=`<b>${e.mo}월 ${e.d}일</b> · ${g.length} / ${PL.length} 항목 기도`;
     const vs=a=>a.map(([t,r])=>`<blockquote>${esc(t)}<cite>${esc(r)}</cite></blockquote>`).join('');
-    $('#plList').innerHTML=PL.map(([t,sub,nt,v],i)=>{const on=g.includes(i);return `<details class="pl${on?' did':''}" data-i="${i}"${open.has(i)?' open':''}><summary><span class="no">${i+1}</span><b>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</b><button class="chk" data-act="plchk" data-i="${i}" aria-pressed="${on}" aria-label="오늘 이 항목으로 기도함"><span class="box">${CHECK}</span></button></summary><div class="body">${nt?`<p class="note2">${esc(nt)}</p>`:''}${vs(v)}<label class="sr" for="pl${i}">나의 기도 대상과 제목</label><textarea id="pl${i}" data-pl="${i}" placeholder="이 항목에서 기도할 이름이나 제목을 적어두세요">${esc(S.pl[i]||'')}</textarea></div></details>`}).join('');
+    $('#plList').innerHTML=PL.map(([t,sub,nt,v],i)=>{const on=g.includes(i);return `<details class="pl${on?' did':''}" data-i="${i}"${open.has(i)?' open':''}><summary><span class="no">${i+1}</span><b>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</b><button class="chk" data-act="plchk" data-i="${i}" aria-pressed="${on}" aria-label="오늘 이 항목으로 기도함"><span class="box">${CHECK}</span></button></summary><div class="body">${nt?`<p class="note2">${esc(nt)}</p>`:''}${vs(v)}<label class="sr" for="pl${i}">나의 기도 대상과 제목</label><textarea id="pl${i}" data-pl="${i}" placeholder="마음에 품고 기도할 이름이나 제목을 적어 주세요">${esc(S.pl[i]||'')}</textarea></div></details>`}).join('');
     $('#whyNo').innerHTML=WHY.map(([t,v],i)=>`<div><dt>${'①②③④⑤⑥'[i]} ${esc(t)}</dt>${v.map(([x,r])=>`<dd>${esc(x)} (${esc(r)})</dd>`).join('')}</div>`).join('');
   }
   else if(seg===0){
     const q=$('#q').value.trim();
     const es=plan.filter(hasNote).filter(e=>{if(!q)return true;const s=S.d[e.key];return (s.m+' '+s.p+' '+e.items.map(x=>x.code).join(' ')).includes(q)}).reverse();
-    $('#nList').innerHTML=es.length?es.map(e=>{const s=S.d[e.key];return `<button class="note" data-act="day" data-i="${e.i}" style="--c:${MO[e.m].c}"><header><i></i><b>${e.y===PY?PY+'년 ':''}${e.mo}월 ${e.d}일 ${WD[e.w]}요일</b><span>${e.items.map(x=>x.code).join(' · ')}</span></header>${(s.m||'').trim()||penHas(s.hm)?`<p><em>묵상</em>${esc(s.m||'')}${penHas(s.hm)?`<img class="penni" alt="묵상 손글씨" loading="lazy" src="${penImg(s.hm,480)}">`:''}</p>`:''}${(s.p||'').trim()||penHas(s.hp)?`<p><em>기도</em>${esc(s.p||'')}${penHas(s.hp)?`<img class="penni" alt="기도 손글씨" loading="lazy" src="${penImg(s.hp,480)}">`:''}</p>`:''}</button>`}).join(''):`<p class="empty">${q?'찾는 내용이 없어요.':'아직 기록한 묵상이 없어요. 오늘 화면에서 첫 묵상을 적어보세요.'}</p>`;
+    $('#nList').innerHTML=es.length?es.map(e=>{const s=S.d[e.key];return `<button class="note" data-act="day" data-i="${e.i}" style="--c:${MO[e.m].c}"><header><i></i><b>${e.y===PY?PY+'년 ':''}${e.mo}월 ${e.d}일 ${WD[e.w]}요일</b><span>${e.items.map(x=>x.code).join(' · ')}</span></header>${(s.m||'').trim()||penHas(s.hm)?`<p><em>묵상</em>${esc(s.m||'')}${penHas(s.hm)?`<img class="penni" alt="묵상 손글씨" loading="lazy" src="${penImg(s.hm,480)}">`:''}</p>`:''}${(s.p||'').trim()||penHas(s.hp)?`<p><em>기도</em>${esc(s.p||'')}${penHas(s.hp)?`<img class="penni" alt="기도 손글씨" loading="lazy" src="${penImg(s.hp,480)}">`:''}</p>`:''}</button>`}).join(''):`<p class="empty">${q?'찾으시는 내용이 아직 없어요. 다른 말로 찾아보시겠어요?':'첫 묵상을 기다리고 있어요. 오늘 마음에 와닿은 한 구절부터 적어 보세요.'}</p>`;
   }else{
     const open=S.p.filter(x=>!x.a),ans=S.p.filter(x=>x.a);
     $('#pFil').innerHTML=`<button data-act="pfil" data-k="open" aria-pressed="${pfil==='open'}">기도 중 ${open.length}</button><button data-act="pfil" data-k="ans" aria-pressed="${pfil==='ans'}">응답 받음 ${ans.length}</button>`;
     const l=(pfil==='open'?open:ans).slice().reverse();
-    $('#pList').innerHTML=l.length?l.map(x=>`<div class="pr${x.a?' ans':''}"><button class="box" data-act="pans" data-id="${esc(x.id)}" aria-label="${x.a?'응답 표시 해제':'응답 받음으로 표시'}" aria-pressed="${!!x.a}" style="width:44px;height:44px;border:0;display:grid;place-items:center"><span class="box" style="color:inherit;background:inherit;border-color:inherit">${CHECK}</span></button><div><b>${esc(x.t)}</b><span>${new Date(x.c).toLocaleDateString('ko-KR')} 시작${x.a?' · '+new Date(x.a).toLocaleDateString('ko-KR')+' 응답':''}</span></div><button class="ib" data-act="pdel" data-id="${esc(x.id)}" aria-label="기도제목 삭제"><svg class="ico" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join(''):`<p class="empty">${pfil==='open'?'기도제목을 적고 응답을 기다려 보세요.':'응답 받은 기도제목이 여기에 모여요.'}</p>`;
+    $('#pList').innerHTML=l.length?l.map(x=>`<div class="pr${x.a?' ans':''}"><button class="box" data-act="pans" data-id="${esc(x.id)}" aria-label="${x.a?'응답 표시 해제':'응답 받음으로 표시'}" aria-pressed="${!!x.a}" style="width:44px;height:44px;border:0;display:grid;place-items:center"><span class="box" style="color:inherit;background:inherit;border-color:inherit">${CHECK}</span></button><div><b>${esc(x.t)}</b><span>${new Date(x.c).toLocaleDateString('ko-KR')} 시작${x.a?' · '+new Date(x.a).toLocaleDateString('ko-KR')+' 응답':''}</span></div><button class="ib" data-act="pdel" data-id="${esc(x.id)}" aria-label="기도제목 삭제"><svg class="ico" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join(''):`<p class="empty">${pfil==='open'?'마음속 기도를 적어 보세요. 하나님은 작은 신음에도 귀 기울이세요.':'하나님이 들어주신 기도가 이곳에 감사로 쌓여 가요.'}</p>`;
   }
 }
 
@@ -4593,7 +4593,7 @@ async function vCopy(){const d=$('#gdlg'),b=d.dataset.rb,c=d.dataset.rc,ps=[...d
   const txt=`${body}\n(${BOOK[b]} ${c}${b==='시'?'편':'장'} ${vRange(ns)}절, 개역한글)`;
   let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);ok=true}}catch(e){}
   if(!ok){const t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';d.appendChild(t);t.select();t.setSelectionRange(0,txt.length);try{ok=document.execCommand('copy')}catch(e){}t.remove()}
-  toast(ok?`${BOOK[b]} ${c}:${vRange(ns)} 복사했어요`:'복사하지 못했어요. 글자를 길게 눌러 복사해 주세요');if(ok)vClear()}
+  toast(ok?`${BOOK[b]} ${c}:${vRange(ns)} 복사했어요`:'복사가 잘 안 됐어요. 글자를 길게 누르면 복사할 수 있어요');if(ok)vClear()}
 function vClear(){$('#gdlg').querySelectorAll('.rtext p.sel').forEach(p=>p.classList.remove('sel'));vBar()}
 function vWave(){const d=$('#gdlg'),key=d.dataset.rb+'.'+d.dataset.rc;S.w=S.w||{};const W=S.w[key]||(S.w[key]={}),ps=[...d.querySelectorAll('.rtext p.sel')];if(!ps.length)return;const on=!ps.every(p=>p.classList.contains('wv'));
   ps.forEach(p=>{const v=p.dataset.v;p.classList.remove('sel');p.classList.toggle('wv',on);if(on)W[v]=1;else delete W[v]});
@@ -4605,12 +4605,12 @@ function readGrid(b,n,cur){return `${rcsBar()}<div class="rgrid" data-rb="${b}">
 function readBar(b){const n=chN(b),k=rd(b).size,p=n?Math.round(k/n*100):0;return `<div class="rbar" data-rbar="${b}"><span><b>${k}</b> / ${n}${chU(b)} 읽음</span><i><em style="width:${p}%"></em></i></div>`}
 function toggleRead(b,c){
   const R=rd(b);
-  if(R.has(c)){const n=rxN(b,c)+1;setRx(b,c,n);save();paintReads(b,c);toast(`${BOOK[b]} ${c}${chU(b)} ${n}번째 읽음! 잘하셨어요`);return}
+  if(R.has(c)){const n=rxN(b,c)+1;setRx(b,c,n);save();paintReads(b,c);toast(`${BOOK[b]} ${c}${chU(b)} ${n}번째 읽으셨어요! 말씀을 사랑하는 마음이 참 귀해요`);return}
   R.add(c);S.r[b]=[...R].sort((x,y)=>x-y);
   save();paintReads(b,c);
-  toast(`${BOOK[b]} ${c}${chU(b)} 읽음으로 저장했어요`);
+  toast(`${BOOK[b]} ${c}${chU(b)} 잘 읽으셨어요. 오늘도 한 걸음 더 나아갔어요`);
 }
-function unRead(b,c){const R=rd(b);R.delete(c);setRx(b,c,0);if(R.size)S.r[b]=[...R].sort((x,y)=>x-y);else delete S.r[b];save();paintReads(b,c);toast(`${BOOK[b]} ${c}${chU(b)} 읽음을 취소했어요`)}
+function unRead(b,c){const R=rd(b);R.delete(c);setRx(b,c,0);if(R.size)S.r[b]=[...R].sort((x,y)=>x-y);else delete S.r[b];save();paintReads(b,c);toast(`${BOOK[b]} ${c}${chU(b)} 읽음 표시를 되돌렸어요`)}
 function paintReads(b,c){
   document.querySelectorAll(`#gBody .rgrid[data-rb="${b}"] .rc`).forEach(x=>{const k=+x.dataset.c,n=rxN(b,k);x.classList.toggle('done',!!n);x.classList.remove('x2','x3','x4','x5');if(n>1){x.classList.add(xCls(n));x.dataset.x='×'+n}else delete x.dataset.x});
   document.querySelectorAll(`#gBody [data-rbar="${b}"]`).forEach(x=>{x.outerHTML=readBar(b)});
@@ -4622,7 +4622,7 @@ async function openRead(b,c){
   if(!d.open||!KRV)$('#gBody').innerHTML='<p class="kick">본문을 불러오는 중…</p>';
   if(!d.open)d.showModal();
   top0();
-  let K;try{K=await loadKRV()}catch(e){$('#gBody').innerHTML='<p>본문을 불러오지 못했어요. 브라우저를 최신으로 업데이트해 주세요.</p>';return}
+  let K;try{K=await loadKRV()}catch(e){$('#gBody').innerHTML='<p>본문을 아직 불러오지 못했어요. 브라우저를 새로 업데이트한 뒤 다시 열어 주시겠어요?</p>';return}
   const ch=K[b],n=ch.length;c=Math.min(Math.max(1,c|0),n);gCur=b;d.dataset.rb=b;d.dataset.rc=c;const isR=rd(b).has(c);
   const idx=ORDER.indexOf(b),pb=ORDER[idx-1],nb=ORDER[idx+1];
   const prev=c>1?[b,c-1]:pb?[pb,K[pb].length]:null,next=c<n?[b,c+1]:nb?[nb,1]:null;
@@ -4904,8 +4904,8 @@ function tourReveal(){const d=$('#gdlg');const els=d.querySelectorAll('.rv');if(
 let tq=[];function tquiz(l){const Z=window.PAN4,box=$('#tquiz');if(!box)return;const r=$('#tqr');
   if(!l){tq=[];box.querySelectorAll('.qs button').forEach(b=>{b.className='';b.disabled=false;b.querySelector('i')?.remove()});r.textContent='처음 일어난 일부터 차례로 눌러 보세요.';return}
   const b=box.querySelector(`.qs [data-l="${l}"]`),want=Z.quiz[tq.length];
-  if(l===want){tq.push(l);b.className='ok';b.disabled=true;b.insertAdjacentHTML('afterbegin',`<i>${tq.length}</i>`);r.textContent=tq.length===Z.quiz.length?'🎉 모두 맞혔어요! 알파벳 B부터 W까지 순서 그대로예요.':`좋아요! ${tq.length}/${Z.quiz.length}`}
-  else{b.className='no';setTimeout(()=>{if(b.className==='no')b.className=''},600);r.textContent='음… 그보다 먼저 일어난 일이 있어요. 알파벳을 떠올려 보세요!'}}
+  if(l===want){tq.push(l);b.className='ok';b.disabled=true;b.insertAdjacentHTML('afterbegin',`<i>${tq.length}</i>`);r.textContent=tq.length===Z.quiz.length?'🎉 참 잘하셨어요! 모두 맞히셨어요. 알파벳 B부터 W까지 순서 그대로예요.':`좋아요! ${tq.length}/${Z.quiz.length}`}
+  else{b.className='no';setTimeout(()=>{if(b.className==='no')b.className=''},600);r.textContent='거의 다 왔어요! 그보다 먼저 일어난 일이 하나 있어요. 알파벳을 떠올려 보세요.'}}
 function openPan(k){gCur=null;$('#gBody').innerHTML=k==='ot'||k==='nt'?panHTML(k):k==='tour'?`<div class="top2"><div><p class="kick">성경 파노라마</p><h2>파노라마 여행</h2></div><button class="ib" data-act="gclose" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${panTabs('tour')}${tourHTML()}`:panAllHTML();const d=$('#gdlg');if(!d.open)d.showModal();d.scrollTop=0;tq=[];if(k==='tour')tourReveal();}
 /* 성경 질의응답 (QA: 『대답할 것을 항상 예비하되』 참고 요약) */
 const qaFor=(b,c)=>(window.QA||[]).map((q,i)=>[q,i]).filter(([q])=>q[0]===b&&(c==null||q[1]===c));
@@ -4976,7 +4976,7 @@ function dgBody(){
   const doc=dgTab===0,per=dgTab===2,parts=doc?(window.DGD||[]):per?(window.DGPW||[]):D,pre=doc?'d':per?'p':'',unit=doc||per?'부':'권';
   const out=`<p class="dgsub">${doc?'기본적이고 핵심적인 기독교 교리들을 몸으로 익히는 52과':per?'아담에서 예수 그리스도까지, 한 주에 한 인물씩 만나는 52주':'100가지 주제로 분류한 신앙생활과 교리'}</p>`+parts.map(([n,nm,ls])=>{const f=ls.filter(L=>hit(L.flat(2).join(' ')));if(!f.length)return '';const dn=ls.filter(L=>done.has(pre?pre+L[0]:L[0])).length;
     return `<section class="dgpart"><h3 class="dgh"><span>제${n}${unit}</span> ${esc(nm)} <small>${dn}/${ls.length}과</small></h3>${f.map(L=>dgLesson(L,done,pre)).join('')}</section>`}).join('');
-  return out.includes('<section')?out:'<p class="meta2">찾는 주제가 없어요.</p>';
+  return out.includes('<section')?out:'<p class="meta2">찾으시는 주제가 아직 없어요. 다른 말로 찾아보시겠어요?</p>';
 }
 function openDG(t){
   gCur=null;if(t!=null)dgTab=t;const D=window.DG||[],done=dgDone(),all=D.concat(window.DGD||[],window.DGPW||[]).reduce((s,p)=>s+p[2].length,0);
@@ -5010,7 +5010,7 @@ function renderAm(e){
 }
 const AM_CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function amDoneBtn(k){const AD=S.am||{},on=!!AD[k+1],c=Object.keys(AD).length,dt=on&&AD[k+1]>1?new Date(AD[k+1]):null;
-  return `<button type="button" class="amdone" id="amDone" data-act="amck" data-i="${k+1}" aria-pressed="${on}"><span class="amcb">${AM_CK}</span><span class="amdt"><b>${on?'암송 완료!':'이번 주 구절 암송 완료'}</b><small>${on?(dt?`${dt.getMonth()+1}월 ${dt.getDate()}일에 체크했어요 · `:'')+'다시 누르면 해제':'다 외웠으면 눌러 체크하세요'}</small></span><span class="amcnt">완료 <b>${c}</b>/${(window.AM||[]).length}</span></button>`}
+  return `<button type="button" class="amdone" id="amDone" data-act="amck" data-i="${k+1}" aria-pressed="${on}"><span class="amcb">${AM_CK}</span><span class="amdt"><b>${on?'암송 완료!':'이번 주 구절 암송 완료'}</b><small>${on?(dt?`${dt.getMonth()+1}월 ${dt.getDate()}일에 체크했어요 · `:'')+'다시 누르면 해제':'마음에 새기셨다면 눌러서 표시해 보세요'}</small></span><span class="amcnt">완료 <b>${c}</b>/${(window.AM||[]).length}</span></button>`}
 function amToggle(i){S.am=S.am||{};const on=!S.am[i];if(on)S.am[i]=Date.now();else delete S.am[i];save();return on}
 function openAm(){
   gCur=null;const A=window.AM||[],n=A.length,e=plan[sel],{k,sun}=amIdx(e.y,e.mo,e.d);let tp='';
@@ -5073,7 +5073,7 @@ function jwDone(){try{return new Set(JSON.parse(localStorage.getItem(jwKey())||'
 function openJW(){
   gCur=null;const W=window.JW;if(!W)return;const done=jwDone(),doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5),ti=(doy-1)%W.q.length;
   $('#gBody').innerHTML=`<div class="top2"><div><p class="kick">존 웨슬리 · 자기 성찰</p><h2>22가지 질문</h2></div><button class="ib" data-act="gclose" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <p class="theme">존 웨슬리가 자기 성찰을 위해 한 22가지 질문이에요. 하루를 마치며 하나씩 하나님 앞에서 정직하게 답해 보세요.</p>
+  <p class="theme">존 웨슬리가 자기 성찰을 위해 한 22가지 질문이에요. 하루를 마치며 하나씩 나를 가장 잘 아시고 사랑하시는 하나님 앞에서 솔직하게 답해 보세요.</p>
   <div class="jetd jwtd"><p class="kick">오늘의 질문 · ${ti+1}번</p><p>${esc(W.q[ti])}</p></div>
   <p class="meta2">오늘 돌아본 질문은 오른쪽 동그라미를 눌러 표시하세요. 표시는 날마다 새로 시작돼요. <b id="jwCnt">${done.size}/${W.q.length}</b></p>
   <ol class="jel jwl">${W.q.map((x,i)=>`<li class="${done.has(i+1)?'ok':''}"><span class="jn">${i+1}</span><div><p>${esc(x)}</p></div><button class="jok" data-act="jwok" data-i="${i+1}" aria-label="${i+1}번 질문 표시" aria-pressed="${done.has(i+1)}">✓</button></li>`).join('')}</ol>
@@ -5152,7 +5152,7 @@ document.addEventListener('click',ev=>{
   else if(a==='gomonth'){mSel=plan[sel].m;go('month')}
   else if(a==='chk'){
     const e=plan[sel],s=stW(e.key),i=+b.dataset.i;s.c[i]=!s.c[i];s.t=Date.now();save();renderReads();renderHeader();
-    if(isDone(e)&&s.c[i])toast(`${e.mo}월 ${e.d}일 말씀을 모두 읽었어요`);
+    if(isDone(e)&&s.c[i])toast(`${e.mo}월 ${e.d}일 말씀을 모두 읽으셨어요. 수고 많으셨어요`);
   }
   else if(a==='ins'){const t=$('#medi'),p=t.selectionStart??t.value.length,pre=t.value.slice(0,p),ins=(pre&&!pre.endsWith('\n')?'\n':'')+`· ${b.dataset.t}: `;t.value=pre+ins+t.value.slice(p);t.focus();t.selectionStart=t.selectionEnd=p+ins.length;onText()}
   else if(a==='mon'){mSel=+b.dataset.m;renderMonth()}
@@ -5171,11 +5171,11 @@ document.addEventListener('click',ev=>{
   else if(a==='pens'&&pen){pen.w=+b.dataset.v;pen.er=false;penTools()}
   else if(a==='pene'&&pen){pen.er=!pen.er;penTools()}
   else if(a==='penh'&&pen){pen.hand=!pen.hand;penTools();toast(pen.hand?'손가락으로 화면을 넘길 수 있어요 (펜은 그대로 써져요)':'다시 손가락으로 쓸 수 있어요')}
-  else if(a==='penu'&&pen){if(pen.u.length){pen.o.s=pen.u.pop();penRender();penCommit()}else toast('되돌릴 것이 없어요')}
+  else if(a==='penu'&&pen){if(pen.u.length){pen.o.s=pen.u.pop();penRender();penCommit()}else toast('되돌릴 획이 더 없어요')}
   else if(a==='penx'&&pen){if(pen.o.s.length){pen.u.push(pen.o.s.slice());pen.o.s=[];penRender();penCommit();toast('모두 지웠어요. 되돌리기로 다시 살릴 수 있어요')}}
   else if(a==='penmore'&&pen){pen.o.h+=PEN_GAP*9;penSize();penCommit();setTimeout(()=>{const P=$('#penPad');P.scrollTo({top:P.scrollHeight,behavior:'smooth'})},50)}
   else if(a==='penok'){$('#pendlg').close()}
-  else if(a==='amck'){const i=+b.dataset.i,on=amToggle(i);document.querySelectorAll('[data-act=amck][data-i="'+i+'"]').forEach(x=>x.setAttribute('aria-pressed',on));const s=$('#amSum');if(s)s.querySelector('b').textContent=Object.keys(S.am).length;const e=plan[sel];if(e)renderAm(e);toast(on?'암송 완료! 잘하셨어요 👏':'암송 완료 체크를 해제했어요')}
+  else if(a==='amck'){const i=+b.dataset.i,on=amToggle(i);document.querySelectorAll('[data-act=amck][data-i="'+i+'"]').forEach(x=>x.setAttribute('aria-pressed',on));const s=$('#amSum');if(s)s.querySelector('b').textContent=Object.keys(S.am).length;const e=plan[sel];if(e)renderAm(e);toast(on?'암송 완료! 잘하셨어요 👏':'암송 표시를 되돌렸어요. 천천히 다시 마음에 새겨요')}
   else if(a==='uz'){uzSet(+b.dataset.v)}
   else if(a==='uzc'){const v=(uzGet()+1)%UZ.length;uzSet(v);toast(`글씨 크기: ${UZ_N[v]}`)}
   else if(a==='qago'){const t=$('#qa'+b.dataset.i);if(t){t.open=true;t.scrollIntoView({behavior:'smooth',block:'center'})}}
@@ -5199,11 +5199,11 @@ document.addEventListener('click',ev=>{
   else if(a==='plchk'){
     ev.preventDefault();const e=plan[sel],s=stW(e.key),i=+b.dataset.i;s.g=s.g||[];
     s.g=s.g.includes(i)?s.g.filter(x=>x!==i):s.g.concat(i);s.t=Date.now();save();renderNotes();
-    if(s.g.length===PL.length)toast('오늘 기도 리스트를 모두 마쳤어요');
+    if(s.g.length===PL.length)toast('오늘의 기도를 모두 올려 드렸어요. 주님이 다 듣고 계세요');
   }
   else if(a==='plall'){const all=document.querySelectorAll('.pl'),openAll=[...all].some(x=>!x.open);all.forEach(x=>x.open=openAll);b.textContent=openAll?'모두 접기':'모두 펼치기'}
   else if(a==='pfil'){pfil=b.dataset.k;renderNotes()}
-  else if(a==='pans'){const x=S.p.find(x=>x.id===b.dataset.id);if(x){x.a=x.a?0:Date.now();save();renderNotes();if(x.a)toast('응답 받은 기도로 옮겼어요')}}
+  else if(a==='pans'){const x=S.p.find(x=>x.id===b.dataset.id);if(x){x.a=x.a?0:Date.now();save();renderNotes();if(x.a)toast('응답 받은 기도로 옮겼어요. 하나님께 감사드려요')}}
   else if(a==='pdel'){
     if(b.dataset.armed){S.p=S.p.filter(x=>x.id!==b.dataset.id);save();renderNotes();toast('기도제목을 삭제했어요')}
     else{b.dataset.armed=1;b.style.color='var(--red)';b.setAttribute('aria-label','한 번 더 누르면 삭제');toast('한 번 더 누르면 삭제돼요');setTimeout(()=>{delete b.dataset.armed;b.style.color=''},3000)}
@@ -5214,16 +5214,16 @@ document.addEventListener('click',ev=>{
   else if(a==='pick'){$('#file').click()}
   else if(a==='import'){applyBackup($('#bk').value)}
   else if(a==='reset'){
-    if(b.dataset.armed){S=normS(null);save();$('#dlg').close();show();toast('모든 기록을 초기화했어요')}
-    else{b.dataset.armed=1;b.textContent='정말 초기화할까요? 한 번 더 누르세요';setTimeout(()=>{delete b.dataset.armed;b.textContent='모든 기록 초기화'},4000)}
+    if(b.dataset.armed){S=normS(null);save();$('#dlg').close();show();toast('새 마음으로 처음부터 시작해요')}
+    else{b.dataset.armed=1;b.textContent='그동안의 소중한 기록이 모두 지워져요. 괜찮으시면 한 번 더 눌러 주세요';setTimeout(()=>{delete b.dataset.armed;b.textContent='모든 기록 지우고 새로 시작'},4000)}
   }
 });
 function applyBackup(txt){
-  try{const o=JSON.parse(txt);if(!o||typeof o.d!=='object')throw 0;S=normS(o);save();$('#dlg').close();show();toast('백업을 불러왔어요')}
-  catch(e){toast('백업 내용을 읽을 수 없어요. 복사한 내용을 그대로 붙여넣어 주세요.')}
+  try{const o=JSON.parse(txt);if(!o||typeof o.d!=='object')throw 0;S=normS(o);save();$('#dlg').close();show();toast('소중한 기록을 다시 불러왔어요')}
+  catch(e){toast('백업 내용을 알아보지 못했어요. 복사한 내용을 처음부터 끝까지 그대로 붙여넣어 주시겠어요?')}
 }
 $('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>applyBackup(r.result);r.readAsText(f);e.target.value=''});
-$('#pForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#pIn').value.trim();if(!t)return;S.p.push({id:'p'+Date.now(),t,c:Date.now(),a:0});save();$('#pIn').value='';pfil='open';renderNotes();toast('기도제목을 추가했어요')});
+$('#pForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#pIn').value.trim();if(!t)return;S.p.push({id:'p'+Date.now(),t,c:Date.now(),a:0});save();$('#pIn').value='';pfil='open';renderNotes();toast('기도제목을 담았어요. 함께 기도로 올려 드려요')});
 $('#addEv').addEventListener('submit',e=>{
   e.preventDefault();const t=$('#evT').value.trim(),s=$('#evS').value;let en=$('#evE').value||s;if(!t||!s)return;if(en<s)en=s;
   S.ev.push({id:'u'+Date.now(),s,e:en,t});save();$('#evT').value='';$('#evE').value='';renderSchedule();toast('내 일정을 추가했어요');
@@ -5287,7 +5287,7 @@ document.addEventListener('keydown',e=>{
 /*TTS*/
 /* ===== 듣기: 성경은 말하는 이에 따라 목소리를 바꿔 배경음악과 함께, 다른 글은 해설 목소리로 읽음 =====
    고친 뒤 build-tts.ps1 을 실행하면 index.html 에 들어감. 소리는 기기의 한국어 음성(앱: MannaTTS, 웹: speechSynthesis)을 씀 */
-const TTK='manna2027.tts',TTD={rate:1,bgm:2,cast:1,next:1,v:{}};
+const TTK='manna2027.tts',TTD={rate:1,bgm:2,mus:1,cast:1,next:1,v:{}};
 let TT=(()=>{try{return Object.assign({},TTD,JSON.parse(localStorage.getItem(TTK)||'{}'))}catch(e){return {...TTD}}})();if(!TT.v)TT.v={};
 const ttSave=()=>{try{localStorage.setItem(TTK,JSON.stringify(TT))}catch(e){}};
 /* --- 말하는 이 구분 --- */
@@ -5377,14 +5377,33 @@ function tquiet(){tcb={};if(TN){try{TN.stop()}catch(e){}}else if(TS)TS.cancel()}
 /* --- 배경음악: 녹음 파일 없이 그때그때 만들어 내는 잔잔한 화음 --- */
 const BG={ctx:null,out:null,t:0,i:0,tm:0,vol:[0,.05,.1,.19]};
 const BGC=[[130.8,196,261.6,329.6],[98,196,246.9,293.7],[110,164.8,220,261.6],[87.3,174.6,220,261.6],[130.8,196,261.6,329.6],[87.3,174.6,261.6,349.2],[98,146.8,196,293.7],[130.8,164.8,196,261.6]];
+/* 찬송가 피아노: 저작권 기한이 지난 곡조(1551-1868년)를 음표로 적어 두고 앱이 직접 연주함. 가락 '음:박자', 화음 '화음:박자' */
+const HYM=[
+{n:'나 같은 죄인 살리신',bpm:76,m:'D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 G4:2 E4:1 D4:2 D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 D5:5 B4:1 D5:2 B4:.5 G4:.5 B4:2 A4:1 G4:2 E4:1 D4:2 D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 G4:5',c:'-:1 G:3 G:3 C:3 G:3 G:3 Em:3 D:3 D:3 G:3 G:3 C:3 G:3 Em:3 D:3 G:5'},
+{n:'죄짐 맡은 우리 구주',bpm:66,m:'C5:1.5 C5:.5 D5:.5 C5:.5 A4:.5 F4:.5 F4:2 D4:2 C4:1.5 F4:.5 A4:.5 F4:.5 C5:.5 A4:.5 G4:4 C5:1.5 C5:.5 D5:.5 C5:.5 A4:.5 F4:.5 F4:2 D4:2 C4:1.5 F4:.5 A4:.5 G4:.5 F4:.5 E4:.5 F4:4 G4:1.5 F#4:.5 G4:.5 A4:.5 Bb4:.5 G4:.5 A4:2 C5:2 D5:1.5 D5:.5 C5:.5 A4:.5 Bb4:.5 A4:.5 G4:4 C5:1.5 C5:.5 D5:.5 C5:.5 A4:.5 F4:.5 F4:2 D4:2 C4:1.5 F4:.5 A4:.5 G4:.5 F4:.5 E4:.5 F4:4',c:'F:4 Bb:4 F:4 C:4 F:4 Bb:4 F:2 C:2 F:4 C:4 F:4 Bb:2 F:2 C:4 F:4 Bb:4 F:2 C:2 F:4'},
+{n:'거룩 거룩 거룩',bpm:72,m:'D4:1 D4:1 F#4:1 F#4:1 A4:2 A4:2 B4:2 B4:1 B4:1 A4:2 F#4:2 A4:1.5 A4:.5 A4:1 A4:1 D5:2 C#5:1 A4:1 E4:1 A4:1 B4:1.5 A4:.5 A4:4 D4:1 D4:1 F#4:1 F#4:1 A4:2 A4:2 B4:2 B4:1 B4:1 A4:2 F#4:2 D5:2 A4:1 A4:1 B4:2 F#4:2 G4:1 E4:1 E4:1.5 D4:.5 D4:4',c:'D:4 D:4 G:4 D:4 D:4 D:2 A:2 A:2 E:2 A:4 D:4 D:4 G:4 D:4 D:4 Bm:4 Em:2 A:2 D:4'},
+{n:'내 주를 가까이',bpm:66,m:'B4:2 A4:1 G4:1 G4:1 E4:1 E4:2 D4:1 G4:1 B4:2 A4:4 B4:2 A4:1 G4:1 G4:1 E4:1 E4:2 D4:1 G4:1 F#4:1 A4:1 G4:4 D5:2 E5:1 D5:1 D5:1 B4:1 D5:2 D5:2 E5:1 D5:1 D5:1 B4:1 A4:2 B4:2 A4:1 G4:1 G4:1 E4:1 E4:2 D4:1 G4:1 F#4:1 A4:1 G4:4',c:'G:4 C:4 G:4 D:4 G:4 C:4 G:2 D:2 G:4 G:4 G:4 G:4 G:2 D:2 G:4 C:4 G:2 D:2 G:4'},
+{n:'예수 사랑하심은',bpm:72,m:'G4:1 E4:1 E4:1 D4:1 E4:1 G4:1 G4:2 A4:1 A4:1 C5:1 A4:1 A4:1 G4:1 G4:2 G4:1 E4:1 E4:1 D4:1 E4:1 G4:1 G4:2 A4:1 A4:1 G4:1 C4:1 E4:1 D4:1 C4:2 G4:2 E4:1 G4:1 A4:1 C5:3 G4:2 E4:1 C4:1 E4:1 D4:3 G4:2 E4:1 G4:1 A4:1 C5:2 A4:1 G4:1 C4:1 E4:1.5 D4:.5 C4:4',c:'C:4 C:4 F:4 C:4 C:4 C:4 F:2 C:2 G:2 C:2 C:4 F:4 C:4 G:4 C:4 F:4 C:2 G:2 C:4'},
+{n:'만복의 근원 하나님',bpm:66,m:'G4:2 G4:1 F#4:1 E4:1 D4:1 G4:1 A4:1 B4:2 B4:2 B4:1 B4:1 A4:1 G4:1 C5:1 B4:1 A4:2 G4:2 A4:1 B4:1 A4:1 G4:1 E4:1 F#4:1 G4:2 D5:2 B4:1 G4:1 A4:1 C5:1 B4:1 A4:1 G4:4',c:'G:3 D:1 Em:1 D:1 G:1 D:1 G:2 G:4 D:1 G:1 C:1 G:1 D:2 G:2 D:1 G:1 D:1 G:1 C:1 D:1 G:2 G:3 Em:1 D:1 Am:1 G:1 D:1 G:4'}];
+const HN={C:0,D:2,E:4,F:5,G:7,A:9,B:11},hmid=(n,o)=>12*(o+1)+HN[n[0]]+(n[1]==='#'?1:n[1]==='b'?-1:0),hz=m=>440*Math.pow(2,(m-69)/12);
+/* 한 곡 → [시작(초),주파수,길이,세기] */
+function hymEv(x){const q=60/x.bpm,o=[];let t=0;x.m.split(' ').forEach(s=>{const [n,d]=s.split(':');o.push([t*q,hz(hmid(n,+n.slice(-1))),d*q,.5]);t+=+d});const len=t;t=0;
+  x.c.split(' ').forEach(s=>{const [n,d]=s.split(':');if(n!=='-'){const mi=/m$/.test(n),r=hmid(n,2),a=r+12,ch=[a,a+(mi?3:4),a+7].map(v=>v>57?v-12:v).sort((p,k)=>p-k);o.push([t*q,hz(r),d*q,.3]);for(let i=0;i<d;i++)o.push([(t+i+(i?0:.02))*q,hz(ch[i%3]),q*1.7,.17],[(t+i+.5)*q,hz(ch[(i+1)%3]),q*1.4,.12])}t+=+d});
+  return {ev:o.sort((a,b)=>a[0]-b[0]),len:(len+3)*q}}
+let hymW=null;
+function pianoNote(f,t,len,g){const c=BG.ctx,o=c.createOscillator(),a=c.createGain(),end=t+Math.max(.7,len)+1.1;if(!hymW){const N=9,re=new Float32Array(N),im=new Float32Array(N);[0,1,.42,.2,.13,.07,.04,.03,.015].forEach((v,i)=>im[i]=v);hymW=c.createPeriodicWave(re,im)}
+  o.setPeriodicWave(hymW);o.frequency.value=f;const k=Math.min(1,Math.pow(330/f,.3));a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g*k,t+.008);a.gain.setTargetAtTime(g*k*.38,t+.01,.22);a.gain.setTargetAtTime(g*k*.12,t+.5,1.1);a.gain.setTargetAtTime(0,t+Math.max(.6,len),.22);o.connect(a);a.connect(BG.out);o.start(t);o.stop(end)}
+function hymTick(){const c=BG.ctx;for(;;){if(!BG.q||!BG.q.length){if(BG.t>c.currentTime+5)return;if(BG.h==null)BG.h=Math.floor(Math.random()*HYM.length);const x=hymEv(HYM[BG.h++%HYM.length]);BG.q=x.ev.map(e=>[e[0]+BG.t,...e.slice(1)]);BG.t+=x.len}
+    while(BG.q.length&&BG.q[0][0]<c.currentTime+5){const e=BG.q.shift();if(e[0]>=c.currentTime-.05)pianoNote(e[1],Math.max(e[0],c.currentTime),e[2],e[3])}if(BG.q.length)return}}
+function bgOut(){const c=BG.ctx;if(BG.out){const o=BG.out;o.gain.cancelScheduledValues(c.currentTime);o.gain.setTargetAtTime(0,c.currentTime,.25);setTimeout(()=>o.disconnect(),1500)}BG.out=c.createGain();BG.out.gain.value=0;BG.out.connect(BG.lp);BG.lp.frequency.value=TT.mus?3400:1500;BG.k=TT.mus;BG.q=null}
 function bgOn(){if(!TT.bgm){bgOff();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
-  if(!BG.ctx){const c=BG.ctx=new A();BG.out=c.createGain();BG.out.gain.value=0;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;
+  if(!BG.ctx){const c=BG.ctx=new A();const lp=BG.lp=c.createBiquadFilter();lp.type='lowpass';
     const L=c.sampleRate*3|0,ir=c.createBuffer(2,L,c.sampleRate);for(let q=0;q<2;q++){const d=ir.getChannelData(q);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}
-    const rv=c.createConvolver();rv.buffer=ir;const wet=c.createGain();wet.gain.value=.55;BG.out.connect(lp);lp.connect(c.destination);lp.connect(rv);rv.connect(wet);wet.connect(c.destination)}
-  const c=BG.ctx;c.resume();BG.out.gain.cancelScheduledValues(c.currentTime);BG.out.gain.setTargetAtTime(BG.vol[TT.bgm],c.currentTime,1);
-  if(!BG.tm){BG.t=c.currentTime+.1;bgTick();BG.tm=setInterval(bgTick,2000)}}
+    const rv=c.createConvolver();rv.buffer=ir;const wet=c.createGain();wet.gain.value=.55;lp.connect(c.destination);lp.connect(rv);rv.connect(wet);wet.connect(c.destination)}
+  const c=BG.ctx;c.resume();if(!BG.tm||BG.k!==TT.mus){clearInterval(BG.tm);BG.tm=0;bgOut()}BG.out.gain.cancelScheduledValues(c.currentTime);BG.out.gain.setTargetAtTime(BG.vol[TT.bgm]*(TT.mus?1.7:1),c.currentTime,TT.mus?.3:1);
+  if(!BG.tm){BG.t=c.currentTime+.1;bgTick();BG.tm=setInterval(bgTick,1500)}}
 function bgNote(f,t,len,g,type,at){const c=BG.ctx,o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.value=f;o.detune.value=Math.random()*8-4;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+at);a.gain.setTargetAtTime(0,t+len*.6,len*.22);o.connect(a);a.connect(BG.out);o.start(t);o.stop(t+len*1.9)}
-function bgTick(){const c=BG.ctx;while(BG.t<c.currentTime+9){const h=BGC[BG.i%BGC.length],t=BG.t;h.forEach((f,j)=>bgNote(f,t,8,j?.2:.3,j?'triangle':'sine',2.2));
+function bgTick(){if(BG.k){hymTick();return}const c=BG.ctx;while(BG.t<c.currentTime+9){const h=BGC[BG.i%BGC.length],t=BG.t;h.forEach((f,j)=>bgNote(f,t,8,j?.2:.3,j?'triangle':'sine',2.2));
     [0,2,4,6].forEach((x,j)=>{if(Math.random()<.72)bgNote(h[1+(BG.i*3+j*2)%3]*2,t+x+.1,2.6,.16,'sine',.02)});BG.i++;BG.t+=8}}
 function bgOff(){if(!BG.ctx)return;clearInterval(BG.tm);BG.tm=0;const c=BG.ctx;BG.out.gain.cancelScheduledValues(c.currentTime);BG.out.gain.setTargetAtTime(0,c.currentTime,.5);setTimeout(()=>{if(!BG.tm&&BG.ctx)BG.ctx.suspend()},2500)}
 /* --- 글 다듬기·나누기 --- */
@@ -5437,12 +5456,12 @@ const tic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>
 function ttBar(){let b=document.querySelector('.ttbar');const open=b&&!b.querySelector('.ttset').hidden,h=ttHost();if(!b){b=document.createElement('div');b.className='ttbar';b.setAttribute('role','group');b.setAttribute('aria-label','듣기')}if(b.parentElement!==h)h.appendChild(b);document.documentElement.classList.add('ttplay');
   const V=tvoices(),sel=(k,l)=>`<label>${l}<select data-ttv="${k}"><option value="">자동</option>${V.map((v,i)=>`<option value="${esc(v.id)}"${TT.v[k]===v.id?' selected':''}>목소리 ${i+1}${tmale(v.name)?' (남)':''}</option>`).join('')}</select></label>`,
     seg=(k,a)=>`<span class="ttseg">${a.map(([v,l])=>`<button type="button" data-tto="${k}" data-v="${v}" aria-pressed="${TT[k]===v}">${l}</button>`).join('')}</span>`;
-  b.innerHTML=`<div class="ttset"${open?'':' hidden'}><div class="ttr"><b>빠르기</b>${seg('rate',[[.8,'느리게'],[1,'보통'],[1.2,'빠르게']])}</div><div class="ttr"><b>배경음악</b>${seg('bgm',[[0,'끔'],[1,'작게'],[2,'보통'],[3,'크게']])}</div>
+  b.innerHTML=`<div class="ttset"${open?'':' hidden'}><div class="ttr"><b>빠르기</b>${seg('rate',[[.8,'느리게'],[1,'보통'],[1.2,'빠르게']])}</div><div class="ttr"><b>배경음악</b>${seg('bgm',[[0,'끔'],[1,'작게'],[2,'보통'],[3,'크게']])}</div><div class="ttr"><b>음악 종류</b>${seg('mus',[[1,'찬송가 피아노'],[0,'잔잔한 화음']])}</div>
   ${TP&&TP.bible?`<div class="ttr"><b>인물별 목소리</b>${seg('cast',[[1,'다르게'],[0,'한 목소리']])}</div><div class="ttr"><b>다음 장</b>${seg('next',[[1,'이어 듣기'],[0,'한 장만']])}</div>`:''}
   ${V.length>1?`<div class="ttvs">${sel('N','해설')}${TP&&TP.bible?sel('G','하나님·예수님')+sel('M','남자')+sel('W','여자'):''}</div>`:'<p class="ttn">이 기기에는 한국어 목소리가 하나라서, 높낮이와 빠르기로 인물을 구분해요.</p>'}</div>
   <div class="ttc"><span class="ttw" aria-live="off"></span><button type="button" data-tt="prev" aria-label="앞으로">${tic('M18 6v12L9 12zM6 6h2v12H6z')}</button><button type="button" class="ttp" data-tt="pause" aria-label="${TP&&TP.on?'잠시 멈춤':'계속 듣기'}">${tic(TP&&TP.on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z')}</button><button type="button" data-tt="next" aria-label="다음">${tic('M6 6v12l9-6zM16 6h2v12h-2z')}</button><button type="button" data-tt="set" aria-label="듣기 설정">설정</button><button type="button" data-tt="stop" aria-label="그만 듣기">그만</button></div>`}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-tt],[data-tto]');if(!f)return;e.stopPropagation();const a=f.dataset.tt;
-  if(f.dataset.tto){TT[f.dataset.tto]=+f.dataset.v;ttSave();if(f.dataset.tto==='bgm'){if(TP&&TP.on)bgOn()}else if(f.dataset.tto!=='next'&&TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}ttBar();return}
+  if(f.dataset.tto){TT[f.dataset.tto]=+f.dataset.v;ttSave();if(/^(bgm|mus)$/.test(f.dataset.tto)){if(TP&&TP.on)bgOn()}else if(f.dataset.tto!=='next'&&TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}ttBar();return}
   if(a==='play'){if(TP)ttStop();else ttStart()}else if(a==='pause')ttPause();else if(a==='next')ttJump(1);else if(a==='prev')ttJump(-1);else if(a==='stop')ttStop();else if(a==='set'){const s=document.querySelector('.ttset');s.hidden=!s.hidden}},true);
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ttv;if(!k)return;TT.v[k]=e.target.value;ttSave();if(TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}});
 {const d=$('#gdlg'),lab=`${tic('M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12')}<span>듣기</span>`;
