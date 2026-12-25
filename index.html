@@ -5409,7 +5409,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.datase
   new MutationObserver(()=>{a.style.display=d.querySelector('.rtext')?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
   addEventListener('hashchange',()=>{if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
 /* ===== 성경 읽기 녹음 듣기: 이용자가 직접 내려받은 mp3("창세기 1장.mp3")를 이 기기에 담아 두고 장별로 들음 =====
-   녹음에는 저작권이 있어 앱과 사이트에는 파일을 넣지 않음. 고친 뒤 build-tts.ps1 을 실행하면 tts.js 뒤에 이어 붙음 */
+   녹음에는 저작권이 있어 사이트에는 파일을 넣지 않음. 허락받은 녹음은 앱 설치 파일에만 담음(assets/www/audio, index.json). 고친 뒤 build-tts.ps1 을 실행하면 tts.js 뒤에 이어 붙음 */
 const AU={db:null,keys:null,el:null,cur:'',url:'',rate:1,next:1,want:'',open:false};
 try{Object.assign(AU,JSON.parse(localStorage.getItem('manna2027.aud')||'{}'))}catch(e){}
 const auSave=()=>{try{localStorage.setItem('manna2027.aud',JSON.stringify({rate:AU.rate,next:AU.next}))}catch(e){}};
@@ -5418,6 +5418,9 @@ function auDB(){return AU.db||(AU.db=new Promise((ok,no)=>{const r=indexedDB.ope
 const auStore=async m=>(await auDB()).transaction('a',m).objectStore('a');
 async function auKeys(){if(!AU.keys){try{AU.keys=new Set(await auReq((await auStore('readonly')).getAllKeys()))}catch(e){return new Set()}}return AU.keys}
 async function auPut(k,f){const db=await auDB();await new Promise((ok,no)=>{const t=db.transaction('a','readwrite');t.objectStore('a').put(f,k);t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error||new Error('abort'))})}
+/* 앱 설치 파일에 담긴 녹음: "창.17" → 주소. 사이트에는 없으므로 찾지 않음 */
+function auPack(){return AU.pack||(AU.pack=(async()=>{const m=new Map();if(/^(appassets\.androidplatform\.net|localhost)$/.test(location.hostname))try{const r=await fetch('audio/index.json');if(r.ok)for(const [b,[n,L]] of Object.entries(await r.json()))L.forEach(c=>m.set(b+'.'+c,`audio/${n}_${c}.mp3`))}catch(e){}return m})())}
+const auHas=async k=>(await auKeys()).has(k)||(await auPack()).has(k);
 /* 파일 이름 → "창.17" */
 const AUN=Object.entries(BOOK).sort((a,b)=>b[1].length-a[1].length);
 function auName(n){n=n.normalize('NFC').replace(/[_+]/g,' ');for(const [b,t] of AUN){const m=n.match(new RegExp('(?:^|[^가-힣])'+t+'\\s*0*(\\d{1,3})\\s*[장편]'));if(m)return b+'.'+(+m[1])}return ''}
@@ -5429,26 +5432,26 @@ function auEl(){if(AU.el)return AU.el;const a=AU.el=new Audio();a.preload='metad
 function auKeep(on){if(TN){try{TN.keep(on)}catch(e){}}else if(on){if(navigator.wakeLock&&!AU.wl)navigator.wakeLock.request('screen').then(l=>{if(AU.el&&!AU.el.paused)AU.wl=l;else l.release()}).catch(()=>{})}else if(AU.wl){AU.wl.release().catch(()=>{});AU.wl=null}}
 function auStop(){if(!AU.el||!AU.cur)return;AU.cur='';AU.el.pause();AU.el.removeAttribute('src');AU.el.load();if(AU.url)URL.revokeObjectURL(AU.url);AU.url='';auKeep(false)}
 async function auPlay(k){const a=auEl();if(AU.cur===k){if(a.paused)a.play().catch(()=>{});else a.pause();return}
-  auStop();let f;try{f=await auReq((await auStore('readonly')).get(k))}catch(e){}
+  auStop();let f;try{f=await auReq((await auStore('readonly')).get(k))}catch(e){}if(!f){const p=(await auPack()).get(k);if(p)try{const r=await fetch(p);if(r.ok)f=new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})}catch(e){}}
   if(!f){toast('녹음 파일을 찾지 못했어요');return}if(auHere()!==k)return;
   AU.cur=k;AU.url=URL.createObjectURL(f.type?f:new Blob([f],{type:'audio/mpeg'}));a.src=AU.url;a.playbackRate=a.defaultPlaybackRate=AU.rate;
   a.play().catch(e=>{if(e.name==='NotAllowedError')toast('재생 버튼을 한 번 더 눌러 주세요')})}
 async function auEnded(){const k=AU.cur,[b,c]=k.split('.');auStop();if(!AU.next||auHere()!==k){auTick();return}
   let K;try{K=await loadKRV()}catch(e){return}const nb=ORDER[ORDER.indexOf(b)+1],n=+c<K[b].length?[b,+c+1]:nb?[nb,1]:null;
-  if(!n||!(await auKeys()).has(n.join('.'))){auTick();return}AU.want=n.join('.');openRead(n[0],n[1])}
+  if(!n||!await auHas(n.join('.'))){auTick();return}AU.want=n.join('.');openRead(n[0],n[1])}
 function auTick(){const b=document.querySelector('.aubar'),a=AU.el;if(a)auKeep(!!AU.cur&&!a.paused);if(!b||!b.dataset.k)return;const on=AU.cur===b.dataset.k,p=b.querySelector('.aup');if(!p)return;
   const run=on&&!a.paused,d=on&&isFinite(a.duration)?a.duration:0,t=on?a.currentTime:0;
   if(p.dataset.r!==String(run)){p.dataset.r=run;p.innerHTML=tic(run?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');p.setAttribute('aria-label',run?'잠시 멈춤':'이 장 듣기')}
   const r=b.querySelector('.aus');r.max=d||1;if(!r.matches(':active'))r.value=t;r.disabled=!d;r.setAttribute('aria-valuetext',auT(t));b.querySelector('.aut').textContent=d?auT(t)+' / '+auT(d):'이 장 듣기'}
 const AUR=[.8,1,1.2,1.5];
-async function auBar(){const g=$('#gBody'),x=g.querySelector('.rtext');if(!x)return;const k=auHere(),K=await auKeys();if(!x.isConnected||auHere()!==k)return;
-  let b=g.querySelector('.aubar');if(!b){b=document.createElement('div');b.className='aubar';b.setAttribute('role','group');b.setAttribute('aria-label','녹음 듣기');const h=g.querySelector('.hlhint')||x;h.before(b)}
-  const has=K.has(k),[bk,c]=k.split('.'),nm=BOOK[bk]+' '+c+chU(bk);b.dataset.k=has?k:'';
+async function auBar(){const g=$('#gBody'),x=g.querySelector('.rtext');if(!x)return;const k=auHere(),K=await auKeys(),P=await auPack();if(!x.isConnected||auHere()!==k)return;
+  let b=g.querySelector('.aubar');if(!K.size&&!P.size){if(b)b.remove();return}/* 녹음이 하나도 없으면 읽기 화면에 아무것도 두지 않음 */if(!b){b=document.createElement('div');b.className='aubar';b.setAttribute('role','group');b.setAttribute('aria-label','녹음 듣기');const h=g.querySelector('.hlhint')||x;h.before(b)}
+  const has=K.has(k)||P.has(k),[bk,c]=k.split('.'),nm=BOOK[bk]+' '+c+chU(bk);b.dataset.k=has?k:'';
   b.innerHTML=(has?`<div class="aur"><button type="button" class="aup" data-au="play"></button><div class="aum"><span class="aut"></span><input class="aus" type="range" min="0" max="1" step="any" value="0" aria-label="재생 위치"></div><button type="button" data-au="rate" aria-label="빠르기 바꾸기">${AU.rate}배</button></div>
     <div class="aur2"><label><input type="checkbox" data-aun${AU.next?' checked':''}> 다음 장 이어 듣기</label><button type="button" class="aul" data-au="more" aria-expanded="${AU.open}">녹음 파일 관리</button></div>`
-    :`<button type="button" class="aul" data-au="more" aria-expanded="${AU.open}">${K.size?'이 장은 담아 둔 녹음이 없어요 · 파일 담기':'녹음 파일로 듣기'}</button>`)
+    :`<button type="button" class="aul" data-au="more" aria-expanded="${AU.open}">이 장은 담아 둔 녹음이 없어요 · 파일 담기</button>`)
    +`<div class="aux"${AU.open?'':' hidden'}><p>갖고 계신 오디오성경 mp3를 이 기기에 담아 두면 장마다 바로 들을 수 있어요. 파일 이름이 <b>${esc(nm)}.mp3</b>처럼 되어 있으면 알아서 제자리를 찾아요. 여러 개를 한꺼번에 골라도 돼요.</p>
-    <p class="auc">담아 둔 녹음 <b>${K.size}</b>장</p>
+    ${P.size?`<p>앱에 들어 있는 녹음 <b>${P.size}</b>장은 파일을 담지 않아도 바로 들을 수 있어요.</p>`:''}<p class="auc">직접 담은 녹음 <b>${K.size}</b>장</p>
     <div class="aubt"><label class="aub">파일 고르기<input type="file" multiple accept="${TN?'*/*':'.mp3,.m4a,audio/*'}" data-auf></label>${!TN&&matchMedia('(pointer:fine)').matches?'<label class="aub">폴더째 고르기<input type="file" webkitdirectory data-auf></label>':''}${K.size?'<button type="button" class="aub w" data-au="clear">모두 지우기</button>':''}</div>
     <p class="aun">녹음에는 저작권이 있으니 개인 듣기에만 써 주세요. 파일은 이 기기에만 저장되고 밖으로 나가지 않아요.</p></div>`;
   auTick();if(AU.want===k){AU.want='';auPlay(k)}}
@@ -5463,6 +5466,9 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-au]');if(!
   else if(a==='more'){AU.open=!AU.open;b.querySelector('.aux').hidden=!AU.open;f.setAttribute('aria-expanded',AU.open)}else if(a==='clear')auClear()},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-auf]')){auAdd(t.files)}else if(t.matches('[data-aun]')){AU.next=t.checked?1:0;auSave()}});
 document.addEventListener('input',e=>{if(e.target.matches('.aus')&&AU.el&&AU.cur)AU.el.currentTime=+e.target.value});
+/* 처음 녹음을 담는 곳: 설정 화면의 백업 위 */
+{const q=document.querySelector('[data-act="copy"]'),r=q&&q.closest('.row'),h=r&&r.previousElementSibling;if(h){const w=document.createElement('div');w.innerHTML='<h3>오디오성경</h3><p>갖고 계신 mp3를 이 기기에 담아 두면 성경 읽기에서 장마다 들을 수 있어요. 파일 이름은 <b>창세기 1장.mp3</b>처럼 되어 있어야 해요.</p>';
+  const v=document.createElement('div');v.className='row';v.innerHTML=`<label class="btn ghost" style="position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:pointer">mp3 담기<input type="file" multiple accept="${TN?'*/*':'.mp3,.m4a,audio/*'}" data-auf aria-label="오디오성경 mp3 담기" style="position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:0"></label>`;h.before(w,v)}}
 {const d=$('#gdlg'),bg=window.__ttsBg;window.__ttsBg=()=>{bg();if(AU.el)AU.el.pause()};
   d.addEventListener('close',auStop);
   new MutationObserver(()=>{const k=auHere();if(AU.cur&&AU.cur!==k)auStop();if(k&&!$('#gBody').querySelector('.aubar'))auBar()}).observe($('#gBody'),{childList:true});
