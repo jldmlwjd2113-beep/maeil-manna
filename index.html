@@ -5365,8 +5365,8 @@ const TFH=['하나님과 함께하는 하루','성경묵상방법','70가지 결
 function ttHer(){const d=$('#gdlg');if(!d.open)return /^(#today)?$/.test(location.hash);const g=$('#gBody'),h=g.querySelector('.top2 h2'),k=g.querySelector('.top2 .kick');return !!(h&&TFH.includes(h.textContent.trim())||k&&/파노라마/.test(k.textContent)||h&&/파노라마/.test(h.textContent))}
 function ttQueueText(root,top){const bl=ttBlocks(root);let s=0;if(top!==null){s=bl.findIndex(x=>{const r=x.el.getClientRects()[0];return r&&r.bottom>top+4});if(s<0)s=0}
   const q=[],her=ttHer(),deep=!her&&root.querySelector('.jel')?1:0;bl.slice(s).forEach(x=>tsplit(x.t).forEach(t=>q.push({el:x.el,k:[her?'F':deep?'E':'N',''],t})));return {q,i:0,deep,her}}
-/* 성경 장별 읽기 화면이 열려 있는지 */
-const ttRead=()=>{const d=$('#gdlg');return d.open&&!!d.querySelector('.rtext')};
+/* 기계 음성을 두지 않는 성경 화면인지: 성경 탭, 각 책 안내, 장별 읽기 */
+const ttRead=()=>{const d=$('#gdlg');return d.open?!!d.querySelector('.rtext,.rgrid'):location.hash==='#bible'};
 function ttStart(one){/* one: 그 부분만 */
   if(!TN&&!TS){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return}
   const d=$('#gdlg');ttStop();if(ttRead())return;
@@ -5406,8 +5406,8 @@ document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.datase
   d.addEventListener('close',ttStop);const go=(at,t)=>{const b=document.createElement('button');b.type='button';b.className='ttgo'+(at==='one'?' s':'');b.dataset.tt=at;b.innerHTML=lab.replace('>듣기<','>'+t+'<');return b};
   d.addEventListener('toggle',e=>{const x=e.target;if(x.matches&&x.matches('details.dgl')&&x.open&&!x.querySelector('.ttgo'))x.querySelector('summary').after(go('one','이 과만 듣기'))},true);
   const st=document.createElement('style');st.textContent='.gp .ttgo{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;border:0;border-radius:999px;background:#2F6F62;color:#fff;font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:8px 18px 8px 14px;margin:4px 0;cursor:pointer}.gp .ttgo.s{font-size:14px;margin:10px 16px 6px}.gp .ttgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gp .ttgo:focus-visible{outline:3px solid #E0B24A;outline-offset:2px}';document.head.appendChild(st);
-  new MutationObserver(()=>{a.style.display=d.querySelector('.rtext')?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
-  addEventListener('hashchange',()=>{if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
+  new MutationObserver(()=>{a.style.display=d.querySelector('.rtext,.rgrid')?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
+  const mv=()=>{m.style.display=location.hash==='#bible'?'none':''};mv();addEventListener('hashchange',()=>{mv();if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
 /* ===== 성경 읽기 녹음 듣기: 이용자가 직접 내려받은 mp3("창세기 1장.mp3")를 이 기기에 담아 두고 장별로 들음 =====
    녹음에는 저작권이 있어 사이트에는 파일을 넣지 않음. 허락받은 녹음은 앱 설치 파일에만 담음(assets/www/audio, index.json). 고친 뒤 build-tts.ps1 을 실행하면 tts.js 뒤에 이어 붙음 */
 const AU={db:null,keys:null,el:null,cur:'',url:'',rate:1,next:1,want:'',open:false};
