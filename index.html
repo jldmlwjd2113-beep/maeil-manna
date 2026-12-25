@@ -358,6 +358,7 @@ dialog::backdrop{background:rgba(16,12,30,.45);backdrop-filter:blur(3px)}
 .gp .bvid:active{transform:scale(.98)}.gp .bvid:focus-visible{outline:3px solid var(--mc);outline-offset:2px}
 .gp .bvid .pl{flex:none;display:grid;place-items:center;width:54px;height:40px;border-radius:11px;background:#D7261E}
 .gp .bvid .pl svg{width:24px;height:24px;fill:#fff}
+.gp .bvid.tov .pl{background:#2F5D50}
 .gp .bvid .tx{display:grid;gap:2px;min-width:0}.gp .bvid b{text-wrap:balance;font-size:16px;line-height:1.35}.gp .bvid small{font-size:12.5px;color:var(--sub)}
 .gp h3{font-size:14px;font-weight:800;color:var(--sub);margin-bottom:8px;letter-spacing:.02em}
 .gp ol,.gp ul{margin:0;padding-left:20px;display:grid;gap:7px}
@@ -4616,6 +4617,7 @@ function paintReads(b,c){
   document.querySelectorAll(`#gBody [data-rbar="${b}"]`).forEach(x=>{x.outerHTML=readBar(b)});
   const m=$('#gBody .rmark');if(m&&m.dataset.b===b)m.closest('.rmw').outerHTML=rmarkHTML(b,+m.dataset.c);
 }
+function tovHTML(b,c){const p=(n,k)=>String(n).padStart(k,'0');return `<a class="bvid tov" href="https://bible.jbch.org/index.php?code=${p(ORDER.indexOf(b)+1,2)}${p(c,3)}001" target="_blank" rel="noopener" onclick="ttStop()"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0-8 8v6a2 2 0 0 0 2 2h2v-8H6a6 6 0 0 1 12 0h-2v8h2a2 2 0 0 0 2-2v-6a8 8 0 0 0-8-8z"/></svg></span><span class="tx"><b>${esc(BOOK[b])} ${c}${chU(b)} 오디오성경 듣기</b><small>토브성경에서 열려요 · 깨사모 로그인 필요</small></span></a>`}
 async function openRead(b,c){
   const d=$('#gdlg'),top0=()=>{d.scrollTop=0;window.scrollTo(0,0)};
   if(document.activeElement&&d.contains(document.activeElement))document.activeElement.blur();
@@ -4630,7 +4632,7 @@ async function openRead(b,c){
   const sum=window.G&&G[b]&&G[b].ch&&G[b].ch[c-1];
   $('#gBody').innerHTML=`<div class="top2"><div><p class="kick"><span class="tchip ${NT.has(b)?'nt':'ot'}">${NT.has(b)?'신약':'구약'}</span>개역한글 · ${n}${chU(b)} 중 ${c}${chU(b)}</p><h2>${esc(BOOK[b])} ${c}${chU(b)}</h2></div><button class="ib" data-act="gclose" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   ${sum?`<p class="rsum"><b>요약</b> ${esc(sum)}</p>`:''}
-  ${rcsBar()}<p class="hlhint">구절을 누르면 복사하거나 형광펜을 칠할 수 있어요</p>
+  ${tovHTML(b,c)}${rcsBar()}<p class="hlhint">구절을 누르면 복사하거나 형광펜을 칠할 수 있어요</p>
   <div class="rtext">${(()=>{const H=S.h[b+'.'+c]||{},W=(S.w||{})[b+'.'+c]||{},qv=qaVerses(b,c);return ch[c-1].map((t,i)=>`<p data-act="vsel" data-v="${i+1}"${H[i+1]||W[i+1]?` class="${[H[i+1]?'hl-'+H[i+1]:'',W[i+1]?'wv':''].join(' ').trim()}"`:''}><sup>${i+1}</sup><span class="vt">${nmLink(esc(t))}</span>${qv[i+1]!=null?`<button type="button" class="qab" data-act="qago" data-i="${qv[i+1]}" aria-label="이 구절 질의응답">Q</button>`:''}</p>`).join('')})()}</div>
   <div class="hlbar" hidden><button data-act="hlx" class="hln" aria-label="선택 취소"><span></span> ✕</button><button data-act="vcopy" class="hc hc-cp" aria-label="복사하기">복사</button><button data-act="hl" data-k="y" class="hc hc-y" aria-label="야광">야광</button><button data-act="hl" data-k="g" class="hc hc-g" aria-label="연두색">연두</button><button data-act="hl" data-k="b" class="hc hc-b" aria-label="하늘색">하늘</button><button data-act="wv" class="hc hc-w" aria-label="물결 밑줄">물결</button><button data-act="hl" data-k="" class="hc hc-x" aria-label="형광펜과 밑줄 지우기">지우기</button></div>
   ${qaBlock(qaFor(b,c),'이 장의 질의응답',false)}
