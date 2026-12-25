@@ -5367,10 +5367,10 @@ function ttQueueText(root,top){const bl=ttBlocks(root);let s=0;if(top!==null){s=
   const q=[],her=ttHer(),deep=!her&&root.querySelector('.jel')?1:0;bl.slice(s).forEach(x=>tsplit(x.t).forEach(t=>q.push({el:x.el,k:[her?'F':deep?'E':'N',''],t})));return {q,i:0,deep,her}}
 /* 성경 장별 읽기 화면이 열려 있는지 */
 const ttRead=()=>{const d=$('#gdlg');return d.open&&!!d.querySelector('.rtext')};
-function ttStart(one,top){/* one: 그 부분만, top: 처음부터 */
+function ttStart(one){/* one: 그 부분만 */
   if(!TN&&!TS){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return}
   const d=$('#gdlg');ttStop();if(ttRead())return;
-  const root=one||(d.open?$('#gBody'):document.querySelector('main'));TP=ttQueueText(root,!one&&!top&&(d.open?d.scrollTop:scrollY)>60?(d.open?d.getBoundingClientRect().top:70):null);
+  const root=one||(d.open?$('#gBody'):document.querySelector('main'));TP=ttQueueText(root,!one&&(d.open?d.scrollTop:scrollY)>60?(d.open?d.getBoundingClientRect().top:70):null);
   if(!TP.q.length){TP=null;toast('읽을 글이 없어요');return}
   TP.on=true;TP.err=0;if(!tvoices().length&&TS)setTimeout(()=>{if(TP&&!tvoices().length)toast('기기에 한국어 음성이 없으면 소리가 나지 않을 수 있어요')},1500);
   if(TN)try{TN.keep(true)}catch(e){}else if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{BG.wl=l}).catch(()=>{});
@@ -5398,16 +5398,15 @@ function ttBar(){let b=document.querySelector('.ttbar');const open=b&&!b.querySe
   <div class="ttc"><span class="ttw" aria-live="off"></span><button type="button" data-tt="prev" aria-label="앞으로">${tic('M18 6v12L9 12zM6 6h2v12H6z')}</button><button type="button" class="ttp" data-tt="pause" aria-label="${TP&&TP.on?'잠시 멈춤':'계속 듣기'}">${tic(TP&&TP.on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z')}</button><button type="button" data-tt="next" aria-label="다음">${tic('M6 6v12l9-6zM16 6h2v12h-2z')}</button><button type="button" data-tt="set" aria-label="듣기 설정">설정</button><button type="button" data-tt="stop" aria-label="그만 듣기">그만</button></div>`}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-tt],[data-tto]');if(!f)return;e.stopPropagation();const a=f.dataset.tt;
   if(f.dataset.tto){TT[f.dataset.tto]=+f.dataset.v;ttSave();if(/^(bgm|mus)$/.test(f.dataset.tto)){if(TP&&TP.on)bgOn()}else if(TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}ttBar();return}
-  if(a==='play'){if(TP)ttStop();else ttStart()}else if(a==='top')ttStart(null,1);else if(a==='one')ttStart(f.closest('details'));else if(a==='pause')ttPause();else if(a==='next')ttJump(1);else if(a==='prev')ttJump(-1);else if(a==='stop')ttStop();else if(a==='set'){const s=document.querySelector('.ttset');s.hidden=!s.hidden}},true);
+  if(a==='play'){if(TP)ttStop();else ttStart()}else if(a==='one')ttStart(f.closest('details'));else if(a==='pause')ttPause();else if(a==='next')ttJump(1);else if(a==='prev')ttJump(-1);else if(a==='stop')ttStop();else if(a==='set'){const s=document.querySelector('.ttset');s.hidden=!s.hidden}},true);
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ttv;if(!k)return;TT.v[k]=e.target.value;ttSave();if(TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}});
 {const d=$('#gdlg'),lab=`${tic('M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12')}<span>듣기</span>`;
   const w=d.querySelector('.totopw'),a=document.createElement('button');a.type='button';a.className='ttfab in';a.dataset.tt='play';a.innerHTML=lab;w.appendChild(a);
   const m=document.createElement('button');m.type='button';m.className='ttfab out';m.dataset.tt='play';m.innerHTML=lab;document.body.appendChild(m);
   d.addEventListener('close',ttStop);const go=(at,t)=>{const b=document.createElement('button');b.type='button';b.className='ttgo'+(at==='one'?' s':'');b.dataset.tt=at;b.innerHTML=lab.replace('>듣기<','>'+t+'<');return b};
-  const top=()=>{const h=$('#gBody').querySelector('.top2');if(h&&ttHer()&&!$('#gBody').querySelector('.ttgo[data-tt=top]'))h.after(go('top','여자 목소리로 듣기'))};
   d.addEventListener('toggle',e=>{const x=e.target;if(x.matches&&x.matches('details.dgl')&&x.open&&!x.querySelector('.ttgo'))x.querySelector('summary').after(go('one','이 과만 듣기'))},true);
   const st=document.createElement('style');st.textContent='.gp .ttgo{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;border:0;border-radius:999px;background:#2F6F62;color:#fff;font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:8px 18px 8px 14px;margin:4px 0;cursor:pointer}.gp .ttgo.s{font-size:14px;margin:10px 16px 6px}.gp .ttgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gp .ttgo:focus-visible{outline:3px solid #E0B24A;outline-offset:2px}';document.head.appendChild(st);
-  new MutationObserver(()=>{top();a.style.display=d.querySelector('.rtext')?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
+  new MutationObserver(()=>{a.style.display=d.querySelector('.rtext')?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
   addEventListener('hashchange',()=>{if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
 /* ===== 성경 읽기 녹음 듣기: 이용자가 직접 내려받은 mp3("창세기 1장.mp3")를 이 기기에 담아 두고 장별로 들음 =====
    녹음에는 저작권이 있어 앱과 사이트에는 파일을 넣지 않음. 고친 뒤 build-tts.ps1 을 실행하면 tts.js 뒤에 이어 붙음 */
