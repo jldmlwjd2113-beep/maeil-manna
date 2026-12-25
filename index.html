@@ -5298,7 +5298,10 @@ if(TS){TS.getVoices();try{TS.addEventListener('voiceschanged',()=>TS.getVoices()
 const tmale=n=>/(^|[^e])male|injoon|hyunsu|bongjin|gookmin|minsu|jinho|-koc-|-kod-|smtm|남자|남성/i.test(n)&&!/female/i.test(n);
 function tcast(){const V=tvoices(),m=V.filter(v=>tmale(v.name)),w=V.filter(v=>!tmale(v.name));return {V,m,w,by:id=>V.find(v=>v.id===id)}}
 /* 역할(N 해설, E 결심문·웨슬리 질문의 더 중후한 낭독) → {목소리, 높낮이, 빠르기}. 둘 다 남성. 기준 녹음(창세기 17장: 약 110Hz, 1초 4~5글자)에 맞춰 낮고 천천히. 남성 음성이 없는 기기에서는 있는 음성을 낮춰 읽음(윈도 Heami는 가장 낮춰도 약 150Hz) */
-function tprof(k){const C=tcast(),U=x=>TT.v[x]&&C.by(TT.v[x]),M=C.m,e=k[0]==='E',v=U(e?'E':'M')||(e?M[M.length-1]:M.find(x=>/natural|neural/i.test(x.name))||M[0])||C.V[0],man=v&&tmale(v.name);
+const tfem=/sun-?hi|ji-?min|seo-?hyeon|soon-?bok|yu-?jin|yuna|heami|sora|-ism-|-kob-|smtf|google|female|여자|여성/i;
+/* 여자 나레이터(F): 하나님과 함께하는 하루·성경묵상방법·결심문·웨슬리 질문·파노라마·인물별/주제별/교리별 성경연구. 남성 음성만 있는 기기에서는 높여 읽음 */
+function tprofF(){const C=tcast(),W=C.w,v=(TT.v.F&&C.by(TT.v.F))||W.find(x=>/natural|neural/i.test(x.name)&&tfem.test(x.name))||W.find(x=>tfem.test(x.name))||W[0]||C.V[0];return {v,p:v&&tmale(v.name)?1.45:1.02,r:.82}}
+function tprof(k){if(k[0]==='F')return tprofF();const C=tcast(),U=x=>TT.v[x]&&C.by(TT.v[x]),M=C.m,e=k[0]==='E',v=U(e?'E':'M')||(e?M[M.length-1]:M.find(x=>/natural|neural/i.test(x.name))||M[0])||C.V[0],man=v&&tmale(v.name);
   return {v,p:man?(e?.82:.92):v&&/heami/i.test(v.name)?0:e?.55:.62,r:e?.68:.7}}
 let tcb={},tseq=0,tkeep=[];
 window.__ttsBg=()=>{if(TP&&TP.on)ttPause()};
@@ -5357,14 +5360,17 @@ function ttBlocks(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_T
     let e=p;while(e!==root&&e.parentElement&&/^(inline|contents)$/.test(getComputedStyle(e).display))e=e.parentElement;
     M.set(e,(M.has(e)?M.get(e)+(TJOSA.test(s)?'':' '):'')+s)}
   return [...M].map(([el,t])=>({el,t:tclean(t)})).filter(x=>/[가-힣A-Za-z0-9]/.test(x.t))}
+/* 여자 나레이터가 읽는 화면인지 */
+const TFH=['하나님과 함께하는 하루','성경묵상방법','70가지 결심문','22가지 질문','인물별 · 주제별 · 교리별 성경연구'];
+function ttHer(){const d=$('#gdlg');if(!d.open)return /^(#today)?$/.test(location.hash);const g=$('#gBody'),h=g.querySelector('.top2 h2'),k=g.querySelector('.top2 .kick');return !!(h&&TFH.includes(h.textContent.trim())||k&&/파노라마/.test(k.textContent)||h&&/파노라마/.test(h.textContent))}
 function ttQueueText(root,top){const bl=ttBlocks(root);let s=0;if(top!==null){s=bl.findIndex(x=>{const r=x.el.getClientRects()[0];return r&&r.bottom>top+4});if(s<0)s=0}
-  const q=[],deep=root.querySelector('.jel')?1:0;bl.slice(s).forEach(x=>tsplit(x.t).forEach(t=>q.push({el:x.el,k:[deep?'E':'N',''],t})));return {q,i:0,deep}}
+  const q=[],her=ttHer(),deep=!her&&root.querySelector('.jel')?1:0;bl.slice(s).forEach(x=>tsplit(x.t).forEach(t=>q.push({el:x.el,k:[her?'F':deep?'E':'N',''],t})));return {q,i:0,deep,her}}
 /* 성경 장별 읽기 화면이 열려 있는지 */
 const ttRead=()=>{const d=$('#gdlg');return d.open&&!!d.querySelector('.rtext')};
-function ttStart(){
+function ttStart(one,top){/* one: 그 부분만, top: 처음부터 */
   if(!TN&&!TS){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return}
   const d=$('#gdlg');ttStop();if(ttRead())return;
-  const root=d.open?$('#gBody'):document.querySelector('main');TP=ttQueueText(root,(d.open?d.scrollTop:scrollY)>60?(d.open?d.getBoundingClientRect().top:70):null);
+  const root=one||(d.open?$('#gBody'):document.querySelector('main'));TP=ttQueueText(root,!one&&!top&&(d.open?d.scrollTop:scrollY)>60?(d.open?d.getBoundingClientRect().top:70):null);
   if(!TP.q.length){TP=null;toast('읽을 글이 없어요');return}
   TP.on=true;TP.err=0;if(!tvoices().length&&TS)setTimeout(()=>{if(TP&&!tvoices().length)toast('기기에 한국어 음성이 없으면 소리가 나지 않을 수 있어요')},1500);
   if(TN)try{TN.keep(true)}catch(e){}else if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{BG.wl=l}).catch(()=>{});
@@ -5388,16 +5394,20 @@ function ttBar(){let b=document.querySelector('.ttbar');const open=b&&!b.querySe
   const V=tvoices(),sel=(k,l)=>`<label>${l}<select data-ttv="${k}"><option value="">자동</option>${V.map((v,i)=>`<option value="${esc(v.id)}"${TT.v[k]===v.id?' selected':''}>목소리 ${i+1}${tmale(v.name)?' (남)':''}</option>`).join('')}</select></label>`,
     seg=(k,a)=>`<span class="ttseg">${a.map(([v,l])=>`<button type="button" data-tto="${k}" data-v="${v}" aria-pressed="${TT[k]===v}">${l}</button>`).join('')}</span>`;
   b.innerHTML=`<div class="ttset"${open?'':' hidden'}><div class="ttr"><b>빠르기</b>${seg('rate',[[.8,'느리게'],[1,'보통'],[1.2,'빠르게']])}</div><div class="ttr"><b>배경음악</b>${seg('bgm',[[0,'끔'],[1,'작게'],[2,'보통'],[3,'크게']])}</div><div class="ttr"><b>음악 종류</b>${seg('mus',[[1,'찬송가 피아노'],[0,'잔잔한 화음']])}</div>
-  ${V.length>1?`<div class="ttvs">${TP&&TP.deep?sel('E','결심문 낭독'):sel('M','남성 해설')}</div>`:'<p class="ttn">이 기기에는 한국어 목소리가 하나뿐이에요.</p>'}${V.some(v=>tmale(v.name))?'':`<p class="ttn">이 기기에는 남성 음성이 없어 목소리를 낮춰 읽어요. ${TN?'휴대폰 설정의 텍스트 음성 변환에서 한국어 남성 음성을 받으면':'컴퓨터에서는 엣지(Edge) 브라우저로 열면'} 남성 목소리로 들을 수 있어요.</p>`}</div>
+  ${V.length>1?`<div class="ttvs">${TP&&TP.her?sel('F','여자 나레이터'):TP&&TP.deep?sel('E','결심문 낭독'):sel('M','남성 해설')}</div>`:'<p class="ttn">이 기기에는 한국어 목소리가 하나뿐이에요.</p>'}${TP&&TP.her?(V.length&&V.every(v=>tmale(v.name))?'<p class="ttn">이 기기에는 여자 음성이 없어 목소리를 높여 읽어요.</p>':''):V.some(v=>tmale(v.name))?'':`<p class="ttn">이 기기에는 남성 음성이 없어 목소리를 낮춰 읽어요. ${TN?'휴대폰 설정의 텍스트 음성 변환에서 한국어 남성 음성을 받으면':'컴퓨터에서는 엣지(Edge) 브라우저로 열면'} 남성 목소리로 들을 수 있어요.</p>`}</div>
   <div class="ttc"><span class="ttw" aria-live="off"></span><button type="button" data-tt="prev" aria-label="앞으로">${tic('M18 6v12L9 12zM6 6h2v12H6z')}</button><button type="button" class="ttp" data-tt="pause" aria-label="${TP&&TP.on?'잠시 멈춤':'계속 듣기'}">${tic(TP&&TP.on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z')}</button><button type="button" data-tt="next" aria-label="다음">${tic('M6 6v12l9-6zM16 6h2v12h-2z')}</button><button type="button" data-tt="set" aria-label="듣기 설정">설정</button><button type="button" data-tt="stop" aria-label="그만 듣기">그만</button></div>`}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-tt],[data-tto]');if(!f)return;e.stopPropagation();const a=f.dataset.tt;
   if(f.dataset.tto){TT[f.dataset.tto]=+f.dataset.v;ttSave();if(/^(bgm|mus)$/.test(f.dataset.tto)){if(TP&&TP.on)bgOn()}else if(TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}ttBar();return}
-  if(a==='play'){if(TP)ttStop();else ttStart()}else if(a==='pause')ttPause();else if(a==='next')ttJump(1);else if(a==='prev')ttJump(-1);else if(a==='stop')ttStop();else if(a==='set'){const s=document.querySelector('.ttset');s.hidden=!s.hidden}},true);
+  if(a==='play'){if(TP)ttStop();else ttStart()}else if(a==='top')ttStart(null,1);else if(a==='one')ttStart(f.closest('details'));else if(a==='pause')ttPause();else if(a==='next')ttJump(1);else if(a==='prev')ttJump(-1);else if(a==='stop')ttStop();else if(a==='set'){const s=document.querySelector('.ttset');s.hidden=!s.hidden}},true);
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ttv;if(!k)return;TT.v[k]=e.target.value;ttSave();if(TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}});
 {const d=$('#gdlg'),lab=`${tic('M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12')}<span>듣기</span>`;
   const w=d.querySelector('.totopw'),a=document.createElement('button');a.type='button';a.className='ttfab in';a.dataset.tt='play';a.innerHTML=lab;w.appendChild(a);
   const m=document.createElement('button');m.type='button';m.className='ttfab out';m.dataset.tt='play';m.innerHTML=lab;document.body.appendChild(m);
-  d.addEventListener('close',ttStop);new MutationObserver(()=>{a.style.display=d.querySelector('.rtext')?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
+  d.addEventListener('close',ttStop);const go=(at,t)=>{const b=document.createElement('button');b.type='button';b.className='ttgo'+(at==='one'?' s':'');b.dataset.tt=at;b.innerHTML=lab.replace('>듣기<','>'+t+'<');return b};
+  const top=()=>{const h=$('#gBody').querySelector('.top2');if(h&&ttHer()&&!$('#gBody').querySelector('.ttgo[data-tt=top]'))h.after(go('top','여자 목소리로 듣기'))};
+  d.addEventListener('toggle',e=>{const x=e.target;if(x.matches&&x.matches('details.dgl')&&x.open&&!x.querySelector('.ttgo'))x.querySelector('summary').after(go('one','이 과만 듣기'))},true);
+  const st=document.createElement('style');st.textContent='.gp .ttgo{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;border:0;border-radius:999px;background:#2F6F62;color:#fff;font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:8px 18px 8px 14px;margin:4px 0;cursor:pointer}.gp .ttgo.s{font-size:14px;margin:10px 16px 6px}.gp .ttgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gp .ttgo:focus-visible{outline:3px solid #E0B24A;outline-offset:2px}';document.head.appendChild(st);
+  new MutationObserver(()=>{top();a.style.display=d.querySelector('.rtext')?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
   addEventListener('hashchange',()=>{if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
 /* ===== 성경 읽기 녹음 듣기: 이용자가 직접 내려받은 mp3("창세기 1장.mp3")를 이 기기에 담아 두고 장별로 들음 =====
    녹음에는 저작권이 있어 앱과 사이트에는 파일을 넣지 않음. 고친 뒤 build-tts.ps1 을 실행하면 tts.js 뒤에 이어 붙음 */
