@@ -902,6 +902,25 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .pqc cite{font-style:normal;font-size:13px;color:var(--sub);font-weight:700}
 /* 글씨 크기 (앱 전체) */
 main,dialog,.nmsheet{zoom:var(--uz,1)}
+.nmsheet .nmw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;margin:10px 0 2px;padding:10px 13px;border-radius:14px;background:var(--soft);color:var(--ink);word-break:keep-all}
+.nmsheet .nmw span{font-size:12.5px;font-weight:800;color:#B07A1E}.nmsheet .nmw b{font-size:17px;line-height:1.4}.nmsheet .nmw small{font-size:12px;color:var(--sub)}
+.ttfab{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#2F6F62;color:#fff;font:inherit;font-size:14px;font-weight:800;padding:10px 16px 10px 12px;box-shadow:0 8px 22px -8px rgba(0,0,0,.55);cursor:pointer;pointer-events:auto}
+.ttfab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ttfab.in{position:absolute;left:16px;bottom:18px}.ttfab.out{position:fixed;left:16px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:6}
+.ttfab:focus-visible,.ttbar button:focus-visible{outline:3px solid #E0B24A;outline-offset:2px}
+.ttfab.out{left:auto;right:12px;width:48px;height:48px;padding:0;justify-content:center;opacity:.94}.ttfab.out span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ttplay .ttfab{display:none}
+.ttbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 20px));box-sizing:border-box;z-index:40;background:#21352F;color:#F4F1E8;border-radius:20px;padding:9px 12px;box-shadow:0 14px 40px rgba(0,0,0,.42);word-break:keep-all}
+.ttc{display:flex;align-items:center;gap:5px}.ttw{flex:1;min-width:0;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttbar button{font:inherit;font-size:13.5px;font-weight:800;color:inherit;background:rgba(255,255,255,.12);border:0;border-radius:12px;min-width:40px;height:40px;padding:0 9px;display:inline-grid;place-items:center;cursor:pointer}
+.ttbar svg{width:20px;height:20px;fill:currentColor}.ttbar .ttp{background:#E0B24A;color:#21261F;width:46px}
+.ttset{display:grid;gap:8px;padding:4px 2px 11px}.ttset[hidden]{display:none}.ttr{display:flex;align-items:center;justify-content:space-between;gap:8px}.ttr>b{font-size:13.5px}
+.ttseg{display:flex;gap:4px}.ttseg button{height:34px;padding:0 10px}.ttseg button[aria-pressed=true]{background:#E0B24A;color:#21261F}
+.ttvs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ttvs label{display:grid;gap:3px;font-size:12.5px;font-weight:700}.ttvs select{font:inherit;font-size:14px;color:#21261F;background:#F4F1E8;border:0;border-radius:10px;height:36px;padding:0 8px;min-width:0}
+.ttn{margin:0;font-size:12.5px;line-height:1.5;opacity:.85}
+.tton{background:rgba(224,178,74,.26)!important;border-radius:8px;box-shadow:0 0 0 4px rgba(224,178,74,.26)}
+.ttplay .gp{padding-bottom:110px}.ttplay .gp .hlbar{bottom:84px}.ttplay #gdlg .totop{bottom:88px}.ttplay .toast{bottom:150px}
+body>.ttbar{bottom:calc(100px + env(safe-area-inset-bottom))}
 .uzb{display:inline-flex;align-items:baseline;justify-content:center;gap:0;font-weight:800;line-height:1;color:inherit}
 .uzb span{font-size:17px}.uzb small{font-size:11px}
 .fsz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
@@ -2117,7 +2136,7 @@ window.JW={q:[
 window.NM={
 p:{
 '아담':['하나님이 흙으로 지으신 첫 사람. 선악과를 먹어 죄와 죽음이 들어왔으나, 여자의 후손에 대한 구원의 약속을 받았습니다.',['창','롬','고전']],
-'하와':['아담의 아내, "모든 산 자의 어미". 뱀의 유혹을 받아 선악과를 먹었습니다.',['창']],
+'하와':['아담의 아내. 뱀의 유혹을 받아 선악과를 먹었습니다.',['창']],
 '가인':['아담의 맏아들. 시기심으로 동생 아벨을 죽인 첫 살인자가 되었습니다.',['창','요일']],
 '아벨':['아담의 둘째 아들. 믿음으로 더 나은 제사를 드린 의인이었습니다(히 11:4).',['창','히']],
 '셋':['아벨 대신 주신 아들. 그 때에 사람들이 여호와의 이름을 부르기 시작했습니다.',['창']],
@@ -2127,7 +2146,7 @@ p:{
 '셈':['노아의 맏아들. 아브라함과 이스라엘, 메시야의 계보가 이어지는 조상.',['창']],
 '함':['노아의 아들. 가나안·애굽·구스 등 여러 민족의 조상.',['창']],
 '야벳':['노아의 아들. 북쪽과 서쪽 해안 민족들의 조상.',['창']],
-'아브람':['아브라함의 본래 이름. "높은 아버지"라는 뜻입니다.',['창']],
+'아브람':['아브라함의 본래 이름. 99세 때 하나님이 아브라함으로 바꾸어 주셨습니다.',['창']],
 '아브라함':['믿음의 조상. 갈대아 우르를 떠나 가나안으로 갔고, 큰 민족·땅·복의 언약을 받았습니다. 이삭을 바치는 시험을 통과했습니다.',['창','롬','갈','히','약']],
 '사래':['사라의 본래 이름.',['창']],
 '사라':['아브라함의 아내. 90세에 약속의 아들 이삭을 낳은 "열국의 어미".',['창','히','벧전']],
@@ -2138,7 +2157,7 @@ p:{
 '리브가':['이삭의 아내. 쌍둥이 에서와 야곱의 어머니.',['창']],
 '에서':['이삭의 맏아들. 팥죽 한 그릇에 장자권을 팔았고 에돔 족속의 조상이 되었습니다.',['창','옵','히']],
 '야곱':['이삭의 아들. 벧엘의 꿈과 얍복 강의 씨름을 거쳐 "이스라엘"이라는 이름을 받았습니다. 열두 지파의 조상.',['창']],
-'이스라엘':['야곱이 얍복 강에서 받은 이름("하나님과 겨루어 이김"). 그의 후손인 열두 지파와 그 나라 이름이 되었습니다.',['창','출']],
+'이스라엘':['야곱이 얍복 강에서 받은 이름. 그의 후손인 열두 지파와 그 나라 이름이 되었습니다.',['창','출']],
 '라헬':['야곱이 사랑한 아내. 요셉과 베냐민의 어머니로, 베들레헴 길에서 죽었습니다.',['창','렘']],
 '레아':['야곱의 첫 아내. 레위와 유다의 어머니.',['창']],
 '르우벤':['야곱의 맏아들. 요셉을 구하려 했으나 장자의 권리를 잃었습니다.',['창']],
@@ -2218,7 +2237,7 @@ p:{
 '삭개오':['여리고의 세리장. 뽕나무에 올라 예수님을 만나 변화되었습니다.',['눅']],
 '니고데모':['밤에 예수님을 찾아와 거듭남에 대해 들은 바리새인 관원.',['요']],
 '스데반':['성령 충만한 집사이자 첫 순교자.',['행']],
-'바나바':['"위로의 아들". 바울을 보증하고 1차 전도여행을 함께했습니다.',['행']],
+'바나바':['바울을 보증하고 1차 전도여행을 함께했습니다.',['행']],
 '바울':['이방인의 사도. 다메섹에서 회심해 세 차례 전도여행을 하고 13편의 서신을 썼습니다.',['행','롬','고전','갈','빌']],
 '실라':['바울의 2차 전도여행 동역자. 빌립보 감옥에서 함께 찬송했습니다.',['행']],
 '디모데':['바울의 "믿음의 아들". 에베소 교회를 맡은 젊은 목회자.',['행','딤전','딤후']],
@@ -2243,11 +2262,11 @@ g:{
 '수산':['바사 제국의 수도. 에스더와 느헤미야의 무대.',['에','느','단']],
 '다메섹':['아람(시리아)의 수도. 사울이 이 길에서 부활하신 예수님을 만났습니다.',['왕하','행']],
 '예루살렘':['다윗이 수도로 삼고 솔로몬이 성전을 지은 "평화의 성". 예수님이 십자가에 달리시고 부활하신 곳이며 교회가 시작된 곳.',['삼하','왕상','느','마','행']],
-'베들레헴':['"떡집"이라는 뜻. 룻과 다윗의 고향이자 예수님이 나신 곳.',['룻','삼상','미','마','눅']],
+'베들레헴':['룻과 다윗의 고향이자 예수님이 나신 곳.',['룻','삼상','미','마','눅']],
 '헤브론':['아브라함·이삭·야곱이 묻힌 막벨라 굴이 있는 곳. 다윗이 처음 7년 반 동안 다스린 도시.',['창','수','삼하']],
-'브엘세바':['"맹세의 우물". 이스라엘 남쪽 끝, "단에서 브엘세바까지"의 남쪽 경계.',['창','삿']],
+'브엘세바':['이스라엘 남쪽 끝, "단에서 브엘세바까지"의 남쪽 경계.',['창','삿']],
 '세겜':['아브라함이 처음 제단을 쌓은 곳. 여호수아가 언약을 갱신했고 사마리아 여인의 수가 근처.',['창','수','요']],
-'벧엘':['"하나님의 집". 야곱이 하늘 사다리 꿈을 꾼 곳. 후에 여로보암이 금송아지를 세웠습니다.',['창','왕상','암']],
+'벧엘':['야곱이 하늘 사다리 꿈을 꾼 곳. 후에 여로보암이 금송아지를 세웠습니다.',['창','왕상','암']],
 '사마리아':['북이스라엘의 수도이자 그 지역 이름. 예수님이 사마리아 여인과 대화하셨고 빌립이 복음을 전했습니다.',['왕상','요','행']],
 '애굽':['나일 강의 나라(이집트). 요셉이 총리가 되고 이스라엘이 종살이하다 출애굽한 곳. 아기 예수님도 피난하셨습니다.',['창','출','마']],
 '라암셋':['이스라엘이 노역하던 애굽의 국고성. 출애굽의 출발지.',['출']],
@@ -2343,10 +2362,41 @@ g:{
 '시온':['예루살렘의 성산. 하나님의 백성과 하늘 예루살렘을 상징합니다.',['시','사','히']],
 '감람산':['예루살렘 동쪽 산. 예수님이 기도하시고 종말을 가르치셨으며 승천하신 곳.',['마','눅','행']],
 '겟세마네':['감람산 기슭의 동산. 잡히시던 밤 예수님이 땀이 핏방울같이 되도록 기도하셨습니다.',['마','막']],
-'골고다':['"해골의 곳". 예수님이 십자가에 못 박히신 곳.',['마','요']],
+'골고다':['예수님이 십자가에 못 박히신 곳.',['마','요']],
 '소돔':['죄악으로 하늘에서 불이 내려 멸망한 성.',['창','벧후','유']],
 '고모라':['소돔과 함께 멸망한 성.',['창','유']]
 }};
+
+/* 인명·지명의 뜻. {이름:[뜻,근거]} 근거: d=교회 성경사전(토브성경)에서 확인, e=이스턴 성경사전(1897), 그 밖은 뜻이 나오는 성경 구절.
+   두 자료와 성경 본문에서 확인되지 않거나 풀이가 엇갈리는 이름은 넣지 않음 */
+window.NMW={
+'아담':['사람, 인류','d'],'하와':['모든 산 자의 어미','창 3:20'],'가인':['얻음','창 4:1'],'아벨':['호흡, 허무','d'],'셋':['주심(다른 씨를 주심)','창 4:25'],
+'므두셀라':['창(던지는 무기)의 사람','e'],'노아':['쉼, 위로','d'],'셈':['이름, 명성','e'],'함':['뜨거움, 따뜻함','e'],
+'아브람':['높은 아버지','e'],'아브라함':['열국의 아비','창 17:5'],'사래':['나의 공주','e'],'사라':['공주, 왕비','e'],'하갈':['도망','e'],
+'이스마엘':['하나님께서 들으심','창 16:11'],'이삭':['웃음','d'],'에서':['털이 많은','e'],'야곱':['발꿈치를 잡음','창 25:26'],'이스라엘':['하나님과 겨루어 이김','창 32:28'],
+'라헬':['암양','e'],'레아':['지친, 고단한','e'],'르우벤':['보라, 아들이라','e'],'레위':['연합함','창 29:34'],'유다':['찬송','창 29:35'],
+'베냐민':['오른손의 아들','d'],'요셉':['더함','창 30:24'],'모세':['건져 냄','출 2:10'],'바로':['큰 집(애굽 왕을 부르는 말)','d'],
+'여호수아':['여호와는 구원이시다','d'],'발람':['백성을 파멸시키는 자, 탐닉자','d'],'드보라':['꿀벌','d'],'입다':['하나님이 놓아주심, 열고 나아감','e'],'삼손':['태양의','e'],
+'룻':['친구','e'],'나오미':['나의 기쁨, 사랑스러움','e'],'한나':['은혜','e'],'엘리':['올라감','e'],'사무엘':['하나님이 들으심','e'],'사울':['구하여 얻음','e'],
+'요나단':['여호와께서 주심','e'],'다윗':['사랑받는 자','e'],'밧세바':['맹세의 딸','e'],'나단':['주심','e'],'압살롬':['평화의 아버지','e'],'솔로몬':['평화','d'],
+'르호보암':['백성을 넓힘','e'],'여로보암':['백성이 많아짐','e'],'아합':['아버지의 형제','e'],'엘리야':['내 하나님은 여호와이시다','d'],'엘리사':['하나님은 구원이시다','d'],
+'나아만':['즐거움','e'],'요나':['비둘기','e'],'히스기야':['여호와께서 강하게 하심','e'],'요시야':['여호와께서 붙드심','e'],'이사야':['여호와의 구원','d'],
+'예레미야':['여호와께서 세우심','e'],'에스겔':['하나님께서 강하게 하심','d'],'다니엘':['하나님은 나의 재판장','e'],'느부갓네살':['느보 신이여, 왕관을 지키소서','e'],
+'에스라':['도움','e'],'느헤미야':['여호와께서 위로하심','e'],'모르드개':['바벨론 신 마르둑에서 온 이름','d'],'욥':['박해받는 자(여러 풀이가 있음)','d'],
+'호세아':['구원','e'],'아모스':['짐, 짐을 진 자','e'],'미가':['여호와와 같은 이가 누구인가','e'],'말라기':['나의 사자','d'],
+'마리아':['사랑받는, 높여진','d'],'나사로':['하나님이 도우심','d'],'베드로':['바위, 반석','d'],'안드레':['남자다움','e'],'빌립':['말을 사랑하는 사람','e'],'도마':['쌍둥이','e'],
+'마태':['하나님의 선물','d'],'삭개오':['순결한','e'],'바나바':['위로의 아들, 권위자','행 4:36'],'디모데':['하나님을 경외함','d'],'디도':['존귀한','e'],
+'아굴라':['독수리','d'],'오네시모':['유익한, 쓸모 있는','d'],'멜기세덱':['의의 왕','히 7:2'],
+'에덴':['기쁨','e'],'우르':['빛','e'],'바벨론':['혼잡(바벨)','창 11:9'],'예루살렘':['평화의 터','d'],'베들레헴':['떡집','d'],'헤브론':['연합, 동맹','d'],
+'브엘세바':['맹세의 우물','창 21:31'],'세겜':['어깨, 등','d'],'벧엘':['하나님의 집','창 28:19'],'사마리아':['망보는 산, 망대','e'],'가데스 바네아':['거룩한 곳(가데스)','e'],
+'아이':['황폐한 작은 산','d'],'길갈':['굴러감','수 5:9'],'갈멜산':['하나님의 포도원','d'],'가나':['갈대','e'],'가버나움':['나훔의 마을','d'],'베다니':['가난한 자의 집, 고뇌자의 집','d'],
+'욥바':['아름다운','d'],'가이사랴':['가이사의 성','d'],'버가모':['견고한 요새, 성채','d'],'빌립보':['빌립의 성(마게도냐 왕 빌립 2세의 이름)','d'],'아덴':['여신 아테나에서 온 이름','d'],
+'빌라델비아':['형제의 사랑','d'],'라오디게아':['백성의 정의(왕의 아내 이름에서 옴)','d'],'갈릴리':['둥근 지역','d'],'요단':['흘러내림','d'],'에돔':['붉은','창 25:30'],
+'블레셋':['이주자, 외국인','d'],'모압':['아버지의 씨','e'],'마라':['쓰다','출 15:23'],'르비딤':['받침, 버팀','e'],'엔게디':['새끼 염소의 샘','d'],'가드':['술 짜는 틀','d'],
+'마하나임':['하나님의 군대','창 32:2'],'숙곳':['우릿간, 초막','창 33:17'],'이스르엘':['하나님이 심으심','d'],'사르밧':['쇠를 녹이는 곳, 제련소','e'],'도단':['두 우물','e'],'수넴':['두 쉼터','e'],
+'헤르몬산':['거룩한 산','d'],'벳새다':['고기 잡는 집','e'],'나인':['푸른 초장, 아름다움','e'],'에브라임':['창성함','창 41:52'],'겟세마네':['기름 짜는 틀','d'],
+'골고다':['해골의 곳','마 27:33'],'감람산':['감람나무가 많은 산','d']
+};
 
 /* 구약 1: 율법서 */
 window.G=window.G||{};
@@ -4883,7 +4933,7 @@ function nmShow(n){
     const vk=['JUD','GAL','NGAL','ISR','CAN','SIN','AEG','AM','P1','P2','MED','NE','WORLD'].find(inV);if(vk)map=mapSVG({v:vk,p:[n],n:n+' 위치'},'nm'+(++nmSeq))}}
   const pp=isP&&(window.DGPW||[]).some(([,,ls])=>ls.some(x=>x[1].split(/, |와 /).includes(n)||x[1].includes(n)));
   sh.innerHTML=`<div class="nmh"><span class="nmc ${isP?'p':'g'}">${isP?'인물':'지역'}</span><b>${esc(n)}</b><button type="button" class="ib" data-act="nmx" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="nmb"><p>${esc(e[0])}</p>${map}
+  <div class="nmb">${(()=>{const w=(window.NMW||{})[n];return w?`<div class="nmw"><span>이름 뜻</span><b>${esc(w[0])}</b><small>${w[1]==='d'?'성경사전 참고':w[1]==='e'?'이스턴 성경사전 참고':esc(w[1])}</small></div>`:''})()}<p>${esc(e[0])}</p>${map}
   ${e[1]&&e[1].length?`<div class="vrefs"><span class="lb">관련 성경</span>${e[1].map(b=>`<button type="button" data-act="book" data-b="${b}">${esc(BOOK[b]||b)}</button>`).join('')}</div>`:''}
   ${pp?`<button type="button" class="vgo" data-act="nmdg" data-n="${esc(n)}">인물 공부에서 더 보기 ›</button>`:''}</div>`;
   sh.hidden=false;sh.classList.remove('on');void sh.offsetWidth;sh.classList.add('on');
@@ -5234,6 +5284,173 @@ document.addEventListener('keydown',e=>{
     if(best){e.preventDefault();e.stopImmediatePropagation();best.focus();best.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'})}
   },true);
 })();
+/*TTS*/
+/* ===== 듣기: 성경은 말하는 이에 따라 목소리를 바꿔 배경음악과 함께, 다른 글은 해설 목소리로 읽음 =====
+   고친 뒤 build-tts.ps1 을 실행하면 index.html 에 들어감. 소리는 기기의 한국어 음성(앱: MannaTTS, 웹: speechSynthesis)을 씀 */
+const TTK='manna2027.tts',TTD={rate:1,bgm:2,cast:1,next:1,v:{}};
+let TT=(()=>{try{return Object.assign({},TTD,JSON.parse(localStorage.getItem(TTK)||'{}'))}catch(e){return {...TTD}}})();if(!TT.v)TT.v={};
+const ttSave=()=>{try{localStorage.setItem(TTK,JSON.stringify(TT))}catch(e){}};
+/* --- 말하는 이 구분 --- */
+const TW=new Set('하와 사라 사래 하갈 리브가 라헬 레아 디나 다말 미리암 십보라 라합 드보라 야엘 들릴라 룻 나오미 한나 브닌나 미갈 아비가일 밧세바 이세벨 아달랴 훌다 에스더 와스디 세레스 마리아 마르다 엘리사벳 안나 삽비라 로데 루디아 브리스길라 헤로디아 살로메 고멜 여인 여인들 여자 여자들 아내 어미 모친 딸 딸들 여종 계집 계집종 비자 처녀 처녀들 과부 왕후 왕비 누이 기생 산파 산파들 유모 창기 자부 시모 며느리 여호세바 오르바 빌하 실바 보디발의아내'.split(' '));
+const TG=new Set('하나님 여호와 성령 신 전능자'.split(' ')),TJ=new Set('예수 주 그리스도 인자'.split(' ')),TA=new Set('사자 천사 가브리엘 미가엘 스랍 그룹'.split(' '));
+const TC=new Set('백성 무리 제자들 장로들 사람들 자손 자손들 형제들 형들 유대인들 유대인 바리새인들 대제사장들 서기관들 관원들 군병들 군사들 신하들 신복들 방백들 선지자들 저희 그들 우리 회중 이웃 종들 두목들 귀신들 아이들 박수들 술객들 갈대아인 족속 하속들 선원들 사공들 정탐들 용사들 사도들 세리들 사두개인들'.split(' '));
+const TM=new Set(('아비멜렉 라반 에브론 시므온 이드로 르우엘 발락 엘르아살 비느하스 아간 바락 시스라 아비새 요압 아브넬 우리아 시므이 후새 아히도벨 아도니야 사독 아비아달 브나야 히람 벤하닷 게하시 예후 랍사게 산헤립 힐기야 사반 아하수에로 엘리바스 빌닷 소발 엘리후 사단 마귀 귀신 아그립바 벨릭스 베스도 가말리엘 아나니아 사가랴 시므온 나다나엘 바디매오 글로바 데마 두기고 엘가나 이새 도엑 아기스 나발 아말렉 시드기야 여호사밧 미가야 오바댜 하사엘 여호야다 아마샤 여호야김 바룩 그다랴 벨사살 다리오 아리옥 사드락 아벳느고 스룹바벨 산발랏 도비야 하닥 에벳멜렉 아마사 므비보셋 시바 바르실래 암논 요나답 엘리압 모르드개 아벨 가인 라멕 왕 사람 남자 종 제사장 대제사장 선지자 아들 아비 부친 장로 장관 백부장 천부장 총독 서기관 관원 관원장 형 아우 소년 청년 주인 청지기 노인 소경 문둥병자 뱀 나귀 농부 세리 바리새인 율법사 간수 서기장 파숫군 사환 군대장관 두목 행악자 병자 아이 삼촌 장인 부자 제자 하나 혹 혹자').split(' '));
+const thash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+function tkind(stem,nt){if(stem==='함'||stem==='셋'||stem==='수가')return null;
+  if(TG.has(stem))return ['G','하나님'];if(TJ.has(stem))return nt?['J','예수님']:['G','하나님'];if(TA.has(stem))return ['A','천사'];
+  if(TW.has(stem))return ['W',stem];if(TC.has(stem))return ['C',stem];if(TM.has(stem)||(window.NM&&NM.p&&NM.p[stem]))return ['M',stem];return /[가-힣]{2}왕$/.test(stem)?['M',stem]:null}
+function thum(s,nt){const re=/(\S+?)(께서|이|가|은|는|도|이라|라)(?=\s|$)/g;let m,r=null;while((m=re.exec(s))){const k=tkind(m[1],nt);if(k&&/[MWC]/.test(k[0]))r=k}return r}
+const TOP=/(가라사대|가로사대|(?:가로|이르시|이르|말씀하시|말씀하|말하|대답하시|대답하|회답하|묻|무르시|물으시|물으|여짜오|여쭈오|고하|외치|부르짖|부르시|기도하|간구하|명하시|명하|맹세하시|맹세하)되|(?:말씀하시|말하|이르시|이르|말|말씀)기를)(?=\s|$)/g;
+const TCL=/(라|다|까|냐|뇨|소서|자|오|소|요|랴|지|여|야|아|고|꼬|는가|은가|인가|던가)\s+(하시니라|하니라|하시니|하니|하시고|하고|하시매|하매|하시더라|하더라|하시더니|하더니|하시거늘|하거늘|하시며|하며|하시는지라|하는지라|하신지라|한지라|하였더라|하셨더라|하였더니|하시므로|하므로|하신즉|한즉|하신대|한대|하시나|하나|하였거늘|하였으나|하였고|하였으니|함이러라|함이라|함이더라|하였음이더라)(?=[\s.,]|$)/g;
+/* 앞에서 가장 가까운 주어. {i:글자 위치, k:[역할,이름]} */
+function tsubj(s,nt){const re=/(\S+?)(께서|이|가|은|는|도)(?=\s|$)/g;let m,r=null;while((m=re.exec(s))){let st=m[1];const k=tkind(st,nt);if(k)r={i:m.index,k};else if(/^(그|저|이)$/.test(st))r={i:m.index,k:r&&r.k,pro:1}}return r}
+const TNARR=new Set('시 잠 전 아 애 롬 고전 고후 갈 엡 빌 골 살전 살후 딤전 딤후 딛 몬 히 약 벧전 벧후 요일 요이 요삼 유'.split(' ')),TPRO=new Set('사 렘 겔 호 욜 암 옵 미 나 합 습 학 슥 말'.split(' '));
+/* 길게 이어지는 말씀은 말하는 이를 직접 정해 둠: 책 장:절-장:절 역할 이름 */
+const TRG=`마 5:3-7:27 J 예수님|마 10:6-10:42 J 예수님|마 23:3-23:39 J 예수님|마 24:5-25:46 J 예수님|막 13:6-13:37 J 예수님|눅 6:21-6:38 J 예수님|눅 6:40-6:49 J 예수님|눅 21:11-21:28 J 예수님|눅 21:30-21:36 J 예수님|요 5:20-5:47 J 예수님|요 10:1-10:5 J 예수님|요 14:10-14:21 J 예수님|요 14:24-14:31 J 예수님|요 15:1-16:16 J 예수님|요 17:2-17:26 J 예수님|왕상 8:24-8:53 M 솔로몬|대하 6:15-6:42 M 솔로몬|느 3:1-3:32 N |느 7:4-7:73 N |느 8:16-8:18 N |느 9:6-9:38 C 레위사람들|느 10:1-13:31 N |단 8:15-8:18 N |단 8:20-8:26 A 천사|단 8:27-9:3 N |단 11:2-12:4 A 천사|에 8:9-8:17 N |수 18:11-19:51 N |삿 5:2-5:31 W 드보라|삿 11:15-11:27 M 입다|행 7:3-7:53 M 스데반`.split('|').map(x=>{const m=x.match(/^(\S+) (\d+):(\d+)-(\d+):(\d+) (\S) ?(.*)$/);return {b:m[1],a:m[2]*1000+ +m[3],z:m[4]*1000+ +m[5],k:[m[6],m[7]]}});
+/* 본문만으로는 말하는 이가 드러나지 않는 곳 */
+const TOV={'출 3:3':['M','모세']};
+const tcache={};
+const TPN=/(^|\s)(내가|내게|나를|나의|나는|나도|나로|내|너는|너를|너의|너로|네가|네게|네|우리|우리가|우리를|우리의|우리로|너희|너희는|너희가|너희를|너희의|너희에게|나더러|너더러|너희더러|내게로|네게로|당신|당신은|당신이|주여|나와|너와|여보)(?=\s|$)/;
+const TEND=/(더라|지라|으니라|하니라|었느니라|더니|하였고|놀래니|가니라|오니라|나니라|이르니라|되니라|있으니|으매|하매|가매|오매|리우매|나매|르매|르니|가니|하니|있더라)$/,TDONE=/(라|다|까|냐|뇨|소서|요|자|고)$/;
+const TBACK=/(?:^|\s)(여호와|주|이에|그|그때에|때에|또|다시|온|한|대답하여|사마리아)$/;
+function taddr(s,nt){const re=/(\S+?)(에게로|에게|더러|을|를)(?=\s|$)/g;let m,r=null;while((m=re.exec(s))){const k=tkind(m[1],nt);if(k&&/[MWC]/.test(k[0]))r=k}return r}
+function tparse(b,K){
+  if(tcache[b])return tcache[b];const nt=NT.has(b),N=['N',''];
+  if(TNARR.has(b))return tcache[b]=K[b].map(ch=>ch.map(t=>[[N,t]]));
+  let cur=null,depth=0,sw=false,spk=null,human=null,addr=null,prevDone=true;const same=(a,c)=>a&&c&&a[0]===c[0]&&a[1]===c[1];
+  const seen=s=>{const x=tsubj(s,nt);if(x&&x.k&&/[MWCA]/.test(x.k[0])){human=x.k;sw=false}const a=taddr(s,nt);if(a)addr=a};
+  const who=(seg,s,op,was)=>{const k=s&&s.k,hon=/가라사대|가로사대|시/.test(op),g=/(여호와|하나님)(께서|이|가|의)/.test(seg);
+    if(hon){if(k&&/[GJA]/.test(k[0]))return k;return nt&&!g?['J','예수님']:['G','하나님']}
+    if(k&&!(s.pro&&/[GJ]/.test(k[0])))return k;const to=taddr(seg,nt);if(k)return to||thum(seg,nt)||human||['M','사람'];const c=(was||sw?[addr,human]:[human,addr]).find(x=>x&&!same(x,was||(sw?spk:null))&&!same(x,to));return c||['M','사람']};
+  return tcache[b]=K[b].map((ch,ci)=>{if(TPRO.has(b)){cur=null;depth=0}
+    return ch.map((t,vi)=>{const rg=TRG.find(r=>r.b===b&&(ci+1)*1000+vi+1>=r.a&&(ci+1)*1000+vi+1<=r.z);if(rg){cur=rg.k[0]==='N'?null:rg.k;depth=0;spk=cur;prevDone=true;return [[rg.k,t.trim()]]}
+      let ov=TOV[b+' '+(ci+1)+':'+(vi+1)];const out=[],push=(w,s)=>{s=s.trim();if(!s)return;const e=out[out.length-1];if(e&&same(e[0],w))e[1]+=' '+s;else out.push([w,s])};
+      let p=0;TOP.lastIndex=0;const f=TOP.exec(t),fi=f?f.index:-1;
+      if(cur&&prevDone){const h=fi<0?t:t.slice(0,fi),s0=tsubj(t.slice(0,30),nt);
+        if(/^(이에|그 ?때에|이 때에|그 후에|이 후에|이 일 후에|이 말을 하고|이 말씀을 하시고|이 말을 마치|이 말씀을 마치)/.test(t)&&!TPN.test(h)||(/[MWC]/.test(cur[0])&&(tsubj(t.slice(0,13),nt)||{}).k&&b!=='신'&&!TPN.test(h)&&/(다가|거늘|는데|이르러|하여|고|며|니|매|서|지라|더라)$/.test(t))||(nt&&/^예수께서\s/.test(t)&&!TPN.test(h))||(fi<0&&s0&&s0.i<20&&!TPN.test(t)&&TEND.test(t)&&!/(이니라|하리니|리라)$/.test(t))){cur=null;depth=0}}
+      for(let guard=0;guard<40&&p<t.length;guard++){
+        TOP.lastIndex=p;TCL.lastIndex=p;let o=TOP.exec(t);while(o&&/^\s*(그치|마치|다하|파하)/.test(t.slice(o.index+o[0].length)))o=TOP.exec(t);
+        const c=cur?TCL.exec(t):null;
+        if(cur&&c&&(!o||c.index<o.index)){const e=c.index+c[1].length;if(depth>0){depth--;push(cur,t.slice(p,c.index+c[0].length));p=c.index+c[0].length;continue}push(cur,t.slice(p,e));sw=/(니|매|늘|대|라|즉)$/.test(c[2]);cur=null;p=e;continue}
+        if(o){const seg=t.slice(p,o.index),end=o.index+o[0].length,s=tsubj(seg,nt),was=cur;
+          if(cur){const start=p===0&&(prevDone||/^(예수께서|여호와께서)\s/.test(t)),gi=/기를$/.test(o[1]);let cut=-1;
+            if(p===0&&end>=t.length-1&&t.length<70&&!TPN.test(seg))cut=0;else if(start&&s&&s.i<16&&!TPN.test(seg))cut=0;else if(start&&!s&&seg.length<12&&!gi&&!TPN.test(seg))cut=0;
+            else if(!s&&/^(가라사대|가로되|대답하되|대답하시되)$/.test(o[1])&&seg.trim()&&TDONE.test(seg.trim().replace(TBACK,'').trim()))cut=seg.length;
+            else if(s&&seg.length-s.i<46&&TDONE.test(seg.slice(0,s.i).trim().replace(TBACK,'').trim())&&!(gi&&TPN.test(seg.slice(s.i))))cut=s.i;
+            if(cut<0){depth++;push(cur,t.slice(p,end));p=end;continue}
+            let h=seg.slice(0,cut).trimEnd();for(let q;(q=h.match(TBACK));)h=h.slice(0,q.index).trimEnd();
+            push(cur,h);const nar=t.slice(p+h.length,end);push(N,nar);
+            const again=!s&&/(^|\s)(또|다시)(\s|$)/.test(nar);cur=again?was:who(nar,s,o[1],was);if(!again)seen(seg.slice(cut))}
+          else{push(N,t.slice(p,end));const a=taddr(seg,nt);cur=!s&&spk&&/(^|\s)또(\s|$)/.test(seg)?spk:who(seg,s,o[1],null);if(a)addr=a}
+          if(ov){cur=ov;ov=null}if(spk&&/[MWC]/.test(spk[0])&&!same(spk,cur))addr=spk;spk=cur;sw=false;if(/[GJA]/.test(cur[0])){const z=taddr(seg,nt)||thum(seg,nt)||(was&&/[MWC]/.test(was[0])?was:human);if(z&&/[MWC]/.test(z[0]))addr=z}if(/[MWC]/.test(cur[0]))human=cur;if(was&&/[MWC]/.test(was[0])&&!same(was,cur))addr=was;depth=0;p=end;continue}
+        let rest=t.slice(p);
+        if(cur){const re=/(니라|리라|하라|이다|까|소서|도다|노라|말라|냐|뇨)\s+(?=((?:여호와 |그 )?\S+(?:이|가|께서))\s)/g;let m,x=-1;while((m=re.exec(rest))){const r2=rest.slice(m.index+m[0].length),q=tsubj(m[2],nt);if(q&&q.k&&!TPN.test(r2)&&TEND.test(r2)&&!/(이니라|리라)$/.test(r2)){x=m.index+m[1].length;break}}
+          if(x>=0){push(cur,rest.slice(0,x));cur=null;depth=0;rest=rest.slice(x)}}
+        push(cur||N,rest);if(!cur)seen(rest);break}
+      prevDone=TDONE.test(t)||/(지라|는가|한대|하니|하매|하거늘|하시니)$/.test(t);return out})})
+}
+/* --- 목소리 --- */
+const TN=window.MannaTTS||null,TS=!TN&&window.speechSynthesis||null;
+function tvoices(){if(TN){try{return JSON.parse(TN.voices()||'[]').map(n=>({id:n,name:n}))}catch(e){return []}}
+  return TS?TS.getVoices().filter(v=>/^ko/i.test(v.lang)).map(v=>({id:v.voiceURI,name:v.name,o:v})):[]}
+if(TS){TS.getVoices();try{TS.addEventListener('voiceschanged',()=>TS.getVoices())}catch(e){}}
+const tmale=n=>/(^|[^e])male|injoon|hyunsu|bongjin|gookmin|minsu|jinho|-koc-|-kod-|남자|남성/i.test(n)&&!/female/i.test(n);
+function tcast(){const V=tvoices(),m=V.filter(v=>tmale(v.name)),w=V.filter(v=>!tmale(v.name));return {V,m,w,by:id=>V.find(v=>v.id===id)}}
+/* 역할 → {목소리, 높낮이, 빠르기} */
+function tprof(k){const C=tcast(),[r,n]=k,h=thash(n||''),U=x=>TT.v[x]&&C.by(TT.v[x]),any=C.V[0],M=C.m,W=C.w,nm=!M.length;
+  if(r==='N'||!TT.cast)return {v:U('N')||W[0]||any,p:1,r:.96};
+  if(r==='G')return {v:U('G')||M[M.length-1]||any,p:nm?.55:.78,r:.84};
+  if(r==='J')return {v:U('G')||M[0]||any,p:nm?.72:.92,r:.88};
+  if(r==='A')return {v:U('W')||W[W.length-1]||any,p:1.22,r:.9};
+  if(r==='W')return {v:U('W')||W[1+h%Math.max(1,W.length-1)]||W[0]||any,p:[1.12,1.22,1.32,1.17][h%4],r:.97};
+  if(r==='C')return {v:U('M')||M[M.length-1]||any,p:nm?.9:1.12,r:1.04};
+  return {v:U('M')||M[h%Math.max(1,M.length)]||any,p:(nm?[.62,.7,.78,.84,.66]:[.88,.96,1.04,1.12,1])[(h>>3)%5],r:.98}}
+let tcb={},tseq=0,tkeep=[];
+window.__ttsBg=()=>{if(TP&&TP.on)ttPause()};
+window.__tts=(ev,id)=>{const f=tcb[id];if(f){delete tcb[id];f(ev)}};
+function tsay(text,k,done){const P=tprof(k),rate=Math.min(2,P.r*TT.rate),id='u'+(++tseq);
+  if(TN){tcb[id]=done;try{TN.speak(id,text,P.v?P.v.id:'',rate,P.p)}catch(e){delete tcb[id];done('error')}return}
+  if(!TS){done('error');return}
+  const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';if(P.v&&P.v.o)u.voice=P.v.o;u.rate=rate;u.pitch=P.p;let f=false;const t0=Date.now(),e=x=>{if(f)return;f=true;done(x==='done'&&text.length>8&&Date.now()-t0<60?'error':x)};
+  u.onend=()=>e('done');u.onerror=x=>e(x.error==='interrupted'||x.error==='canceled'?'stop':'error');tkeep=[u];TS.speak(u)}
+function tquiet(){tcb={};if(TN){try{TN.stop()}catch(e){}}else if(TS)TS.cancel()}
+/* --- 배경음악: 녹음 파일 없이 그때그때 만들어 내는 잔잔한 화음 --- */
+const BG={ctx:null,out:null,t:0,i:0,tm:0,vol:[0,.05,.1,.19]};
+const BGC=[[130.8,196,261.6,329.6],[98,196,246.9,293.7],[110,164.8,220,261.6],[87.3,174.6,220,261.6],[130.8,196,261.6,329.6],[87.3,174.6,261.6,349.2],[98,146.8,196,293.7],[130.8,164.8,196,261.6]];
+function bgOn(){if(!TT.bgm){bgOff();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  if(!BG.ctx){const c=BG.ctx=new A();BG.out=c.createGain();BG.out.gain.value=0;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;
+    const L=c.sampleRate*3|0,ir=c.createBuffer(2,L,c.sampleRate);for(let q=0;q<2;q++){const d=ir.getChannelData(q);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}
+    const rv=c.createConvolver();rv.buffer=ir;const wet=c.createGain();wet.gain.value=.55;BG.out.connect(lp);lp.connect(c.destination);lp.connect(rv);rv.connect(wet);wet.connect(c.destination)}
+  const c=BG.ctx;c.resume();BG.out.gain.cancelScheduledValues(c.currentTime);BG.out.gain.setTargetAtTime(BG.vol[TT.bgm],c.currentTime,1);
+  if(!BG.tm){BG.t=c.currentTime+.1;bgTick();BG.tm=setInterval(bgTick,2000)}}
+function bgNote(f,t,len,g,type,at){const c=BG.ctx,o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.value=f;o.detune.value=Math.random()*8-4;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+at);a.gain.setTargetAtTime(0,t+len*.6,len*.22);o.connect(a);a.connect(BG.out);o.start(t);o.stop(t+len*1.9)}
+function bgTick(){const c=BG.ctx;while(BG.t<c.currentTime+9){const h=BGC[BG.i%BGC.length],t=BG.t;h.forEach((f,j)=>bgNote(f,t,8,j?.2:.3,j?'triangle':'sine',2.2));
+    [0,2,4,6].forEach((x,j)=>{if(Math.random()<.72)bgNote(h[1+(BG.i*3+j*2)%3]*2,t+x+.1,2.6,.16,'sine',.02)});BG.i++;BG.t+=8}}
+function bgOff(){if(!BG.ctx)return;clearInterval(BG.tm);BG.tm=0;const c=BG.ctx;BG.out.gain.cancelScheduledValues(c.currentTime);BG.out.gain.setTargetAtTime(0,c.currentTime,.5);setTimeout(()=>{if(!BG.tm&&BG.ctx)BG.ctx.suspend()},2500)}
+/* --- 글 다듬기·나누기 --- */
+function tclean(s){return s.replace(/([가-힣]{1,2})\s?(\d+):(\d+)(?:\s?[-–~]\s?(\d+))?/g,(m,b,c,v,w)=>BOOK[b]?`${BOOK[b]} ${c}${chU(b)} ${v}절${w?'에서 '+w+'절':''}`:m).replace(/(\d+):(\d+)(?:\s?[-–~]\s?(\d+))?/g,(m,c,v,w)=>`${c}장 ${v}절${w?'에서 '+w+'절':''}`)
+  .replace(/[)\]](?=[가-힣])/g,'').replace(/B\.?C\.?\s?(\d+)/g,'기원전 $1').replace(/A\.?D\.?\s?(\d+)/g,'기원후 $1').replace(/[\p{Extended_Pictographic}\uFE0F\u200D‹›→←↑↓▶●■◆★☆✓✕|·•"“”‘’'()\[\]]/gu,' ').replace(/\s+/g,' ').trim()}
+function tsplit(s){const o=[];let r=s;while(r.length>150){let i=-1;for(const re of [/[.!?。]\s/g,/[,;:]\s/g,/(고|며|니|매|나|서|되|라|다)\s/g]){let m;re.lastIndex=0;while((m=re.exec(r))&&m.index<140)if(m.index>40)i=m.index+m[0].length;if(i>0)break}if(i<0)i=r.lastIndexOf(' ',140)+1||140;o.push(r.slice(0,i).trim());r=r.slice(i)}if(r.trim())o.push(r.trim());return o}
+/* --- 재생 --- */
+let TP=null;/* {q:[{el,k,t}],i,on,bible,b,c,tok} */
+const ttHost=()=>{const d=$('#gdlg');return d.open?d:document.body};
+function ttQueueBible(b,c){const ps=[...document.querySelectorAll('#gBody .rtext p[data-v]')],P=tparse(b,KRV)[c-1],q=[];
+  ps.forEach((el,i)=>{(P[i]||[]).forEach(([k,t])=>tsplit(t.replace(/\s+/g,' ')).forEach(x=>q.push({el,k,t:x})))});
+  const sel=ps.findIndex(p=>p.classList.contains('sel')),from=sel<0?0:Math.max(0,q.findIndex(x=>x.el===ps[sel]));
+  if(!sel||sel<0)q.unshift({el:null,k:['N',''],t:`${BOOK[b]} ${c}${chU(b)}`});return {q,i:sel>0?from+0:0}}
+const TSKIP='script,style,svg,nav,select,input,textarea,.pager,.rgrid,.rcsz,.rleg,.rbar,.rmw,.hlbar,.hlhint,.nmsheet,.bvid,.when,.src,.totopw,.ttbar,.ttfab,.rpick,.mkey,.toast,.gtabs,.ptabs,.tnav,.ib,.nav,header.top,.rtext sup,.qa-l,.qq,.qa-s';
+/* 이름 링크 뒤에 붙는 조사는 띄우지 않음 */
+const TJOSA=/^(을|를|은|는|이|가|의|에|와|과|으로|로|도|께|부터|까지|처럼|만|입니다|권|장|절)[가-힣]{0,2}(?=[\s,.!?·)]|$)|^[,.!?)]/;
+function ttBlocks(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),M=new Map();let n;
+  while((n=w.nextNode())){const s=n.nodeValue;if(!s.trim())continue;const p=n.parentElement;if(p.closest(TSKIP)||p.closest('[hidden]'))continue;const bt=p.closest('button');if(bt&&bt.textContent.trim().length<26)continue;
+    const dt=p.closest('details:not([open])'),shut=dt&&!p.closest('summary');if(!shut&&!p.getClientRects().length)continue;
+    let e=p;while(e!==root&&e.parentElement&&/^(inline|contents)$/.test(getComputedStyle(e).display))e=e.parentElement;
+    M.set(e,(M.has(e)?M.get(e)+(TJOSA.test(s)?'':' '):'')+s)}
+  return [...M].map(([el,t])=>({el,t:tclean(t)})).filter(x=>/[가-힣A-Za-z0-9]/.test(x.t))}
+function ttQueueText(root,top){const bl=ttBlocks(root);let s=0;if(top!==null){s=bl.findIndex(x=>{const r=x.el.getClientRects()[0];return r&&r.bottom>top+4});if(s<0)s=0}
+  const q=[];bl.slice(s).forEach(x=>tsplit(x.t).forEach(t=>q.push({el:x.el,k:['N',''],t})));return {q,i:0}}
+function ttStart(){
+  if(!TN&&!TS){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return}
+  const d=$('#gdlg');let R;ttStop();
+  if(d.open&&d.querySelector('.rtext')&&KRV&&d.dataset.rb){const b=d.dataset.rb,c=+d.dataset.rc;R=ttQueueBible(b,c);TP={...R,bible:1,b,c}}
+  else{const root=d.open?$('#gBody'):document.querySelector('main');R=ttQueueText(root,(d.open?d.scrollTop:scrollY)>60?(d.open?d.getBoundingClientRect().top:70):null);TP={...R}}
+  if(!TP.q.length){TP=null;toast('읽을 글이 없어요');return}
+  TP.on=true;TP.err=0;if(!tvoices().length&&TS)setTimeout(()=>{if(TP&&!tvoices().length)toast('기기에 한국어 음성이 없으면 소리가 나지 않을 수 있어요')},1500);
+  if(TN)try{TN.keep(true)}catch(e){}else if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{BG.wl=l}).catch(()=>{});
+  bgOn();ttBar();ttStep()}
+function ttMark(el){document.querySelectorAll('.tton').forEach(x=>x.classList.remove('tton'));if(!el)return;const dt=el.closest('details:not([open])');if(dt&&!el.closest('summary'))dt.open=true;el.classList.add('tton');
+  const r=el.getBoundingClientRect(),H=innerHeight;if(r.top<90||r.bottom>H-190)el.scrollIntoView({block:'center',behavior:'smooth'})}
+const TRN={N:'해설',G:'하나님',J:'예수님',A:'천사',C:'무리'};
+function ttStep(){const P=TP;if(!P||!P.on)return;
+  if(P.i>=P.q.length){if(P.bible&&TT.next){const n=chN(P.b)||KRV[P.b].length,i=ORDER.indexOf(P.b),nx=P.c<n?[P.b,P.c+1]:ORDER[i+1]?[ORDER[i+1],1]:null;if(nx){P.nav=true;openRead(...nx).then(()=>{if(TP!==P)return;const R=ttQueueBible(...nx);Object.assign(P,R,{b:nx[0],c:nx[1],i:0,nav:false});ttBar();ttStep()});return}}
+    ttStop();toast('다 읽었어요');return}
+  const x=P.q[P.i];if(x.el&&!x.el.isConnected){ttStop();return}
+  ttMark(x.el);const w=document.querySelector('.ttbar .ttw');if(w)w.textContent=P.bible?(TRN[x.k[0]]||x.k[1])+(x.el?' · '+x.el.dataset.v+'절':''):'읽는 중';
+  const tok=P.tok=(P.tok||0)+1;
+  tsay(x.t,x.k,ev=>{if(TP!==P||P.tok!==tok||!P.on)return;if(ev==='error'){if(++P.err>2){ttStop();toast(TN?'휴대폰 설정의 "텍스트 음성 변환"에서 한국어 음성을 설치해 주세요':'음성을 재생하지 못했어요. 기기의 한국어 음성을 확인해 주세요');return}}else P.err=0;P.i++;ttStep()})}
+function ttPause(){const P=TP;if(!P)return;P.on=!P.on;P.tok=(P.tok||0)+1;if(P.on){bgOn();ttStep()}else{tquiet();bgOff()}ttBar()}
+function ttJump(d){const P=TP;if(!P)return;let i=P.i;const e=P.q[i]&&P.q[i].el;if(d>0){while(i<P.q.length&&P.q[i].el===e)i++}else{while(i>0&&P.q[i].el===e)i--;const g=P.q[i].el;while(i>0&&P.q[i-1].el===g)i--}
+  P.i=Math.min(i,P.q.length-1);P.tok=(P.tok||0)+1;tquiet();P.on=true;bgOn();ttBar();setTimeout(ttStep,60)}
+function ttStop(){if(!TP&&!document.querySelector('.ttbar'))return;TP=null;tquiet();bgOff();ttMark(null);document.querySelectorAll('.ttbar').forEach(x=>x.remove());document.documentElement.classList.remove('ttplay');
+  if(TN)try{TN.keep(false)}catch(e){}if(BG.wl){BG.wl.release().catch(()=>{});BG.wl=null}}
+const tic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+function ttBar(){let b=document.querySelector('.ttbar');const open=b&&!b.querySelector('.ttset').hidden,h=ttHost();if(!b){b=document.createElement('div');b.className='ttbar';b.setAttribute('role','group');b.setAttribute('aria-label','듣기')}if(b.parentElement!==h)h.appendChild(b);document.documentElement.classList.add('ttplay');
+  const V=tvoices(),sel=(k,l)=>`<label>${l}<select data-ttv="${k}"><option value="">자동</option>${V.map((v,i)=>`<option value="${esc(v.id)}"${TT.v[k]===v.id?' selected':''}>목소리 ${i+1}${tmale(v.name)?' (남)':''}</option>`).join('')}</select></label>`,
+    seg=(k,a)=>`<span class="ttseg">${a.map(([v,l])=>`<button type="button" data-tto="${k}" data-v="${v}" aria-pressed="${TT[k]===v}">${l}</button>`).join('')}</span>`;
+  b.innerHTML=`<div class="ttset"${open?'':' hidden'}><div class="ttr"><b>빠르기</b>${seg('rate',[[.8,'느리게'],[1,'보통'],[1.2,'빠르게']])}</div><div class="ttr"><b>배경음악</b>${seg('bgm',[[0,'끔'],[1,'작게'],[2,'보통'],[3,'크게']])}</div>
+  ${TP&&TP.bible?`<div class="ttr"><b>인물별 목소리</b>${seg('cast',[[1,'다르게'],[0,'한 목소리']])}</div><div class="ttr"><b>다음 장</b>${seg('next',[[1,'이어 듣기'],[0,'한 장만']])}</div>`:''}
+  ${V.length>1?`<div class="ttvs">${sel('N','해설')}${TP&&TP.bible?sel('G','하나님·예수님')+sel('M','남자')+sel('W','여자'):''}</div>`:'<p class="ttn">이 기기에는 한국어 목소리가 하나라서, 높낮이와 빠르기로 인물을 구분해요.</p>'}</div>
+  <div class="ttc"><span class="ttw" aria-live="off"></span><button type="button" data-tt="prev" aria-label="앞으로">${tic('M18 6v12L9 12zM6 6h2v12H6z')}</button><button type="button" class="ttp" data-tt="pause" aria-label="${TP&&TP.on?'잠시 멈춤':'계속 듣기'}">${tic(TP&&TP.on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z')}</button><button type="button" data-tt="next" aria-label="다음">${tic('M6 6v12l9-6zM16 6h2v12h-2z')}</button><button type="button" data-tt="set" aria-label="듣기 설정">설정</button><button type="button" data-tt="stop" aria-label="그만 듣기">그만</button></div>`}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-tt],[data-tto]');if(!f)return;e.stopPropagation();const a=f.dataset.tt;
+  if(f.dataset.tto){TT[f.dataset.tto]=+f.dataset.v;ttSave();if(f.dataset.tto==='bgm'){if(TP&&TP.on)bgOn()}else if(f.dataset.tto!=='next'&&TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}ttBar();return}
+  if(a==='play'){if(TP)ttStop();else ttStart()}else if(a==='pause')ttPause();else if(a==='next')ttJump(1);else if(a==='prev')ttJump(-1);else if(a==='stop')ttStop();else if(a==='set'){const s=document.querySelector('.ttset');s.hidden=!s.hidden}},true);
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ttv;if(!k)return;TT.v[k]=e.target.value;ttSave();if(TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}});
+{const d=$('#gdlg'),lab=`${tic('M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12')}<span>듣기</span>`;
+  const w=d.querySelector('.totopw'),a=document.createElement('button');a.type='button';a.className='ttfab in';a.dataset.tt='play';a.innerHTML=lab;w.appendChild(a);
+  const m=document.createElement('button');m.type='button';m.className='ttfab out';m.dataset.tt='play';m.innerHTML=lab;document.body.appendChild(m);
+  d.addEventListener('close',ttStop);new MutationObserver(()=>{if(TP&&!TP.nav&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
+  addEventListener('hashchange',()=>{if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
+/*/TTS*/
 addEventListener('hashchange',show);
 show();
 }
