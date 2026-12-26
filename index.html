@@ -1131,6 +1131,18 @@ body>.ttbar{bottom:calc(100px + env(safe-area-inset-bottom))}
 @keyframes ringPop{40%{scale:1.12}}
 .day-go .ring{animation:ringPop .6s .15s cubic-bezier(.2,.9,.25,1.4)}
 @media(prefers-reduced-motion:reduce){.medcard,.bk,.pqc,.hero{transform:none!important}.shn{display:none}}
+/* 어두운 화면에서도 읽히는 글씨: 밝은 화면 색은 그대로, 어두운 화면에서만 밝게 */
+.gp .rsum{background:light-dark(#FBF4E4,#2E2A1E);color:light-dark(#2A2118,#F1EADB)}
+.gp .rsum b{color:light-dark(#8A6420,#E9C77F)}
+.gp .rcsz output{color:light-dark(#5A4520,#E9C77F)}
+.gp .rcsz button{background:linear-gradient(light-dark(#FFFDF8,#3A3528),light-dark(#F4ECDD,#2E2A1E));color:light-dark(#5A4520,#F1DDB0)}
+.gp .pstat b{color:light-dark(#4B3A78,#C9BEFF)}
+.gp .ttab ol b,.gp .pact b,.gp .ttime b,.gp .trom b,.gp .trev small,.gp .tark li b,.gp .p66 b,.gp .p3 .ep button,.gp .p3three b,.gp .p3word small,.gp .pcat,.gp .pgrp p,.gp .era .eh b,.gp .era .ep em,.gp .era .ep button,.gp .tseven span,.gp .tthm b,.gp .tpsa b,.gp .tvs>div>i,.gp .tsplit>div>button,.gp .tabc i,.gp .tabc em,.gp .tquiz .qre,.gp .tsoil b{color:light-dark(var(--c),color-mix(in srgb,var(--c) 50%,#fff))}
+.gp .tpg p b{color:light-dark(var(--p),color-mix(in srgb,var(--p) 50%,#fff))}
+.gp .era .ex{color:light-dark(color-mix(in srgb,var(--c) 75%,#000),color-mix(in srgb,var(--c) 40%,#fff))}
+.amsum,.amall .amh{color:light-dark(#2A6350,#8FD0B4)}
+.gp .qab{background:linear-gradient(135deg,#B8791F,#96600F)}
+.rev .cal b,.rev em{color:light-dark(color-mix(in srgb,var(--k) 72%,#000),color-mix(in srgb,var(--k) 55%,#fff))}
 </style>
 </head>
 <body>
@@ -1193,7 +1205,7 @@ body>.ttbar{bottom:calc(100px + env(safe-area-inset-bottom))}
   <blockquote class="verse" id="mVerse"></blockquote>
   <div class="wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
   <div class="grid" id="mGrid"></div>
-  <div class="legend"><span style="color:#17694B;font-weight:700"><i style="background:#E3F3EC;box-shadow:inset 0 0 0 1px #9FD3BC"></i>성경 읽기 범위</span><span><i style="background:#3D6FD6;border-radius:50%;width:8px;height:8px"></i>교회 일정</span><span><i></i>다 읽음</span><span><i style="background:none;box-shadow:inset 0 -4px 0 var(--mc)"></i>읽는 중</span><span><i style="background:var(--brand);border-radius:50%;width:8px;height:8px"></i>묵상·기도 기록</span><span><i style="background:var(--red);border-radius:50%;width:8px;height:8px"></i>공휴일</span><span style="color:var(--pink);font-weight:800"><i style="background:color-mix(in srgb,var(--pink) 15%,transparent);box-shadow:inset 0 0 0 2px var(--pink)"></i>대전도집회</span></div>
+  <div class="legend"><span style="color:light-dark(#17694B,#8FD0B4);font-weight:700"><i style="background:#E3F3EC;box-shadow:inset 0 0 0 1px #9FD3BC"></i>성경 읽기 범위</span><span><i style="background:#3D6FD6;border-radius:50%;width:8px;height:8px"></i>교회 일정</span><span><i></i>다 읽음</span><span><i style="background:none;box-shadow:inset 0 -4px 0 var(--mc)"></i>읽는 중</span><span><i style="background:var(--brand);border-radius:50%;width:8px;height:8px"></i>묵상·기도 기록</span><span><i style="background:var(--red);border-radius:50%;width:8px;height:8px"></i>공휴일</span><span style="color:var(--pink);font-weight:800"><i style="background:color-mix(in srgb,var(--pink) 15%,transparent);box-shadow:inset 0 0 0 2px var(--pink)"></i>대전도집회</span></div>
   <section class="card"><h2>이달의 일정</h2><ul class="evl" id="mEv"></ul></section>
 </section>
 
@@ -5297,12 +5309,12 @@ function tvoices(){if(TN){try{return JSON.parse(TN.voices()||'[]').map(n=>({id:n
 if(TS){TS.getVoices();try{TS.addEventListener('voiceschanged',()=>TS.getVoices())}catch(e){}}
 const tmale=n=>/(^|[^e])male|injoon|hyunsu|bongjin|gookmin|minsu|jinho|-koc-|-kod-|smtm|남자|남성/i.test(n)&&!/female/i.test(n);
 function tcast(){const V=tvoices(),m=V.filter(v=>tmale(v.name)),w=V.filter(v=>!tmale(v.name));return {V,m,w,by:id=>V.find(v=>v.id===id)}}
-/* 역할(N 해설, E 결심문·웨슬리 질문의 더 중후한 낭독) → {목소리, 높낮이, 빠르기}. 둘 다 남성. 기준 녹음(창세기 17장: 약 110Hz, 1초 4~5글자)에 맞춰 낮고 천천히. 남성 음성이 없는 기기에서는 있는 음성을 낮춰 읽음(윈도 Heami는 가장 낮춰도 약 150Hz) */
+/* 역할(N 해설, E 결심문·웨슬리 질문의 더 중후한 낭독) → {목소리, 높낮이, 빠르기}. 둘 다 남성. 기준 녹음(창세기 17장: 약 110Hz, 1초 4~5글자)에 맞춰 낮게, 빠르기는 1.2.17에서 조금 올림. 남성 음성이 없는 기기에서는 있는 음성을 낮춰 읽음(윈도 Heami는 가장 낮춰도 약 150Hz) */
 const tfem=/sun-?hi|ji-?min|seo-?hyeon|soon-?bok|yu-?jin|yuna|heami|sora|-ism-|-kob-|smtf|google|female|여자|여성/i;
-/* 여자 나레이터(F): 하나님과 함께하는 하루·성경묵상방법·결심문·웨슬리 질문·파노라마·인물별/주제별/교리별 성경연구. 남성 음성만 있는 기기에서는 높여 읽음 */
-function tprofF(){const C=tcast(),W=C.w,v=(TT.v.F&&C.by(TT.v.F))||W.find(x=>/natural|neural/i.test(x.name)&&tfem.test(x.name))||W.find(x=>tfem.test(x.name))||W[0]||C.V[0];return {v,p:v&&tmale(v.name)?1.45:1.02,r:.82}}
+/* 여자 나레이터(F): 하나님과 함께하는 하루·성경묵상방법·결심문·웨슬리 질문·인물별/주제별/교리별 성경연구. 남성 음성만 있는 기기에서는 높여 읽음 */
+function tprofF(){const C=tcast(),W=C.w,v=(TT.v.F&&C.by(TT.v.F))||W.find(x=>/natural|neural/i.test(x.name)&&tfem.test(x.name))||W.find(x=>tfem.test(x.name))||W[0]||C.V[0];return {v,p:v&&tmale(v.name)?1.45:1.02,r:.95}}
 function tprof(k){if(k[0]==='F')return tprofF();const C=tcast(),U=x=>TT.v[x]&&C.by(TT.v[x]),M=C.m,e=k[0]==='E',v=U(e?'E':'M')||(e?M[M.length-1]:M.find(x=>/natural|neural/i.test(x.name))||M[0])||C.V[0],man=v&&tmale(v.name);
-  return {v,p:man?(e?.82:.92):v&&/heami/i.test(v.name)?0:e?.55:.62,r:e?.68:.7}}
+  return {v,p:man?(e?.82:.92):v&&/heami/i.test(v.name)?0:e?.55:.62,r:e?.8:.83}}
 let tcb={},tseq=0,tkeep=[];
 window.__ttsBg=()=>{if(TP&&TP.on)ttPause()};
 window.__tts=(ev,id)=>{const f=tcb[id];if(f){delete tcb[id];f(ev)}};
@@ -5362,11 +5374,12 @@ function ttBlocks(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_T
   return [...M].map(([el,t])=>({el,t:tclean(t)})).filter(x=>/[가-힣A-Za-z0-9]/.test(x.t))}
 /* 여자 나레이터가 읽는 화면인지 */
 const TFH=['하나님과 함께하는 하루','성경묵상방법','70가지 결심문','22가지 질문','인물별 · 주제별 · 교리별 성경연구'];
-function ttHer(){const d=$('#gdlg');if(!d.open)return /^(#today)?$/.test(location.hash);const g=$('#gBody'),h=g.querySelector('.top2 h2'),k=g.querySelector('.top2 .kick');return !!(h&&TFH.includes(h.textContent.trim())||k&&/파노라마/.test(k.textContent)||h&&/파노라마/.test(h.textContent))}
+function ttHer(){const d=$('#gdlg');if(!d.open)return false;const g=$('#gBody'),h=g.querySelector('.top2 h2');return !!(h&&TFH.includes(h.textContent.trim()))}
 function ttQueueText(root,top){const bl=ttBlocks(root);let s=0;if(top!==null){s=bl.findIndex(x=>{const r=x.el.getClientRects()[0];return r&&r.bottom>top+4});if(s<0)s=0}
   const q=[],her=ttHer(),deep=!her&&root.querySelector('.jel')?1:0;bl.slice(s).forEach(x=>tsplit(x.t).forEach(t=>q.push({el:x.el,k:[her?'F':deep?'E':'N',''],t})));return {q,i:0,deep,her}}
-/* 기계 음성을 두지 않는 성경 화면인지: 성경 탭, 각 책 안내, 장별 읽기 */
-const ttRead=()=>{const d=$('#gdlg');return d.open?!!d.querySelector('.rtext,.rgrid'):location.hash==='#bible'};
+/* 기계 음성을 두지 않는 화면인지: 오늘 탭, 성경 탭, 각 책 안내, 장별 읽기, 성경 파노라마 */
+const ttPan=()=>[...document.querySelectorAll('#gBody .top2 h2,#gBody .top2 .kick')].some(x=>/파노라마/.test(x.textContent)),ttTab=()=>/^(#today|#bible)?$/.test(location.hash);
+const ttRead=()=>{const d=$('#gdlg');return d.open?!!d.querySelector('.rtext,.rgrid')||ttPan():ttTab()};
 function ttStart(one){/* one: 그 부분만 */
   if(!TN&&!TS){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return}
   const d=$('#gdlg');ttStop();if(ttRead())return;
@@ -5404,10 +5417,10 @@ document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.datase
   const w=d.querySelector('.totopw'),a=document.createElement('button');a.type='button';a.className='ttfab in';a.dataset.tt='play';a.innerHTML=lab;w.appendChild(a);
   const m=document.createElement('button');m.type='button';m.className='ttfab out';m.dataset.tt='play';m.innerHTML=lab;document.body.appendChild(m);
   d.addEventListener('close',ttStop);const go=(at,t)=>{const b=document.createElement('button');b.type='button';b.className='ttgo'+(at==='one'?' s':'');b.dataset.tt=at;b.innerHTML=lab.replace('>듣기<','>'+t+'<');return b};
-  d.addEventListener('toggle',e=>{const x=e.target;if(x.matches&&x.matches('details.dgl')&&x.open&&!x.querySelector('.ttgo'))x.querySelector('summary').after(go('one','이 과만 듣기'))},true);
+  d.addEventListener('toggle',e=>{const x=e.target;if(!ttPan()&&x.matches&&x.matches('details.dgl')&&x.open&&!x.querySelector('.ttgo'))x.querySelector('summary').after(go('one','이 과만 듣기'))},true);
   const st=document.createElement('style');st.textContent='.gp .ttgo{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;border:0;border-radius:999px;background:#2F6F62;color:#fff;font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:8px 18px 8px 14px;margin:4px 0;cursor:pointer}.gp .ttgo.s{font-size:14px;margin:10px 16px 6px}.gp .ttgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gp .ttgo:focus-visible{outline:3px solid #E0B24A;outline-offset:2px}';document.head.appendChild(st);
-  new MutationObserver(()=>{a.style.display=d.querySelector('.rtext,.rgrid')?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
-  const mv=()=>{m.style.display=location.hash==='#bible'?'none':''};mv();addEventListener('hashchange',()=>{mv();if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
+  new MutationObserver(()=>{a.style.display=d.querySelector('.rtext,.rgrid')||ttPan()?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
+  const mv=()=>{m.style.display=ttTab()?'none':''};mv();addEventListener('hashchange',()=>{mv();if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
 /* ===== 성경 읽기 녹음 듣기: 이용자가 직접 내려받은 mp3("창세기 1장.mp3")를 이 기기에 담아 두고 장별로 들음 =====
    녹음에는 저작권이 있어 사이트에는 파일을 넣지 않음. 허락받은 녹음은 앱 설치 파일에만 담음(assets/www/audio, index.json). 고친 뒤 build-tts.ps1 을 실행하면 tts.js 뒤에 이어 붙음 */
 const AU={db:null,keys:null,el:null,cur:'',url:'',rate:1,next:1,want:'',open:false};
