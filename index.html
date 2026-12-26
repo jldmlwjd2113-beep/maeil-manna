@@ -5422,7 +5422,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.datase
   new MutationObserver(()=>{a.style.display=d.querySelector('.rtext,.rgrid')||ttPan()?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
   const mv=()=>{m.style.display=ttTab()?'none':''};mv();addEventListener('hashchange',()=>{mv();if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
 /* ===== 성경 읽기 녹음 듣기: 이용자가 직접 내려받은 mp3("창세기 1장.mp3")를 이 기기에 담아 두고 장별로 들음 =====
-   녹음에는 저작권이 있어 사이트에는 파일을 넣지 않음. 허락받은 녹음은 앱 설치 파일에만 담음(assets/www/audio, index.json). 고친 뒤 build-tts.ps1 을 실행하면 tts.js 뒤에 이어 붙음 */
+   허락받은 녹음은 앱 설치 파일(assets/www/audio)과 웹사이트(audio 폴더)에 담음. 목록은 index.json. 고친 뒤 build-tts.ps1 을 실행하면 tts.js 뒤에 이어 붙음 */
 const AU={db:null,keys:null,el:null,cur:'',url:'',rate:1,next:1,want:'',open:false};
 try{Object.assign(AU,JSON.parse(localStorage.getItem('manna2027.aud')||'{}'))}catch(e){}
 const auSave=()=>{try{localStorage.setItem('manna2027.aud',JSON.stringify({rate:AU.rate,next:AU.next}))}catch(e){}};
@@ -5431,8 +5431,8 @@ function auDB(){return AU.db||(AU.db=new Promise((ok,no)=>{const r=indexedDB.ope
 const auStore=async m=>(await auDB()).transaction('a',m).objectStore('a');
 async function auKeys(){if(!AU.keys){try{AU.keys=new Set(await auReq((await auStore('readonly')).getAllKeys()))}catch(e){return new Set()}}return AU.keys}
 async function auPut(k,f){const db=await auDB();await new Promise((ok,no)=>{const t=db.transaction('a','readwrite');t.objectStore('a').put(f,k);t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error||new Error('abort'))})}
-/* 앱 설치 파일에 담긴 녹음: "창.17" → 주소. 사이트에는 없으므로 찾지 않음 */
-function auPack(){return AU.pack||(AU.pack=(async()=>{const m=new Map();if(/^(appassets\.androidplatform\.net|localhost)$/.test(location.hostname))try{const r=await fetch('audio/index.json');if(r.ok)for(const [b,[n,L]] of Object.entries(await r.json()))L.forEach(c=>m.set(b+'.'+c,`audio/${n}_${c}.mp3`))}catch(e){}return m})())}
+/* 앱 설치 파일에 담긴 녹음: "창.17" → 주소. 웹사이트(github.io)에서는 audio 폴더에서 찾음 */
+function auPack(){return AU.pack||(AU.pack=(async()=>{const m=new Map();if(/^(appassets\.androidplatform\.net|localhost|[\w-]+\.github\.io)$/.test(location.hostname))try{const r=await fetch('audio/index.json');if(r.ok)for(const [b,[n,L]] of Object.entries(await r.json()))L.forEach(c=>m.set(b+'.'+c,`audio/${n}_${c}.mp3`))}catch(e){AU.pack=null}return m})())}
 const auHas=async k=>(await auKeys()).has(k)||(await auPack()).has(k);
 /* 파일 이름 → "창.17" */
 const AUN=Object.entries(BOOK).sort((a,b)=>b[1].length-a[1].length);
@@ -5443,19 +5443,25 @@ function auEl(){if(AU.el)return AU.el;const a=AU.el=new Audio();a.preload='metad
   ['timeupdate','loadedmetadata','play','pause'].forEach(e=>a.addEventListener(e,auTick));
   a.addEventListener('ended',auEnded);a.addEventListener('error',()=>{if(AU.cur){auStop();toast('이 녹음 파일을 재생하지 못했어요')}});return a}
 function auKeep(on){if(TN){try{TN.keep(on)}catch(e){}}else if(on){if(navigator.wakeLock&&!AU.wl)navigator.wakeLock.request('screen').then(l=>{if(AU.el&&!AU.el.paused)AU.wl=l;else l.release()}).catch(()=>{})}else if(AU.wl){AU.wl.release().catch(()=>{});AU.wl=null}}
-function auStop(){if(!AU.el||!AU.cur)return;AU.cur='';AU.el.pause();AU.el.removeAttribute('src');AU.el.load();if(AU.url)URL.revokeObjectURL(AU.url);AU.url='';auKeep(false)}
+function auStop(){if(!AU.el||!AU.cur)return;AU.cur='';AU.el.pause();AU.el.removeAttribute('src');AU.el.load();if(AU.url)URL.revokeObjectURL(AU.url);AU.url='';auKeep(false);auFloat()}
 async function auPlay(k){const a=auEl();if(AU.cur===k){if(a.paused)a.play().catch(()=>{});else a.pause();return}
   auStop();let f;try{f=await auReq((await auStore('readonly')).get(k))}catch(e){}if(!f){const p=(await auPack()).get(k);if(p)try{const r=await fetch(p);if(r.ok)f=new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})}catch(e){}}
-  if(!f){toast('녹음 파일을 찾지 못했어요');return}if(auHere()!==k)return;
-  AU.cur=k;AU.url=URL.createObjectURL(f.type?f:new Blob([f],{type:'audio/mpeg'}));a.src=AU.url;a.playbackRate=a.defaultPlaybackRate=AU.rate;
+  if(!f){toast(navigator.onLine===false?'인터넷에 연결되어야 들을 수 있어요':'녹음 파일을 찾지 못했어요');return}if(auHere()!==k)return;
+  AU.cur=k;AU.url=URL.createObjectURL(f.type?f:new Blob([f],{type:'audio/mpeg'}));a.src=AU.url;a.playbackRate=a.defaultPlaybackRate=AU.rate;auTick();
   a.play().catch(e=>{if(e.name==='NotAllowedError')toast('재생 버튼을 한 번 더 눌러 주세요')})}
 async function auEnded(){const k=AU.cur,[b,c]=k.split('.');auStop();if(!AU.next||auHere()!==k){auTick();return}
   let K;try{K=await loadKRV()}catch(e){return}const nb=ORDER[ORDER.indexOf(b)+1],n=+c<K[b].length?[b,+c+1]:nb?[nb,1]:null;
   if(!n||!await auHas(n.join('.'))){auTick();return}AU.want=n.join('.');openRead(n[0],n[1])}
-function auTick(){const b=document.querySelector('.aubar'),a=AU.el;if(a)auKeep(!!AU.cur&&!a.paused);if(!b||!b.dataset.k)return;const on=AU.cur===b.dataset.k,p=b.querySelector('.aup');if(!p)return;
+/* 듣는 동안 화면 아래에 떠 있는 재생 막대: 본문을 넘겨 읽으면서 들을 수 있음 */
+function auFloat(){const d=$('#gdlg'),k=AU.cur,on=k&&auHere()===k;let f=d.querySelector('.aufl');document.documentElement.classList.toggle('auplay',!!on);if(!on){if(f)f.remove();return}
+  if(f&&f.dataset.k===k)return;if(!f){f=document.createElement('div');f.className='aufl';f.setAttribute('role','group');f.setAttribute('aria-label','오디오성경 재생');d.appendChild(f)}
+  const [b,c]=k.split('.');f.dataset.k=k;f.innerHTML=`<div class="aft"><b>${esc(BOOK[b])} ${c}${chU(b)}</b><span class="aut"></span><button type="button" data-au="stop" aria-label="그만 듣기">${tic('M6 6l12 12M18 6L6 18')}</button></div>
+    <input class="aus" type="range" min="0" max="1" step="any" value="0" aria-label="재생 위치">
+    <div class="afc"><button type="button" data-au="back" aria-label="5초 뒤로">‹ 5초</button><button type="button" class="aup" data-au="play"></button><button type="button" data-au="fwd" aria-label="5초 앞으로">5초 ›</button><button type="button" data-au="rate" aria-label="빠르기 바꾸기">${AU.rate}배</button></div>`}
+function auTick(){const a=AU.el;if(a)auKeep(!!AU.cur&&!a.paused);auFloat();document.querySelectorAll('.aubar,.aufl').forEach(b=>{if(!b.dataset.k)return;const on=AU.cur===b.dataset.k,p=b.querySelector('.aup');if(!p)return;
   const run=on&&!a.paused,d=on&&isFinite(a.duration)?a.duration:0,t=on?a.currentTime:0;
   if(p.dataset.r!==String(run)){p.dataset.r=run;p.innerHTML=tic(run?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');p.setAttribute('aria-label',run?'잠시 멈춤':'이 장 듣기')}
-  const r=b.querySelector('.aus');r.max=d||1;if(!r.matches(':active'))r.value=t;r.disabled=!d;r.setAttribute('aria-valuetext',auT(t));b.querySelector('.aut').textContent=d?auT(t)+' / '+auT(d):'이 장 듣기'}
+  const r=b.querySelector('.aus');r.max=d||1;if(!r.matches(':active'))r.value=t;r.disabled=!d;r.setAttribute('aria-valuetext',auT(t));b.querySelector('.aut').textContent=d?auT(t)+' / '+auT(d):on?'불러오는 중':'이 장 듣기'})}
 const AUR=[.8,1,1.2,1.5];
 async function auBar(){const g=$('#gBody'),x=g.querySelector('.rtext');if(!x)return;const k=auHere(),K=await auKeys(),P=await auPack();if(!x.isConnected||auHere()!==k)return;
   let b=g.querySelector('.aubar');if(!K.size&&!P.size){if(b)b.remove();return}/* 녹음이 하나도 없으면 읽기 화면에 아무것도 두지 않음 */if(!b){b=document.createElement('div');b.className='aubar';b.setAttribute('role','group');b.setAttribute('aria-label','녹음 듣기');const h=g.querySelector('.hlhint')||x;h.before(b)}
@@ -5474,8 +5480,9 @@ async function auAdd(files){const L=[...files],P=document.querySelector('.auc'),
       try{await auPut(k,f);if(AU.keys!==K&&!AU.keys)AU.keys=K;K.add(k);ok++}catch(e){err=/quota/i.test(e&&e.name||'')?'기기의 저장 공간이 모자라요':'파일을 저장하지 못했어요';break}}}catch(e){err='이 브라우저에서는 파일을 담을 수 없어요'}
   AU.busy=false;if(ok&&!err&&!bad)AU.open=false;await auBar();toast(err?`${ok?ok+'장을 담았어요. ':''}${err}`:ok?`${ok}장을 담았어요${bad?` (이름을 알 수 없는 파일 ${bad}개는 뺐어요)`:''}`:'파일 이름에서 성경 책과 장을 찾지 못했어요')}
 async function auClear(){if(!confirm('이 기기에 담아 둔 녹음을 모두 지울까요? 원래 mp3 파일은 그대로 있어요.'))return;auStop();try{await auReq((await auStore('readwrite')).clear());AU.keys=new Set()}catch(e){toast('지우지 못했어요')}auBar()}
-document.addEventListener('click',e=>{const f=e.target.closest('[data-au]');if(!f)return;e.stopPropagation();const a=f.dataset.au,b=f.closest('.aubar');
-  if(a==='play')auPlay(b.dataset.k);else if(a==='rate'){AU.rate=AUR[(AUR.indexOf(AU.rate)+1)%AUR.length];if(AU.el)AU.el.playbackRate=AU.el.defaultPlaybackRate=AU.rate;auSave();f.textContent=AU.rate+'배'}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-au]');if(!f)return;e.stopPropagation();const a=f.dataset.au,b=f.closest('.aubar,.aufl');
+  if(a==='play')auPlay(b.dataset.k);else if(a==='rate'){AU.rate=AUR[(AUR.indexOf(AU.rate)+1)%AUR.length];if(AU.el)AU.el.playbackRate=AU.el.defaultPlaybackRate=AU.rate;auSave();document.querySelectorAll('[data-au=rate]').forEach(x=>x.textContent=AU.rate+'배')}
+  else if(a==='stop'){auStop();auTick()}else if(a==='back'||a==='fwd'){if(AU.el&&isFinite(AU.el.duration))AU.el.currentTime=Math.min(AU.el.duration,Math.max(0,AU.el.currentTime+(a==='fwd'?5:-5)))}
   else if(a==='more'){AU.open=!AU.open;b.querySelector('.aux').hidden=!AU.open;f.setAttribute('aria-expanded',AU.open)}else if(a==='clear')auClear()},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-auf]')){auAdd(t.files)}else if(t.matches('[data-aun]')){AU.next=t.checked?1:0;auSave()}});
 document.addEventListener('input',e=>{if(e.target.matches('.aus')&&AU.el&&AU.cur)AU.el.currentTime=+e.target.value});
@@ -5491,7 +5498,12 @@ document.addEventListener('input',e=>{if(e.target.matches('.aus')&&AU.el&&AU.cur
 .gp .aur2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;margin-top:4px;font-size:13.5px}.gp .aur2 label{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}.gp .aur2 input{width:18px;height:18px;accent-color:#2F6F62}
 .gp .aubar .aul{background:none;padding:0;min-height:40px;text-align:left;text-decoration:underline;text-underline-offset:4px}.gp .aux p{margin:6px 0;font-size:13.5px;line-height:1.6}.gp .aux .aun{color:var(--sub);font-size:12.5px}.gp .aubt{display:flex;flex-wrap:wrap;gap:8px}
 .gp .aub{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:#2F6F62;color:#fff}.gp .aubar .aub.w{background:var(--line);color:inherit}.gp .aub input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}
-.gp .aubar :focus-visible,.gp .aub:focus-within{outline:3px solid #E0B24A;outline-offset:2px}`;document.head.appendChild(s)}
+.gp .aubar :focus-visible,.gp .aub:focus-within{outline:3px solid #E0B24A;outline-offset:2px}
+.aufl{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 20px));box-sizing:border-box;z-index:40;background:#21352F;color:#F4F1E8;border-radius:20px;padding:10px 14px 12px;box-shadow:0 14px 40px rgba(0,0,0,.42);word-break:keep-all}
+.aufl .aft{display:flex;align-items:center;gap:10px}.aufl .aft b{font-size:16px}.aufl .aut{margin-left:auto;font-size:13.5px;font-variant-numeric:tabular-nums}.aufl .aus{display:block;width:100%;height:24px;margin:2px 0 4px;accent-color:#E0B24A}
+.aufl .afc{display:flex;align-items:center;justify-content:center;gap:10px}.aufl button{font:inherit;font-size:14px;font-weight:800;color:inherit;background:rgba(255,255,255,.12);border:0;border-radius:12px;min-width:60px;height:44px;padding:0 10px;display:inline-grid;place-items:center;cursor:pointer}
+.aufl .aft button{min-width:44px;padding:0}.aufl .aft svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.aufl .aup{width:56px;min-width:56px;height:48px;background:#E0B24A;color:#21261F}.aufl .aup svg{width:24px;height:24px;fill:currentColor}.aufl button:focus-visible,.aufl .aus:focus-visible{outline:3px solid #E0B24A;outline-offset:2px}
+.auplay .gp{padding-bottom:170px}.auplay .gp .hlbar{bottom:158px}.auplay #gdlg .totop{bottom:190px}.auplay .toast{bottom:190px}`;document.head.appendChild(s)}
 /*/TTS*/
 addEventListener('hashchange',show);
 show();
