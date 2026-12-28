@@ -5477,10 +5477,12 @@ function auEl(){if(AU.el)return AU.el;const a=AU.el=new Audio();a.preload='metad
   ['timeupdate','loadedmetadata','play','pause'].forEach(e=>a.addEventListener(e,auTick));
   a.addEventListener('ended',auEnded);a.addEventListener('error',()=>{if(AU.cur){auStop();auTick();toast(navigator.onLine===false?'인터넷에 연결되어야 들을 수 있어요':'녹음을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요')}});return a}
 function auKeep(on){if(TN){try{TN.keep(on)}catch(e){}}else if(on){if(navigator.wakeLock&&!AU.wl)navigator.wakeLock.request('screen').then(l=>{if(AU.el&&!AU.el.paused)AU.wl=l;else l.release()}).catch(()=>{})}else if(AU.wl){AU.wl.release().catch(()=>{});AU.wl=null}}
+/* 웹사이트에서 요청이 멈춘 채 5초가 지나면 주소를 조금 바꾸어 다시 불러옴(두 번까지) */
+function auWatch(a,u,ok,n=1){setTimeout(()=>{if(!ok()||a.readyState>0||navigator.onLine===false)return;const w=!a.paused;a.src=u+'?r='+Date.now();if(a===AU.el)a.playbackRate=a.defaultPlaybackRate=AU.rate;if(w)a.play().catch(()=>{});if(n<2)auWatch(a,u,ok,n+1)},5000)}
 function auStop(){if(!AU.el||!AU.cur)return;AU.cur='';AU.el.pause();AU.el.removeAttribute('src');AU.el.load();if(AU.url)URL.revokeObjectURL(AU.url);AU.url='';auKeep(false);auFloat()}
 async function auPlay(k){const a=auEl();if(AU.cur===k){if(a.paused)a.play().catch(()=>{});else a.pause();return}
   auStop();ttStop();AU.hold=0;auTimes().then(()=>{if(AU.cur===k)auFollow()});const dp=auWeb&&AU.map&&!(AU.keys&&AU.keys.has(k))&&AU.map.get(k);
-  if(dp){AU.cur=k;a.src=dp;a.playbackRate=a.defaultPlaybackRate=AU.rate;auTick();a.play().catch(e=>{if(e.name==='NotAllowedError')toast('재생 버튼을 한 번 더 눌러 주세요')});return}
+  if(dp){AU.cur=k;a.src=dp;const w=AU.wn=(AU.wn||0)+1;auWatch(a,dp,()=>AU.wn===w&&AU.cur===k);a.playbackRate=a.defaultPlaybackRate=AU.rate;auTick();a.play().catch(e=>{if(e.name==='NotAllowedError')toast('재생 버튼을 한 번 더 눌러 주세요')});return}
   let f;try{f=await auReq((await auStore('readonly')).get(k))}catch(e){}if(!f){const p=(await auPack()).get(k);if(p)try{const r=await fetch(p);if(r.ok)f=new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})}catch(e){}}
   if(!f){toast(navigator.onLine===false?'인터넷에 연결되어야 들을 수 있어요':'녹음 파일을 찾지 못했어요');return}if(auHere()!==k)return;
   AU.cur=k;AU.url=URL.createObjectURL(f.type?f:new Blob([f],{type:'audio/mpeg'}));a.src=AU.url;a.playbackRate=a.defaultPlaybackRate=AU.rate;auTick();
@@ -5551,7 +5553,7 @@ function prStop(){PR.n++;const a=PR.el;PR.i=-1;if(a){a.pause();a.removeAttribute
   if('mediaSession' in navigator){navigator.mediaSession.metadata=null;['previoustrack','nexttrack'].forEach(k=>{try{navigator.mediaSession.setActionHandler(k,null)}catch(e){}})}prTick()}
 async function prPlay(i){const a=prEl();if(PR.i===i&&a.getAttribute('src')){if(a.paused)a.play().catch(()=>{});else a.pause();return}
   auStop();ttStop();const n=++PR.n;a.pause();PR.i=i;if(PR.url)URL.revokeObjectURL(PR.url);PR.url='';
-  if(auWeb)a.src=prSrc(i);else{/* 앱에서는 구간 받기가 되지 않아 통째로 읽음 */a.removeAttribute('src');prTick();let b;try{const r=await fetch(prSrc(i));if(r.ok)b=await r.arrayBuffer()}catch(e){}if(PR.n!==n)return;if(!b){prStop();toast('찬양 파일을 찾지 못했어요');return}a.src=PR.url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}
+  if(auWeb){a.src=prSrc(i);auWatch(a,prSrc(i),()=>PR.n===n)}else{/* 앱에서는 구간 받기가 되지 않아 통째로 읽음 */a.removeAttribute('src');prTick();let b;try{const r=await fetch(prSrc(i));if(r.ok)b=await r.arrayBuffer()}catch(e){}if(PR.n!==n)return;if(!b){prStop();toast('찬양 파일을 찾지 못했어요');return}a.src=PR.url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}
   prTick();a.play().catch(e=>{if(e.name==='NotAllowedError')toast('재생 버튼을 한 번 더 눌러 주세요')});
   /* 휴대폰 잠금 화면에 곡 이름과 앞뒤 곡 단추를 보임 */
   if('mediaSession' in navigator&&window.MediaMetadata){const m=navigator.mediaSession;m.metadata=new MediaMetadata({title:PRS[i][0],artist:'광주교회찬양대',album:'2026 광주교회 찬양의 밤'});try{m.setActionHandler('previoustrack',i>0?()=>prPlay(i-1):null);m.setActionHandler('nexttrack',i<PRS.length-1?()=>prPlay(i+1):null)}catch(e){}}}
@@ -5588,7 +5590,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612290249'</script>
+<script>window.MANNA_VER='202612290300'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
