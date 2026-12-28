@@ -5390,7 +5390,7 @@ const ttCore=()=>$('#gBody').querySelector('.rtext')?null:$('#gBody').querySelec
 function ttQueueText(root,top){let bl=ttBlocks(root),s=0;const co=ttCore();if(co&&root.contains(co))bl=bl.filter(x=>x.el===co||co.compareDocumentPosition(x.el)&4);if(top!==null){s=bl.findIndex(x=>{const r=x.el.getClientRects()[0];return r&&r.bottom>top+4});if(s<0)s=0}
   const q=[],her=ttHer(),deep=!her&&root.querySelector('.jel')?1:0;bl.slice(s).forEach(x=>tsplit(x.t).forEach(t=>q.push({el:x.el,k:[her?'F':deep?'E':'N',''],t})));return {q,i:0,deep,her}}
 /* 기계 음성을 두지 않는 화면인지: 오늘 탭, 성경 탭, 장별 읽기 본문, 성경 파노라마. 각 권 안내의 질의응답은 핵심부터 이어 읽을 때 함께 읽음(따로 듣는 단추는 두지 않음) */
-const ttPan=()=>[...document.querySelectorAll('#gBody .top2 h2,#gBody .top2 .kick')].some(x=>/파노라마/.test(x.textContent)),ttTab=()=>/^(#today|#bible)?$/.test(location.hash);
+const ttPan=()=>[...document.querySelectorAll('#gBody .top2 h2,#gBody .top2 .kick')].some(x=>/파노라마/.test(x.textContent)),ttTab=()=>/^(#today|#bible|#schedule)?$/.test(location.hash);
 const ttRead=()=>{const d=$('#gdlg');return d.open?!!d.querySelector('.rtext')||ttPan():ttTab()};
 function ttStart(one){/* one: 그 부분만 */
   if(!TN&&!TS){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return}
@@ -5533,7 +5533,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612282213'</script>
+<script>window.MANNA_VER='202612282217'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
