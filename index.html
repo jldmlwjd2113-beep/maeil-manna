@@ -5362,8 +5362,11 @@ function bgTick(){if(BG.k){hymTick();return}const c=BG.ctx;while(BG.t<c.currentT
     [0,2,4,6].forEach((x,j)=>{if(Math.random()<.72)bgNote(h[1+(BG.i*3+j*2)%3]*2,t+x+.1,2.6,.16,'sine',.02)});BG.i++;BG.t+=8}}
 function bgOff(){if(!BG.ctx)return;clearInterval(BG.tm);BG.tm=0;const c=BG.ctx;BG.out.gain.cancelScheduledValues(c.currentTime);BG.out.gain.setTargetAtTime(0,c.currentTime,.5);setTimeout(()=>{if(!BG.tm&&BG.ctx)BG.ctx.suspend()},2500)}
 /* --- 글 다듬기·나누기 --- */
-function tclean(s){return s.replace(/([가-힣]{1,2})\s?(\d+):(\d+)(?:\s?[-–~]\s?(\d+))?/g,(m,b,c,v,w)=>BOOK[b]?`${BOOK[b]} ${c}${chU(b)} ${v}절${w?'에서 '+w+'절':''}`:m).replace(/(\d+):(\d+)(?:\s?[-–~]\s?(\d+))?/g,(m,c,v,w)=>`${c}장 ${v}절${w?'에서 '+w+'절':''}`)
-  .replace(/(\d+)\s?[–~]\s?(\d+)\s?(장|절|편|년|일)/g,'$1$3에서 $2$3').replace(/(\d)\s?[–~]\s?(?=\d)/g,'$1에서 ').replace(/["”‘’']/g,'').replace(/\s*(→|—|·)\s*/g,', ').replace(/([가-힣])\s*\((?=[가-힣\d])/g,'$1, ').replace(/[)\]](?=[가-힣])/g,'').replace(/B\.?C\.?\s?(\d+)/g,'기원전 $1').replace(/A\.?D\.?\s?(\d+)/g,'기원후 $1').replace(/[\p{Extended_Pictographic}\uFE0F\u200D‹›→←↑↓▶●■◆★☆✓✕|·•"“”‘’'()\[\]]/gu,' ').replace(/\s+/g,' ').replace(/\s+([.,!?])/g,'$1').replace(/,+/g,',').replace(/,([.!?:])/g,'$1').replace(/^[\s,]+/,'').trim()}
+/* 장·절·편 숫자를 한글로: 23장 → 이십삼장 */
+function tsino(n){n=+n;if(!n||n>9999)return String(n);const D=['','일','이','삼','사','오','육','칠','팔','구'];let o='';for(const [v,u] of [[1000,'천'],[100,'백'],[10,'십'],[1,'']]){const k=Math.floor(n/v)%10;if(k)o+=(k===1&&u?'':D[k])+u}return o}
+function tnum(s){return s.replace(/(\d),(?=\d{3}\s?(?:장|절|편))/g,'$1').replace(/\d+(?:,\s?\d+)*\s?(?:장(?!로(?!부터)|년|면|소|정|막)|절(?!기)|편(?!지))/g,m=>m.replace(/\d+/g,tsino).replace(/\s(?=[장절편]$)/,''))}
+function tclean(s){return tnum(s.replace(/(^|[^가-힣])([가-힣]{1,2})\s?(?=\d+(?:\s?[-–~]\s?\d+)?\s?[장편])/g,(m,p,b)=>BOOK[b]?p+BOOK[b]+' ':m).replace(/([가-힣]{1,2})\s?(\d+):(\d+)(?:\s?[-–~]\s?(\d+))?/g,(m,b,c,v,w)=>BOOK[b]?`${BOOK[b]} ${c}${chU(b)} ${v}절${w?'에서 '+w+'절':''}`:m).replace(/(\d+):(\d+)(?:\s?[-–~]\s?(\d+))?/g,(m,c,v,w)=>`${c}장 ${v}절${w?'에서 '+w+'절':''}`)
+  .replace(/(\d+)\s?[–~]\s?(\d+)\s?(장|절|편|년|일)/g,'$1$3에서 $2$3').replace(/(\d)\s?[–~]\s?(?=\d)/g,'$1에서 ').replace(/["”‘’']/g,'').replace(/\s*(→|—|·)\s*/g,', ').replace(/([가-힣])\s*\((?=[가-힣\d])/g,'$1, ').replace(/[)\]](?=[가-힣])/g,'').replace(/B\.?C\.?\s?(\d+)/g,'기원전 $1').replace(/A\.?D\.?\s?(\d+)/g,'기원후 $1').replace(/[\p{Extended_Pictographic}\uFE0F\u200D‹›→←↑↓▶●■◆★☆✓✕|·•"“”‘’'()\[\]]/gu,' ').replace(/\s+/g,' ').replace(/\s+([.,!?])/g,'$1').replace(/,+/g,',').replace(/,([.!?:])/g,'$1').replace(/^[\s,]+/,'').trim())}
 /* 문장을 자르지 않고 여러 문장을 한 번에 넘겨 말이 이어지게 함. 구글 온라인 음성은 15초쯤에서 끊기므로 짧게 나눔 */
 function tsplit(s){const v=tprofF().v,M=v&&/^google/i.test(v.name)?110:240,o=[];let b='';for(const x of s.match(/.+?[.!?。]+(?=\s|$)|.+$/g)||[]){const t=x.trim();if(!t)continue;if(b&&b.length+t.length+1>M){o.push(b);b=''}if(t.length>M){o.push(...tcut(t,M))}else b+=(b?' ':'')+t}if(b)o.push(b);return o}
 function tcut(s,M){const o=[];let r=s;while(r.length>M){let i=-1;for(const re of [/[,;:]\s/g,/(고|며|니|매|나|서|되|라|다)\s/g]){let m;re.lastIndex=0;while((m=re.exec(r))&&m.index<M-5)if(m.index>35)i=m.index+m[0].length;if(i>0)break}if(i<0)i=r.lastIndexOf(' ',M-5)+1||M-5;o.push(r.slice(0,i).trim());r=r.slice(i)}if(r.trim())o.push(r.trim());return o}
@@ -5399,7 +5402,7 @@ function ttStart(one){/* one: 그 부분만 */
   bgOn();ttBar();ttStep()}
 /* 성구 암송 한 구절만 되풀이해 읽음: 주소 → 말씀 → 주소. TT.rep 0 이면 그만 누를 때까지 */
 function ttAm(i,el){const x=(window.AM||[])[i];if(!x)return;if(!TN&&!TS){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return}
-  const same=TP&&TP.rep===i+1;ttStop();if(same)return;auStop();const r=tclean(x[2]).replace(/절,\s?(\d+)(?!\d|장|편)/g,'절, $1절'),k=['F',''],q=[{el,k,t:r},...tsplit(tclean(x[3])).map(t=>({el,k,t})),{el,k,t:r}];
+  const same=TP&&TP.rep===i+1;ttStop();if(same)return;auStop();const r=tnum(tclean(x[2]).replace(/절,\s?(\d+)(?!\d|장|편|절)/g,'절, $1절')),k=['F',''],q=[{el,k,t:r},...tsplit(tclean(x[3])).map(t=>({el,k,t})),{el,k,t:r}];
   TP={q,i:0,deep:0,her:true,rep:i+1,n:1,on:true,err:0};if(!tvoices().length&&TS)setTimeout(()=>{if(TP&&!tvoices().length)toast('기기에 한국어 음성이 없으면 소리가 나지 않을 수 있어요')},1500);
   if(TN)try{TN.keep(true)}catch(e){}else if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{BG.wl=l}).catch(()=>{});bgOn();ttBar();ttStep()}
 function ttMark(el){document.querySelectorAll('.tton').forEach(x=>x.classList.remove('tton'));if(!el)return;const dt=el.closest('details:not([open])');if(dt&&!el.closest('summary'))dt.open=true;el.classList.add('tton');
@@ -5530,7 +5533,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612282201'</script>
+<script>window.MANNA_VER='202612282213'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
