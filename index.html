@@ -5450,8 +5450,8 @@ function auDB(){return AU.db||(AU.db=new Promise((ok,no)=>{const r=indexedDB.ope
 const auStore=async m=>(await auDB()).transaction('a',m).objectStore('a');
 async function auKeys(){if(!AU.keys){try{AU.keys=new Set(await auReq((await auStore('readonly')).getAllKeys()))}catch(e){return new Set()}}return AU.keys}
 async function auPut(k,f){const db=await auDB();await new Promise((ok,no)=>{const t=db.transaction('a','readwrite');t.objectStore('a').put(f,k);t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error||new Error('abort'))})}
-/* 앱 설치 파일에 담긴 녹음: "창.17" → 주소. 웹사이트(github.io)에서는 audio 폴더에서 찾음. 용량 한도 때문에 욥기(18)부터는 저장소 maeil-manna-audio 에 둠 */
-function auPack(){return AU.pack||(AU.pack=(async()=>{const m=new Map();if(/^(appassets\.androidplatform\.net|localhost|[\w-]+\.github\.io)$/.test(location.hostname))try{const r=await fetch('audio/index.json');if(r.ok)for(const [b,[n,L]] of Object.entries(await r.json()))L.forEach(c=>m.set(b+'.'+c,`${n>17&&/github\.io$/.test(location.hostname)?'/maeil-manna-audio/':''}audio/${n}_${c}.mp3`))}catch(e){AU.pack=null}AU.map=m;return m})())}
+/* 앱 설치 파일에 담긴 녹음: "창.17" → 주소. 웹사이트(github.io)에서는 audio 폴더에서 찾음. 용량 한도 때문에 욥기(18)~사도행전(44)은 저장소 maeil-manna-audio 에 둠 */
+function auPack(){return AU.pack||(AU.pack=(async()=>{const m=new Map();if(/^(appassets\.androidplatform\.net|localhost|[\w-]+\.github\.io)$/.test(location.hostname))try{const r=await fetch('audio/index.json');if(r.ok)for(const [b,[n,L]] of Object.entries(await r.json()))L.forEach(c=>m.set(b+'.'+c,`${n>17&&n<45&&/github\.io$/.test(location.hostname)?'/maeil-manna-audio/':''}audio/${n}_${c}.mp3`))}catch(e){AU.pack=null}AU.map=m;return m})())}
 /* 웹사이트에서는 누르는 즉시 주소로 이어 받으며 재생함. 다 받은 뒤 재생하면 휴대폰 브라우저가 소리를 막는 일이 있음. 앱에서는 구간 받기가 되지 않아 통째로 읽음 */
 const auWeb=/(^localhost|\.github\.io)$/.test(location.hostname);
 const auHas=async k=>(await auKeys()).has(k)||(await auPack()).has(k);
@@ -5528,7 +5528,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612290040'</script>
+<script>window.MANNA_VER='202612290128'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
