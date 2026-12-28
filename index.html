@@ -5370,7 +5370,7 @@ function tcut(s,M){const o=[];let r=s;while(r.length>M){let i=-1;for(const re of
 /* --- 재생 --- */
 let TP=null;/* {q:[{el,k,t}],i,on,deep,tok} */
 const ttHost=()=>{const d=$('#gdlg');return d.open?d:document.body};
-const TSKIP='script,style,svg,nav,select,input,textarea,.pager,.rgrid,.rcsz,.rleg,.rbar,.rmw,.hlbar,.hlhint,.nmsheet,.bvid,.when,.src,.totopw,.ttbar,.ttfab,.rpick,.mkey,.toast,.gtabs,.ptabs,.tnav,.ib,.nav,header.top,.rtext sup,.qa-l,.qq,.qa-s';
+const TSKIP='script,style,svg,nav,select,input,textarea,.pager,.rgrid,.rcsz,.rleg,.rbar,.rmw,.hlbar,.hlhint,.nmsheet,.bvid,.when,.src,.totopw,.ttbar,.ttfab,.rpick,.mkey,.toast,.gtabs,.ptabs,.tnav,.ib,.nav,header.top,.rtext sup,.qaw';
 /* 이름 링크 뒤에 붙는 조사는 띄우지 않음 */
 const TJOSA=/^(을|를|은|는|이|가|의|에|와|과|으로|로|도|께|부터|까지|처럼|만|입니다|권|장|절)[가-힣]{0,2}(?=[\s,.!?·)]|$)|^[,.!?)]/;
 function ttBlocks(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),M=new Map();let n;
@@ -5386,7 +5386,7 @@ function ttHer(){const d=$('#gdlg');if(!d.open)return false;const g=$('#gBody'),
 const ttCore=()=>$('#gBody').querySelector('.rtext')?null:$('#gBody').querySelector('.ttcore');
 function ttQueueText(root,top){let bl=ttBlocks(root),s=0;const co=ttCore();if(co&&root.contains(co))bl=bl.filter(x=>x.el===co||co.compareDocumentPosition(x.el)&4);if(top!==null){s=bl.findIndex(x=>{const r=x.el.getClientRects()[0];return r&&r.bottom>top+4});if(s<0)s=0}
   const q=[],her=ttHer(),deep=!her&&root.querySelector('.jel')?1:0;bl.slice(s).forEach(x=>tsplit(x.t).forEach(t=>q.push({el:x.el,k:[her?'F':deep?'E':'N',''],t})));return {q,i:0,deep,her}}
-/* 기계 음성을 두지 않는 화면인지: 오늘 탭, 성경 탭, 장별 읽기 본문, 성경 파노라마. 장별 읽기에서도 질의응답은 따로 들을 수 있음 */
+/* 기계 음성을 두지 않는 화면인지: 오늘 탭, 성경 탭, 장별 읽기 본문, 성경 파노라마. 질의응답(.qaw)도 읽지 않음 */
 const ttPan=()=>[...document.querySelectorAll('#gBody .top2 h2,#gBody .top2 .kick')].some(x=>/파노라마/.test(x.textContent)),ttTab=()=>/^(#today|#bible)?$/.test(location.hash);
 const ttRead=()=>{const d=$('#gdlg');return d.open?!!d.querySelector('.rtext')||ttPan():ttTab()};
 function ttStart(one){/* one: 그 부분만 */
@@ -5426,15 +5426,14 @@ function ttBar(){let b=document.querySelector('.ttbar');const open=b&&!b.querySe
   <div class="ttc"><span class="ttw" aria-live="off"></span><button type="button" data-tt="prev" aria-label="앞으로">${tic('M18 6v12L9 12zM6 6h2v12H6z')}</button><button type="button" class="ttp" data-tt="pause" aria-label="${TP&&TP.on?'잠시 멈춤':'계속 듣기'}">${tic(TP&&TP.on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z')}</button><button type="button" data-tt="next" aria-label="다음">${tic('M6 6v12l9-6zM16 6h2v12h-2z')}</button><button type="button" data-tt="set" aria-label="듣기 설정">설정</button><button type="button" data-tt="stop" aria-label="그만 듣기">그만</button></div>`}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-tt],[data-tto]');if(!f)return;e.stopPropagation();const a=f.dataset.tt;
   if(f.dataset.tto){TT[f.dataset.tto]=+f.dataset.v;ttSave();if(/^(bgm|mus)$/.test(f.dataset.tto)){if(TP&&TP.on)bgOn()}else if(f.dataset.tto==='rep'){if(TP&&TP.rep)TP.n=1}else if(TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}ttBar();return}
-  if(a==='play'){if(TP)ttStop();else ttStart()}else if(a==='one')ttStart(f.closest('details'));else if(a==='am')ttAm(+f.dataset.i,f.closest('.ami')?f.closest('.ami').querySelector('p'):document.querySelector('#amTx'));else if(a==='qall')ttStart(f.closest('.qaw'));else if(a==='core'){$('#gdlg').scrollTop=0;ttStart()}else if(a==='pause')ttPause();else if(a==='next')ttJump(1);else if(a==='prev')ttJump(-1);else if(a==='stop')ttStop();else if(a==='set'){const s=document.querySelector('.ttset');s.hidden=!s.hidden}},true);
+  if(a==='play'){if(TP)ttStop();else ttStart()}else if(a==='one')ttStart(f.closest('details'));else if(a==='am')ttAm(+f.dataset.i,f.closest('.ami')?f.closest('.ami').querySelector('p'):document.querySelector('#amTx'));else if(a==='core'){$('#gdlg').scrollTop=0;ttStart()}else if(a==='pause')ttPause();else if(a==='next')ttJump(1);else if(a==='prev')ttJump(-1);else if(a==='stop')ttStop();else if(a==='set'){const s=document.querySelector('.ttset');s.hidden=!s.hidden}},true);
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ttv;if(!k)return;TT.v[k]=e.target.value;ttSave();if(TP&&TP.on){TP.tok++;tquiet();setTimeout(ttStep,60)}});
 {const d=$('#gdlg'),lab=`${tic('M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12')}<span>듣기</span>`;
   const w=d.querySelector('.totopw'),a=document.createElement('button');a.type='button';a.className='ttfab in';a.dataset.tt='play';a.innerHTML=lab;w.appendChild(a);
   const m=document.createElement('button');m.type='button';m.className='ttfab out';m.dataset.tt='play';m.innerHTML=lab;document.body.appendChild(m);
   d.addEventListener('close',ttStop);const go=(at,t)=>{const b=document.createElement('button');b.type='button';b.className='ttgo'+(at==='one'?' s':'');b.dataset.tt=at;b.innerHTML=lab.replace('>듣기<','>'+t+'<');return b};
-  d.addEventListener('toggle',e=>{const x=e.target;if(!ttPan()&&x.matches&&x.matches('details.dgl')&&x.open&&!x.querySelector('.ttgo'))x.querySelector('summary').after(go('one','이 과만 듣기'));if(x.matches&&x.matches('details.qa')&&x.open&&!x.querySelector('.ttgo'))x.querySelector('summary').after(go('one','이 답 듣기'))},true);
-  const deco=()=>{const g=$('#gBody');if(!g.querySelector('.rtext')&&g.querySelector('.rgrid')){const h=[...g.querySelectorAll('h3')].find(x=>x.textContent.trim()==='핵심');if(h&&!g.querySelector('.ttcore')){h.classList.add('ttcore');h.after(go('core','핵심부터 듣기'))}}
-    g.querySelectorAll('.qaw').forEach(w=>{if(!w.querySelector('[data-tt=qall]'))w.querySelector('h3').after(go('qall','질의응답 이어 듣기'))})};
+  d.addEventListener('toggle',e=>{const x=e.target;if(!ttPan()&&x.matches&&x.matches('details.dgl')&&x.open&&!x.querySelector('.ttgo'))x.querySelector('summary').after(go('one','이 과만 듣기'));},true);
+  const deco=()=>{const g=$('#gBody');if(!g.querySelector('.rtext')&&g.querySelector('.rgrid')){const h=[...g.querySelectorAll('h3')].find(x=>x.textContent.trim()==='핵심');if(h&&!g.querySelector('.ttcore')){h.classList.add('ttcore');h.after(go('core','핵심부터 듣기'))}}};
   const st=document.createElement('style');st.textContent='.gp .ttgo{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;border:0;border-radius:999px;background:#2F6F62;color:#fff;font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:8px 18px 8px 14px;margin:4px 0;cursor:pointer}.gp .ttgo.s{font-size:14px;margin:10px 16px 6px}.gp .ttgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gp .ttgo:focus-visible{outline:3px solid #E0B24A;outline-offset:2px}';document.head.appendChild(st);
   new MutationObserver(()=>{if(TP&&TP.rep&&d.open&&!d.contains(TP.q[0].el))ttStop();deco();a.style.display=d.querySelector('.rtext')||ttPan()?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
   const mv=()=>{m.style.display=ttTab()?'none':''};mv();addEventListener('hashchange',()=>{mv();if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
@@ -5531,7 +5530,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612282153'</script>
+<script>window.MANNA_VER='202612282158'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
