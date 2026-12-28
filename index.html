@@ -5317,7 +5317,7 @@ function tcast(){const V=tvoices(),m=V.filter(v=>tmale(v.name)),w=V.filter(v=>!t
 /* 역할(N 해설, E 결심문·웨슬리 질문의 더 중후한 낭독) → {목소리, 높낮이, 빠르기}. 둘 다 남성. 기준 녹음(창세기 17장: 약 110Hz, 1초 4~5글자)에 맞춰 낮게, 빠르기는 1.2.17에서 조금 올림. 남성 음성이 없는 기기에서는 있는 음성을 낮춰 읽음(윈도 Heami는 가장 낮춰도 약 150Hz) */
 const tfem=/sun-?hi|ji-?min|seo-?hyeon|soon-?bok|yu-?jin|yuna|heami|sora|-ism-|-kob-|smtf|google|female|여자|여성/i;
 /* 여자 나레이터(F): 하나님과 함께하는 하루·성경묵상방법·결심문·웨슬리 질문·인물별/주제별/교리별 성경연구. 남성 음성만 있는 기기에서는 높여 읽음 */
-function tprofF(){const C=tcast(),W=C.w,v=(TT.v.F&&C.by(TT.v.F))||W.find(x=>/natural|neural/i.test(x.name)&&tfem.test(x.name))||W.find(x=>tfem.test(x.name))||W[0]||C.V[0];return {v,p:v&&tmale(v.name)?1.45:1.02,r:.95}}
+function tprofF(){const C=tcast(),W=C.w,v=(TT.v.F&&C.by(TT.v.F))||W.find(x=>/natural|neural/i.test(x.name)&&tfem.test(x.name))||W.find(x=>tfem.test(x.name))||W[0]||C.V[0];return {v,p:v&&tmale(v.name)?1.45:1,r:.95}}
 function tprof(k){if(k[0]==='F')return tprofF();const C=tcast(),U=x=>TT.v[x]&&C.by(TT.v[x]),M=C.m,e=k[0]==='E',v=U(e?'E':'M')||(e?M[M.length-1]:M.find(x=>/natural|neural/i.test(x.name))||M[0])||C.V[0],man=v&&tmale(v.name);
   return {v,p:man?(e?.82:.92):v&&/heami/i.test(v.name)?0:e?.55:.62,r:e?.8:.83}}
 let tcb={},tseq=0,tkeep=[];
@@ -5363,8 +5363,10 @@ function bgTick(){if(BG.k){hymTick();return}const c=BG.ctx;while(BG.t<c.currentT
 function bgOff(){if(!BG.ctx)return;clearInterval(BG.tm);BG.tm=0;const c=BG.ctx;BG.out.gain.cancelScheduledValues(c.currentTime);BG.out.gain.setTargetAtTime(0,c.currentTime,.5);setTimeout(()=>{if(!BG.tm&&BG.ctx)BG.ctx.suspend()},2500)}
 /* --- 글 다듬기·나누기 --- */
 function tclean(s){return s.replace(/([가-힣]{1,2})\s?(\d+):(\d+)(?:\s?[-–~]\s?(\d+))?/g,(m,b,c,v,w)=>BOOK[b]?`${BOOK[b]} ${c}${chU(b)} ${v}절${w?'에서 '+w+'절':''}`:m).replace(/(\d+):(\d+)(?:\s?[-–~]\s?(\d+))?/g,(m,c,v,w)=>`${c}장 ${v}절${w?'에서 '+w+'절':''}`)
-  .replace(/[)\]](?=[가-힣])/g,'').replace(/B\.?C\.?\s?(\d+)/g,'기원전 $1').replace(/A\.?D\.?\s?(\d+)/g,'기원후 $1').replace(/[\p{Extended_Pictographic}\uFE0F\u200D‹›→←↑↓▶●■◆★☆✓✕|·•"“”‘’'()\[\]]/gu,' ').replace(/\s+/g,' ').trim()}
-function tsplit(s){const o=[];let r=s;while(r.length>110){let i=-1;for(const re of [/[.!?。]\s/g,/[,;:]\s/g,/(고|며|니|매|나|서|되|라|다)\s/g]){let m;re.lastIndex=0;while((m=re.exec(r))&&m.index<105)if(m.index>35)i=m.index+m[0].length;if(i>0)break}if(i<0)i=r.lastIndexOf(' ',105)+1||105;o.push(r.slice(0,i).trim());r=r.slice(i)}if(r.trim())o.push(r.trim());return o}
+  .replace(/(\d+)\s?[–~]\s?(\d+)\s?(장|절|편|년|일)/g,'$1$3에서 $2$3').replace(/(\d)\s?[–~]\s?(?=\d)/g,'$1에서 ').replace(/["”‘’']/g,'').replace(/\s*(→|—|·)\s*/g,', ').replace(/([가-힣])\s*\((?=[가-힣\d])/g,'$1, ').replace(/[)\]](?=[가-힣])/g,'').replace(/B\.?C\.?\s?(\d+)/g,'기원전 $1').replace(/A\.?D\.?\s?(\d+)/g,'기원후 $1').replace(/[\p{Extended_Pictographic}\uFE0F\u200D‹›→←↑↓▶●■◆★☆✓✕|·•"“”‘’'()\[\]]/gu,' ').replace(/\s+/g,' ').replace(/\s+([.,!?])/g,'$1').replace(/,+/g,',').replace(/,([.!?:])/g,'$1').replace(/^[\s,]+/,'').trim()}
+/* 문장을 자르지 않고 여러 문장을 한 번에 넘겨 말이 이어지게 함. 구글 온라인 음성은 15초쯤에서 끊기므로 짧게 나눔 */
+function tsplit(s){const v=tprofF().v,M=v&&/^google/i.test(v.name)?110:240,o=[];let b='';for(const x of s.match(/.+?[.!?。]+(?=\s|$)|.+$/g)||[]){const t=x.trim();if(!t)continue;if(b&&b.length+t.length+1>M){o.push(b);b=''}if(t.length>M){o.push(...tcut(t,M))}else b+=(b?' ':'')+t}if(b)o.push(b);return o}
+function tcut(s,M){const o=[];let r=s;while(r.length>M){let i=-1;for(const re of [/[,;:]\s/g,/(고|며|니|매|나|서|되|라|다)\s/g]){let m;re.lastIndex=0;while((m=re.exec(r))&&m.index<M-5)if(m.index>35)i=m.index+m[0].length;if(i>0)break}if(i<0)i=r.lastIndexOf(' ',M-5)+1||M-5;o.push(r.slice(0,i).trim());r=r.slice(i)}if(r.trim())o.push(r.trim());return o}
 /* --- 재생 --- */
 let TP=null;/* {q:[{el,k,t}],i,on,deep,tok} */
 const ttHost=()=>{const d=$('#gdlg');return d.open?d:document.body};
@@ -5409,7 +5411,7 @@ function ttStep(){const P=TP;if(!P||!P.on)return;
   const x=P.q[P.i];if(x.el&&!x.el.isConnected&&!P.rep){ttStop();return}
   if(!P.rep||!x.el.classList.contains('tton'))ttMark(x.el);const w=document.querySelector('.ttbar .ttw');if(w)w.textContent=P.rep?P.n+(TT.rep?'/'+TT.rep:'')+'번째':'읽는 중';
   const tok=P.tok=(P.tok||0)+1;
-  tsay(x.t,x.k,ev=>{if(TP!==P||P.tok!==tok||!P.on)return;if(ev==='error'){if(++P.err>2){ttStop();toast(TN?'휴대폰 설정의 "텍스트 음성 변환"에서 한국어 음성을 설치해 주세요':'음성을 재생하지 못했어요. 기기의 한국어 음성을 확인해 주세요');return}}else P.err=0;const nx=P.q[++P.i];/* 숨 고르기: 절·문단 사이는 길게, 이어지는 말은 짧게 */setTimeout(()=>{if(TP===P&&P.tok===tok&&P.on)ttStep()},!nx||nx.el!==x.el?650:/[.!?]$/.test(x.t)?400:180)})}
+  tsay(x.t,x.k,ev=>{if(TP!==P||P.tok!==tok||!P.on)return;if(ev==='error'){if(++P.err>2){ttStop();toast(TN?'휴대폰 설정의 "텍스트 음성 변환"에서 한국어 음성을 설치해 주세요':'음성을 재생하지 못했어요. 기기의 한국어 음성을 확인해 주세요');return}}else P.err=0;const nx=P.q[++P.i];/* 숨 고르기: 절·문단 사이는 길게, 이어지는 말은 짧게 */setTimeout(()=>{if(TP===P&&P.tok===tok&&P.on)ttStep()},!nx||nx.el!==x.el?320:/[.!?]$/.test(x.t)?90:0)})}
 function ttPause(){const P=TP;if(!P)return;P.on=!P.on;P.tok=(P.tok||0)+1;if(P.on){bgOn();ttStep()}else{tquiet();bgOff()}ttBar()}
 function ttJump(d){const P=TP;if(!P)return;let i=P.i;const e=P.q[i]&&P.q[i].el;if(d>0){while(i<P.q.length&&P.q[i].el===e)i++}else{while(i>0&&P.q[i].el===e)i--;const g=P.q[i].el;while(i>0&&P.q[i-1].el===g)i--}
   P.i=Math.min(i,P.q.length-1);P.tok=(P.tok||0)+1;tquiet();P.on=true;bgOn();ttBar();setTimeout(ttStep,60)}
@@ -5529,7 +5531,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612282150'</script>
+<script>window.MANNA_VER='202612282153'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
