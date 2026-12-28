@@ -3974,7 +3974,7 @@ const EV=[
  ['2027-10-03','','개천절','hol'],['2027-10-04','','대체휴일','hol'],['2027-10-08','','한로','term'],['2027-10-09','','한글날','hol'],['2027-10-11','','대체휴일','hol'],
  ['2027-10-24','','상강','term'],['2027-10-25','2027-10-31','대전도 집회','rev',RV+' · 최호영 목사 (대전)'],['2027-10-31','','전국 청년임원수련회','camp'],
  ['2027-11-08','','입동','term'],['2027-11-11','2027-11-13','5차 전도인수련회','camp'],['2027-11-22','','소설','term'],
- ['2027-11-29','2027-12-05','대전도 집회','rev',RV+' · 이경수 목사'],
+ ['2027-11-29','2027-12-05','대전도 집회','rev',RV+' · 이경수 목사 (광주수완)'],
  ['2027-12-07','','대설','term'],['2027-12-11','2027-12-12','2028 농인·시각·외국어 선교부 동계수련회','camp'],['2027-12-22','','동지','term'],
  ['2027-12-25','','성탄절','hol'],['2027-12-27','','대체휴일','hol'],['2027-12-31','2028-01-02','2028 성인 동계수련회','camp']
 ];
@@ -5452,6 +5452,18 @@ async function auKeys(){if(!AU.keys){try{AU.keys=new Set(await auReq((await auSt
 async function auPut(k,f){const db=await auDB();await new Promise((ok,no)=>{const t=db.transaction('a','readwrite');t.objectStore('a').put(f,k);t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error||new Error('abort'))})}
 /* 앱 설치 파일에 담긴 녹음: "창.17" → 주소. 웹사이트(github.io)에서는 audio 폴더에서 찾음. 용량 한도 때문에 욥기(18)~사도행전(44)은 저장소 maeil-manna-audio 에 둠 */
 function auPack(){return AU.pack||(AU.pack=(async()=>{const m=new Map();if(/^(appassets\.androidplatform\.net|localhost|[\w-]+\.github\.io)$/.test(location.hostname))try{const r=await fetch('audio/index.json');if(r.ok)for(const [b,[n,L]] of Object.entries(await r.json()))L.forEach(c=>m.set(b+'.'+c,`${n>17&&n<45&&/github\.io$/.test(location.hostname)?'/maeil-manna-audio/':''}audio/${n}_${c}.mp3`))}catch(e){AU.pack=null}AU.map=m;return m})())}
+/* 듣는 구절을 표시하고 위로 올려 줌. audio/times.json: {"창":[["213 36 …",전체],…]} 처음 절은 시작 시각, 다음부터는 앞 절과의 차이(1/10초) */
+function auTimes(){return AU.tm||(AU.tm=fetch('audio/times.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>AU.tj=j).catch(()=>{AU.tm=null}))}
+function auVs(k){if(AU.vk===k)return AU.vt;const [b,c]=k.split('.'),x=AU.tj&&AU.tj[b]&&AU.tj[b][c-1];if(!AU.tj)return null;AU.vk=k;AU.vt=null;if(x){let t=0;AU.vt={t:x[0].split(' ').map(n=>(t+=+n)/10),d:x[1]/10}}return AU.vt}
+function auFollow(){const a=AU.el,d=$('#gdlg'),k=AU.cur,on=k&&auHere()===k,V=on&&auVs(k);let n=0;
+  /* 길이가 다른 녹음(다른 곳에서 받은 파일)은 시각이 맞지 않으므로 따라가지 않음 */
+  if(V&&isFinite(a.duration)&&Math.abs(a.duration-V.d)<4&&(a.currentTime>0||!a.paused)){const t=a.currentTime+.2;while(n<V.t.length&&V.t[n]<=t)n++}
+  const old=d.querySelector('.rtext p.now');if((old?+old.dataset.v:0)===n)return;if(old){old.classList.remove('now');old.removeAttribute('aria-current')}if(!n)return;
+  const p=d.querySelector(`.rtext p[data-v="${n}"]`);if(!p)return;p.classList.add('now');p.setAttribute('aria-current','true');
+  if(Date.now()<(AU.hold||0)||d.querySelector('.rtext p.sel'))return;
+  const R=d.getBoundingClientRect(),q=p.getBoundingClientRect(),fl=d.querySelector('.aufl'),H=(fl?fl.getBoundingClientRect().top:R.bottom)-R.top,y=Math.max(14,Math.min(H*.3,H-q.height-16));
+  const /* 글씨 크기(zoom)에 따라 화면 좌표와 스크롤 단위가 달라서 나눔 */z=R.height/d.offsetHeight||1,D0=(q.top-R.top-y)/z,s0=d.scrollTop,set=v=>d.scrollTo({top:v,behavior:'instant'}),far=Math.abs(D0)>H*1.5||matchMedia('(prefers-reduced-motion:reduce)').matches,id=AU.mv=(AU.mv||0)+1;
+  if(far){set(s0+D0);return}const t0=performance.now(),go=n=>{if(AU.mv!==id||Date.now()<(AU.hold||0)||!p.isConnected)return;const x=Math.min(1,Math.max(0,(n-t0)/650));set(s0+D0*(x<.5?2*x*x:1-(2-2*x)*(2-2*x)/2));if(x<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
 /* 웹사이트에서는 누르는 즉시 주소로 이어 받으며 재생함. 다 받은 뒤 재생하면 휴대폰 브라우저가 소리를 막는 일이 있음. 앱에서는 구간 받기가 되지 않아 통째로 읽음 */
 const auWeb=/(^localhost|\.github\.io)$/.test(location.hostname);
 const auHas=async k=>(await auKeys()).has(k)||(await auPack()).has(k);
@@ -5466,7 +5478,7 @@ function auEl(){if(AU.el)return AU.el;const a=AU.el=new Audio();a.preload='metad
 function auKeep(on){if(TN){try{TN.keep(on)}catch(e){}}else if(on){if(navigator.wakeLock&&!AU.wl)navigator.wakeLock.request('screen').then(l=>{if(AU.el&&!AU.el.paused)AU.wl=l;else l.release()}).catch(()=>{})}else if(AU.wl){AU.wl.release().catch(()=>{});AU.wl=null}}
 function auStop(){if(!AU.el||!AU.cur)return;AU.cur='';AU.el.pause();AU.el.removeAttribute('src');AU.el.load();if(AU.url)URL.revokeObjectURL(AU.url);AU.url='';auKeep(false);auFloat()}
 async function auPlay(k){const a=auEl();if(AU.cur===k){if(a.paused)a.play().catch(()=>{});else a.pause();return}
-  auStop();ttStop();const dp=auWeb&&AU.map&&!(AU.keys&&AU.keys.has(k))&&AU.map.get(k);
+  auStop();ttStop();AU.hold=0;auTimes().then(()=>{if(AU.cur===k)auFollow()});const dp=auWeb&&AU.map&&!(AU.keys&&AU.keys.has(k))&&AU.map.get(k);
   if(dp){AU.cur=k;a.src=dp;a.playbackRate=a.defaultPlaybackRate=AU.rate;auTick();a.play().catch(e=>{if(e.name==='NotAllowedError')toast('재생 버튼을 한 번 더 눌러 주세요')});return}
   let f;try{f=await auReq((await auStore('readonly')).get(k))}catch(e){}if(!f){const p=(await auPack()).get(k);if(p)try{const r=await fetch(p);if(r.ok)f=new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})}catch(e){}}
   if(!f){toast(navigator.onLine===false?'인터넷에 연결되어야 들을 수 있어요':'녹음 파일을 찾지 못했어요');return}if(auHere()!==k)return;
@@ -5481,7 +5493,7 @@ function auFloat(){const d=$('#gdlg'),k=AU.cur,on=k&&auHere()===k;let f=d.queryS
   const [b,c]=k.split('.');f.dataset.k=k;f.innerHTML=`<div class="aft"><b>${esc(BOOK[b])} ${c}${chU(b)}</b><span class="aut"></span><button type="button" data-au="stop" aria-label="그만 듣기">${tic('M6 6l12 12M18 6L6 18')}</button></div>
     <input class="aus" type="range" min="0" max="1" step="any" value="0" aria-label="재생 위치">
     <div class="afc"><button type="button" data-au="back" aria-label="5초 뒤로">‹ 5초</button><button type="button" class="aup" data-au="play"></button><button type="button" data-au="fwd" aria-label="5초 앞으로">5초 ›</button><button type="button" data-au="rate" aria-label="빠르기 바꾸기">${AU.rate}배</button></div>`}
-function auTick(){const a=AU.el;if(a)auKeep(!!AU.cur&&!a.paused);auFloat();document.querySelectorAll('.aubar,.aufl').forEach(b=>{if(!b.dataset.k)return;const on=AU.cur===b.dataset.k,p=b.querySelector('.aup');if(!p)return;
+function auTick(){const a=AU.el;if(a)auKeep(!!AU.cur&&!a.paused);auFloat();auFollow();document.querySelectorAll('.aubar,.aufl').forEach(b=>{if(!b.dataset.k)return;const on=AU.cur===b.dataset.k,p=b.querySelector('.aup');if(!p)return;
   const run=on&&!a.paused,d=on&&isFinite(a.duration)?a.duration:0,t=on?a.currentTime:0;
   if(p.dataset.r!==String(run)){p.dataset.r=run;p.innerHTML=tic(run?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');p.setAttribute('aria-label',run?'잠시 멈춤':'이 장 듣기')}
   const r=b.querySelector('.aus');r.max=d||1;if(!r.matches(':active'))r.value=t;r.disabled=!d;r.setAttribute('aria-valuetext',auT(t));b.querySelector('.aut').textContent=d?auT(t)+' / '+auT(d):on?'불러오는 중':'이 장 듣기'})}
@@ -5502,21 +5514,23 @@ async function auClear(){if(!confirm('이 기기에 담아 둔 녹음을 모두 
 async function auClr(){const b=document.querySelector('[data-au=clear]');if(b)b.hidden=!(await auKeys()).size}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-au]');if(!f)return;e.stopPropagation();const a=f.dataset.au,b=f.closest('.aubar,.aufl');
   if(a==='play')auPlay(b.dataset.k);else if(a==='rate'){AU.rate=AUR[(AUR.indexOf(AU.rate)+1)%AUR.length];if(AU.el)AU.el.playbackRate=AU.el.defaultPlaybackRate=AU.rate;auSave();document.querySelectorAll('[data-au=rate]').forEach(x=>x.textContent=AU.rate+'배')}
-  else if(a==='stop'){auStop();auTick()}else if(a==='back'||a==='fwd'){if(AU.el&&isFinite(AU.el.duration))AU.el.currentTime=Math.min(AU.el.duration,Math.max(0,AU.el.currentTime+(a==='fwd'?5:-5)))}
+  else if(a==='stop'){auStop();auTick()}else if(a==='back'||a==='fwd'){AU.hold=0;if(AU.el&&isFinite(AU.el.duration))AU.el.currentTime=Math.min(AU.el.duration,Math.max(0,AU.el.currentTime+(a==='fwd'?5:-5)))}
   else if(a==='clear')auClear()},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-auf]')){auAdd(t.files)}else if(t.matches('[data-aun]')){AU.next=t.checked?1:0;auSave()}});
-document.addEventListener('input',e=>{if(e.target.matches('.aus')&&AU.el&&AU.cur)AU.el.currentTime=+e.target.value});
+document.addEventListener('input',e=>{if(e.target.matches('.aus')&&AU.el&&AU.cur){AU.hold=0;AU.el.currentTime=+e.target.value}});
 /* 처음 녹음을 담는 곳: 설정 화면의 백업 위 */
 {const q=document.querySelector('[data-act="copy"]'),r=q&&q.closest('.row'),h=r&&r.previousElementSibling;if(h){const w=document.createElement('div');w.innerHTML='<h3>오디오성경</h3><p>갖고 계신 mp3를 이 기기에 담아 두면 성경 읽기에서 장마다 들을 수 있어요. 파일 이름은 <b>창세기 1장.mp3</b>처럼 되어 있어야 해요.</p>';
   const v=document.createElement('div');v.className='row';v.innerHTML=`<label class="btn ghost" style="position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:pointer">mp3 담기<input type="file" multiple accept="${TN?'*/*':'.mp3,.m4a,audio/*'}" data-auf aria-label="오디오성경 mp3 담기" style="position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:0"></label><button type="button" class="btn ghost" data-au="clear" hidden>담은 녹음 지우기</button>`;h.before(w,v);auClr()}}
 {const d=$('#gdlg'),bg=window.__ttsBg;window.__ttsBg=()=>{bg();if(AU.el)AU.el.pause()};
   d.addEventListener('close',auStop);
+  /* 손으로 화면을 옮기면 6초 동안은 따라 올리지 않음 */for(const e of ['touchmove','wheel'])d.addEventListener(e,x=>{if(!x.target.closest('.aufl,.aubar'))AU.hold=Date.now()+6000},{passive:true});
   new MutationObserver(()=>{const k=auHere();if(AU.cur&&AU.cur!==k)auStop();if(k&&!$('#gBody').querySelector('.aubar'))auBar();
     /* 녹음이 있는 책은 장 고르기 옆에 알려 줌 */const rg=!k&&$('#gBody').querySelector('.rgrid[data-rb]');if(rg)auPack().then(P=>{const s=rg.isConnected&&P.has(rg.dataset.rb+'.1')&&rg.parentElement.querySelector('h3 .kv');if(s)s.textContent='본문 · 오디오성경'})}).observe($('#gBody'),{childList:true});
   const s=document.createElement('style');s.textContent=`.gp .aubar{margin:12px 0 4px;padding:10px 12px;border-radius:16px;background:var(--soft);color:var(--ink,#2A2118);word-break:keep-all}
 .gp .aur{display:flex;align-items:center;gap:10px}.gp .aum{flex:1;min-width:0;display:grid;gap:2px}.gp .aut{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.gp .aus{width:100%;margin:0;height:24px;accent-color:#2F6F62}
 .gp .aubar button{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:0;color:inherit}.gp .aur>button{background:var(--line);border-radius:12px;min-width:52px;height:44px}.gp .aur>.aup{flex:none;width:48px;min-width:48px;height:48px;border-radius:50%;background:#2F6F62;color:#fff;display:grid;place-items:center}.gp .aup svg{width:24px;height:24px;fill:currentColor}
 .gp .aur2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;margin-top:4px;font-size:13.5px}.gp .aur2 label{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}.gp .aur2 input{width:18px;height:18px;accent-color:#2F6F62}
+.gp .rtext p.now{background:rgba(224,178,74,.24);box-shadow:inset 4px 0 0 #E0B24A}.gp .rtext p.now.sel{background:rgba(107,91,176,.16)}
 .gp .aubar :focus-visible{outline:3px solid #E0B24A;outline-offset:2px}
 .aufl{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 20px));box-sizing:border-box;z-index:40;background:#21352F;color:#F4F1E8;border-radius:20px;padding:10px 14px 12px;box-shadow:0 14px 40px rgba(0,0,0,.42);word-break:keep-all}
 .aufl .aft{display:flex;align-items:center;gap:10px}.aufl .aft b{font-size:16px}.aufl .aut{margin-left:auto;font-size:13.5px;font-variant-numeric:tabular-nums}.aufl .aus{display:block;width:100%;height:24px;margin:2px 0 4px;accent-color:#E0B24A}
@@ -5528,7 +5542,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612290128'</script>
+<script>window.MANNA_VER='202612290240'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
