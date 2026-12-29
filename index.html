@@ -5575,7 +5575,7 @@ function renderPraise(){const v=$('#v-praise');if(!v.firstElementChild){const to
   v.innerHTML=`<div class="prtop"><p>2026 · 찬양 16곡 · 약 ${tot}분</p><h2>광주교회 찬양의 밤</h2></div>
   <button type="button" class="prall" data-pr="all">처음부터 이어 듣기</button>
   <ol class="prl">${PRS.map((x,i)=>`<li><button type="button" data-pr="song" data-i="${i}"><span class="prn">${i===15?'앵콜':i+1}</span><b>${esc(x[0])}</b><span class="prt">${auT(x[1])}</span><span class="pri" aria-hidden="true"></span></button></li>`).join('')}</ol>
-  <p class="prsrc">찬양: 광주교회찬양대 · 허락을 받아 담았어요</p>`}prTick()}
+  <p class="prsrc">찬양: 광주교회찬양대</p>`}prTick()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;e.stopPropagation();const k=b.dataset.pr;
   if(k==='all'){if(PR.i===0){PR.el.currentTime=0;PR.el.play().catch(()=>{})}else prPlay(0)}else if(k==='song')prPlay(+b.dataset.i);else if(k==='play')prPlay(PR.i);else if(k==='prev')prPlay(PR.i-1);else if(k==='next')prPlay(PR.i+1);else if(k==='stop')prStop();else if(k==='rep'){PR.rep=PR.rep?0:1;prTick()}},true);
 document.addEventListener('input',e=>{if(e.target.matches('.prs')&&PR.i>=0)PR.el.currentTime=+e.target.value});
@@ -5597,7 +5597,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612290901'</script>
+<script>window.MANNA_VER='202612290912'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
