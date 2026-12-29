@@ -371,13 +371,13 @@ dialog::backdrop{background:rgba(16,12,30,.45);backdrop-filter:blur(3px)}
 .gp .when{display:flex;flex-wrap:wrap;gap:8px}
 .gp .src{font-size:12px;color:var(--sub)}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:0 10px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
-.nav .wrap{pointer-events:auto;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:7px 6px;border-radius:26px;
+.nav .wrap{pointer-events:auto;max-width:560px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding:7px 6px;border-radius:26px;
   background:linear-gradient(180deg,color-mix(in srgb,var(--card) 96%,transparent),color-mix(in srgb,var(--card) 86%,transparent));
   backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
   border:1px solid color-mix(in srgb,var(--line) 80%,transparent);
   box-shadow:0 18px 40px -18px rgba(40,30,80,.45),0 4px 12px -6px rgba(40,30,80,.18),inset 0 1px 0 rgba(255,255,255,.65)}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0 3px;min-height:56px;text-decoration:none;color:var(--sub);-webkit-tap-highlight-color:transparent}
-.nav .nt{display:grid;place-items:center;width:40px;height:34px;border-radius:13px;background:color-mix(in srgb,var(--n1) 10%,transparent);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,box-shadow .2s}
+.nav a[hidden]{display:none}.nav .nt{display:grid;place-items:center;width:min(40px,100%);height:34px;border-radius:13px;background:color-mix(in srgb,var(--n1) 10%,transparent);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,box-shadow .2s}
 .nav .nt .ico{width:21px;height:21px;stroke:color-mix(in srgb,var(--n1) 78%,var(--sub));stroke-width:2}
 .nav b{font-size:13.5px;font-weight:700;line-height:1;letter-spacing:-.02em}
 .nav a:hover .nt{background:color-mix(in srgb,var(--n1) 18%,transparent)}
@@ -1246,12 +1246,14 @@ body>.ttbar{bottom:calc(100px + env(safe-area-inset-bottom))}
   <button class="medcard jecard" data-act="je" style="background:#7A5A22;color:#fff"><div><b>조나단 에드워즈의 70가지 결심문</b><span>하나님의 영광을 위해 살기로 한 70가지&nbsp;다짐&nbsp;· 오늘의&nbsp;결심</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <button class="medcard jecard" data-act="jw" style="background:#2F6359;color:#fff"><div><b>존 웨슬리의 22가지 자기 성찰 질문</b><span>날마다 나를 돌아보는 22가지&nbsp;질문&nbsp;· 오늘의&nbsp;질문</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <button class="medcard pancard" data-act="pan" data-t="all"><div><b>성경 파노라마</b><span>한눈에 꿰뚫는 성경&nbsp;총정리&nbsp;· 시대순으로 보는 구약과&nbsp;신약 · 생생한 파노라마&nbsp;여행</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-  <button class="medcard prcard" data-pr="open" hidden><div><b>광주교회 찬양의 밤</b><span>2026년 찬양&nbsp;16곡&nbsp;· 이어&nbsp;듣기와 한&nbsp;곡&nbsp;반복</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <button class="medcard dgcard" data-act="dg" data-t="2"><div><b>인물별 · 주제별 · 교리별 성경연구</b><span>인물별&nbsp;52주&nbsp;· 주제별&nbsp;100과&nbsp;· 교리별&nbsp;52과</span></div><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <div class="seg seg2" role="tablist"><button role="tab" id="tOT" data-act="testa" data-s="0" aria-selected="true">구약 39권</button><button role="tab" id="tNT" data-act="testa" data-s="1" aria-selected="false">신약 27권</button></div>
   <p class="ghead">성경아카데미 내용을 권별로 한 쪽에 정리했어요. 책을 누르면 핵심을 볼 수 있어요.</p>
   <div class="bgrid" id="bGrid"></div>
 </section>
+
+<!-- 찬양 -->
+<section id="v-praise" class="view"></section>
 
 <!-- 노트 -->
 <section id="v-notes" class="view">
@@ -1281,6 +1283,7 @@ body>.ttbar{bottom:calc(100px + env(safe-area-inset-bottom))}
   <a href="#schedule" data-v="schedule" style="--n1:#1F9E86;--n2:#46C9A3"><span class="nt"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg></span><b>일정</b></a>
   <a href="#progress" data-v="progress" style="--n1:#E8742C;--n2:#F5A94A"><span class="nt"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>진도</b></a>
   <a href="#notes" data-v="notes" style="--n1:#C98A1A;--n2:#EDC14B"><span class="nt"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><b>노트</b></a>
+  <a href="#praise" data-v="praise" hidden style="--n1:#B0405E;--n2:#E58A5E"><span class="nt"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b>찬양</b></a>
 </div></nav>
 
 <dialog id="dlg"><div class="dlg">
@@ -5103,12 +5106,12 @@ $('#gdlg').addEventListener('click',e=>{if(e.target.id==='gdlg')e.target.close()
 
 /* 공통 */
 function renderHeader(){$('#streak').textContent=streaks().cur+'일'}
-const VIEWS=['today','month','schedule','progress','bible','notes'];
+const VIEWS=['today','month','schedule','progress','bible','notes','praise'];
 function show(){
   let v=location.hash.slice(1);if(!VIEWS.includes(v))v='today';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  ({today:renderToday,month:renderMonth,schedule:()=>{setMC(plan[sel].m);renderSchedule()},progress:()=>{setMC(plan[sel].m);renderProgress()},bible:renderBible,notes:()=>{setMC(plan[sel].m);renderNotes()}})[v]();
+  ({today:renderToday,month:renderMonth,schedule:()=>{setMC(plan[sel].m);renderSchedule()},progress:()=>{setMC(plan[sel].m);renderProgress()},bible:renderBible,notes:()=>{setMC(plan[sel].m);renderNotes()},praise:()=>renderPraise()})[v]();
   renderHeader();window.scrollTo(0,0);
 }
 /* 펜으로 쓰기: 묵상(m)·기도(p) 손글씨를 획 좌표로 저장 → S.d[날짜].hm / .hp = {h:높이, s:[{c:색,w:굵기,p:[x,y,x,y…]}]} (가로 1000 기준) */
@@ -5391,11 +5394,11 @@ const ttCore=()=>$('#gBody').querySelector('.rtext')?null:$('#gBody').querySelec
 function ttQueueText(root,top){let bl=ttBlocks(root),s=0;const co=ttCore();if(co&&root.contains(co))bl=bl.filter(x=>x.el===co||co.compareDocumentPosition(x.el)&4);if(top!==null){s=bl.findIndex(x=>{const r=x.el.getClientRects()[0];return r&&r.bottom>top+4});if(s<0)s=0}
   const q=[],her=ttHer(),deep=!her&&root.querySelector('.jel')?1:0;bl.slice(s).forEach(x=>tsplit(x.t).forEach(t=>q.push({el:x.el,k:[her?'F':deep?'E':'N',''],t})));return {q,i:0,deep,her}}
 /* 기계 음성을 두지 않는 화면인지: 오늘 탭, 성경 탭, 장별 읽기 본문, 성경 파노라마. 각 권 안내의 질의응답은 핵심부터 이어 읽을 때 함께 읽음(따로 듣는 단추는 두지 않음) */
-const ttPan=()=>[...document.querySelectorAll('#gBody .top2 h2,#gBody .top2 .kick')].some(x=>/파노라마/.test(x.textContent)),ttTab=()=>/^(#today|#bible|#schedule|#month|#progress|#notes)?$/.test(location.hash);
-const ttRead=()=>{const d=$('#gdlg');return d.open?!!d.querySelector('.rtext,.prl')||ttPan():ttTab()};
+const ttPan=()=>[...document.querySelectorAll('#gBody .top2 h2,#gBody .top2 .kick')].some(x=>/파노라마/.test(x.textContent)),ttTab=()=>/^(#today|#bible|#schedule|#month|#progress|#notes|#praise)?$/.test(location.hash);
+const ttRead=()=>{const d=$('#gdlg');return d.open?!!d.querySelector('.rtext')||ttPan():ttTab()};
 function ttStart(one){/* one: 그 부분만 */
   if(!TN&&!TS){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return}
-  const d=$('#gdlg');ttStop();if(!one&&ttRead())return;auStop();
+  const d=$('#gdlg');ttStop();if(!one&&ttRead())return;auStop();prOff();
   const root=one||(d.open?$('#gBody'):document.querySelector('main'));TP=ttQueueText(root,!one&&(d.open?d.scrollTop:scrollY)>60?(d.open?d.getBoundingClientRect().top:70):null);
   if(!TP.q.length){TP=null;toast('읽을 글이 없어요');return}
   TP.on=true;TP.err=0;if(!tvoices().length&&TS)setTimeout(()=>{if(TP&&!tvoices().length)toast('기기에 한국어 음성이 없으면 소리가 나지 않을 수 있어요')},1500);
@@ -5403,7 +5406,7 @@ function ttStart(one){/* one: 그 부분만 */
   bgOn();ttBar();ttStep()}
 /* 성구 암송 한 구절만 되풀이해 읽음: 주소 → 말씀 → 주소. TT.rep 0 이면 그만 누를 때까지 */
 function ttAm(i,el){const x=(window.AM||[])[i];if(!x)return;if(!TN&&!TS){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return}
-  const same=TP&&TP.rep===i+1;ttStop();if(same)return;auStop();const r=tnum(tclean(x[2]).replace(/절,\s?(\d+)(?!\d|장|편|절)/g,'절, $1절')),k=['F',''],q=[{el,k,t:r},...tsplit(tclean(x[3])).map(t=>({el,k,t})),{el,k,t:r}];
+  const same=TP&&TP.rep===i+1;ttStop();if(same)return;auStop();prOff();const r=tnum(tclean(x[2]).replace(/절,\s?(\d+)(?!\d|장|편|절)/g,'절, $1절')),k=['F',''],q=[{el,k,t:r},...tsplit(tclean(x[3])).map(t=>({el,k,t})),{el,k,t:r}];
   TP={q,i:0,deep:0,her:true,rep:i+1,n:1,on:true,err:0};if(!tvoices().length&&TS)setTimeout(()=>{if(TP&&!tvoices().length)toast('기기에 한국어 음성이 없으면 소리가 나지 않을 수 있어요')},1500);
   if(TN)try{TN.keep(true)}catch(e){}else if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{BG.wl=l}).catch(()=>{});bgOn();ttBar();ttStep()}
 function ttMark(el){document.querySelectorAll('.tton').forEach(x=>x.classList.remove('tton'));if(!el)return;const dt=el.closest('details:not([open])');if(dt&&!el.closest('summary'))dt.open=true;el.classList.add('tton');
@@ -5439,7 +5442,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.datase
   d.addEventListener('toggle',e=>{const x=e.target;if(!ttPan()&&x.matches&&x.matches('details.dgl')&&x.open&&!x.querySelector('.ttgo'))x.querySelector('summary').after(go('one','이 과만 듣기'));},true);
   const deco=()=>{const g=$('#gBody');if(!g.querySelector('.rtext')&&g.querySelector('.rgrid')){const h=[...g.querySelectorAll('h3')].find(x=>x.textContent.trim()==='핵심');if(h&&!g.querySelector('.ttcore')){h.classList.add('ttcore');h.after(go('core','핵심부터 듣기'))}}};
   const st=document.createElement('style');st.textContent='.gp .ttgo{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;border:0;border-radius:999px;background:#2F6F62;color:#fff;font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:8px 18px 8px 14px;margin:4px 0;cursor:pointer}.gp .ttgo.s{font-size:14px;margin:10px 16px 6px}.gp .ttgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gp .ttgo:focus-visible{outline:3px solid #E0B24A;outline-offset:2px}';document.head.appendChild(st);
-  new MutationObserver(()=>{if(TP&&TP.rep&&d.open&&!d.contains(TP.q[0].el))ttStop();deco();a.style.display=d.querySelector('.rtext,.prl')||ttPan()?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
+  new MutationObserver(()=>{if(TP&&TP.rep&&d.open&&!d.contains(TP.q[0].el))ttStop();deco();a.style.display=d.querySelector('.rtext')||ttPan()?'none':'';if(TP&&TP.q[TP.i]&&TP.q.some(x=>x.el&&!x.el.isConnected))ttStop()}).observe($('#gBody'),{childList:true});
   const mv=()=>{m.style.display=ttTab()?'none':''};mv();addEventListener('hashchange',()=>{mv();if(TP&&!$('#gdlg').open)ttStop()});addEventListener('pagehide',ttStop)}
 /* ===== 성경 읽기 녹음 듣기: 이용자가 직접 내려받은 mp3("창세기 1장.mp3")를 이 기기에 담아 두고 장별로 들음 =====
    허락받은 녹음은 앱 설치 파일(assets/www/audio)과 웹사이트(audio 폴더)에 담음. 목록은 index.json. 고친 뒤 build-tts.ps1 을 실행하면 tts.js 뒤에 이어 붙음 */
@@ -5481,7 +5484,7 @@ function auKeep(on){if(TN){try{TN.keep(on)}catch(e){}}else if(on){if(navigator.w
 function auWatch(a,u,ok,n=1){setTimeout(()=>{if(!ok()||a.readyState>0||navigator.onLine===false)return;const w=!a.paused;a.src=u+'?r='+Date.now();if(a===AU.el)a.playbackRate=a.defaultPlaybackRate=AU.rate;if(w)a.play().catch(()=>{});if(n<2)auWatch(a,u,ok,n+1)},5000)}
 function auStop(){if(!AU.el||!AU.cur)return;AU.cur='';AU.el.pause();AU.el.removeAttribute('src');AU.el.load();if(AU.url)URL.revokeObjectURL(AU.url);AU.url='';auKeep(false);auFloat()}
 async function auPlay(k){const a=auEl();if(AU.cur===k){if(a.paused)a.play().catch(()=>{});else a.pause();return}
-  auStop();ttStop();AU.hold=0;auTimes().then(()=>{if(AU.cur===k)auFollow()});const dp=auWeb&&AU.map&&!(AU.keys&&AU.keys.has(k))&&AU.map.get(k);
+  auStop();ttStop();prOff();AU.hold=0;auTimes().then(()=>{if(AU.cur===k)auFollow()});const dp=auWeb&&AU.map&&!(AU.keys&&AU.keys.has(k))&&AU.map.get(k);
   if(dp){AU.cur=k;a.src=dp;const w=AU.wn=(AU.wn||0)+1;auWatch(a,dp,()=>AU.wn===w&&AU.cur===k);a.playbackRate=a.defaultPlaybackRate=AU.rate;auTick();a.play().catch(e=>{if(e.name==='NotAllowedError')toast('재생 버튼을 한 번 더 눌러 주세요')});return}
   let f;try{f=await auReq((await auStore('readonly')).get(k))}catch(e){}if(!f){const p=(await auPack()).get(k);if(p)try{const r=await fetch(p);if(r.ok)f=new Blob([await r.arrayBuffer()],{type:'audio/mpeg'})}catch(e){}}
   if(!f){toast(navigator.onLine===false?'인터넷에 연결되어야 들을 수 있어요':'녹음 파일을 찾지 못했어요');return}if(auHere()!==k)return;
@@ -5557,40 +5560,44 @@ async function prPlay(i){const a=prEl();if(PR.i===i&&a.getAttribute('src')){if(a
   prTick();a.play().catch(e=>{if(e.name==='NotAllowedError')toast('재생 버튼을 한 번 더 눌러 주세요')});
   /* 휴대폰 잠금 화면에 곡 이름과 앞뒤 곡 단추를 보임 */
   if('mediaSession' in navigator&&window.MediaMetadata){const m=navigator.mediaSession;m.metadata=new MediaMetadata({title:PRS[i][0],artist:'광주교회찬양대',album:'2026 광주교회 찬양의 밤'});try{m.setActionHandler('previoustrack',i>0?()=>prPlay(i-1):null);m.setActionHandler('nexttrack',i<PRS.length-1?()=>prPlay(i+1):null)}catch(e){}}}
-function prTick(){const d=$('#gdlg'),a=PR.el,i=PR.i,run=i>=0&&a&&!a.paused;d.querySelectorAll('.prl button').forEach((b,k)=>{const on=k===i;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');const s=on&&run?'1':'0';if(b.dataset.r!==s){b.dataset.r=s;b.querySelector('.pri').innerHTML=tic(s==='1'?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z')}});
-  let f=d.querySelector('.prf');document.documentElement.classList.toggle('prplay',i>=0);if(i<0){if(f)f.remove();return}
-  if(!f){f=document.createElement('div');f.className='prf';f.setAttribute('role','group');f.setAttribute('aria-label','찬양 재생');f.innerHTML=`<div class="prh"><b></b><span></span><button type="button" data-pr="stop" aria-label="그만 듣기">${tic('M6 6l12 12M18 6L6 18')}</button></div><input class="prs" type="range" min="0" max="1" step="any" value="0" aria-label="재생 위치"><div class="prc"><button type="button" data-pr="prev">이전 곡</button><button type="button" class="prp" data-pr="play"></button><button type="button" data-pr="next">다음 곡</button><button type="button" data-pr="rep" aria-pressed="false">한 곡 반복</button></div>`;d.appendChild(f)}
-  const t=a.getAttribute('src')?a.currentTime:0,D=a.getAttribute('src')&&isFinite(a.duration)?a.duration:0,p=f.querySelector('.prp'),r=f.querySelector('.prs'),nm=prNo(i)+' · '+PRS[i][0],h=f.querySelector('b');if(h.textContent!==nm)h.textContent=nm;
-  f.querySelector('span').textContent=D?auT(t)+' / '+auT(D):'불러오는 중';r.max=D||1;r.disabled=!D;if(!r.matches(':active'))r.value=t;r.setAttribute('aria-valuetext',auT(t));
-  if(p.dataset.r!==String(run)){p.dataset.r=run;p.innerHTML=tic(run?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');p.setAttribute('aria-label',run?'잠시 멈춤':'재생')}
+function prOff(){if(PR.i>=0)prStop()}
+/* 재생 막대: 찬양 탭에서는 모두, 다른 탭에서는 곡 이름과 재생·그만 단추만 작게 보임 */
+function prTick(){const a=PR.el,i=PR.i,run=i>=0&&a&&!a.paused,R=document.documentElement;document.querySelectorAll('.prl button').forEach((b,k)=>{const on=k===i;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');const s=on&&run?'1':'0';if(b.dataset.r!==s){b.dataset.r=s;b.querySelector('.pri').innerHTML=tic(s==='1'?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z')}});
+  let f=document.querySelector('.prf');R.classList.toggle('prplay',i>=0);if(i<0){if(f)f.remove();return}
+  if(!f){f=document.createElement('div');f.className='prf';f.setAttribute('role','group');f.setAttribute('aria-label','찬양 재생');f.innerHTML=`<div class="prh"><button type="button" class="prp prm" data-pr="play"></button><b></b><span></span><button type="button" data-pr="stop" aria-label="그만 듣기">${tic('M6 6l12 12M18 6L6 18')}</button></div><input class="prs" type="range" min="0" max="1" step="any" value="0" aria-label="재생 위치"><div class="prc"><button type="button" data-pr="prev">이전 곡</button><button type="button" class="prp" data-pr="play"></button><button type="button" data-pr="next">다음 곡</button><button type="button" data-pr="rep" aria-pressed="false">한 곡 반복</button></div>`;document.body.appendChild(f)}
+  f.classList.toggle('mini',!$('#v-praise').classList.contains('on'));
+  const t=a.getAttribute('src')?a.currentTime:0,D=a.getAttribute('src')&&isFinite(a.duration)?a.duration:0,r=f.querySelector('.prs'),nm=prNo(i)+' · '+PRS[i][0],h=f.querySelector('b');if(h.textContent!==nm)h.textContent=nm;
+  f.querySelector('.prh span').textContent=D?auT(t)+' / '+auT(D):'불러오는 중';r.max=D||1;r.disabled=!D;if(!r.matches(':active'))r.value=t;r.setAttribute('aria-valuetext',auT(t));
+  f.querySelectorAll('.prp').forEach(p=>{if(p.dataset.r!==String(run)){p.dataset.r=run;p.innerHTML=tic(run?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');p.setAttribute('aria-label',run?'잠시 멈춤':'재생')}});
   f.querySelector('[data-pr=prev]').disabled=i===0;f.querySelector('[data-pr=next]').disabled=i===PRS.length-1;f.querySelector('[data-pr=rep]').setAttribute('aria-pressed',PR.rep?'true':'false')}
-function openPR(){gCur=null;$('#gdlg').dataset.rb='';const tot=Math.round(PRS.reduce((s,x)=>s+x[1],0)/60);
-  $('#gBody').innerHTML=`<div class="top2"><div><p class="kick">2026 · 찬양 16곡 · 약 ${tot}분</p><h2>광주교회 찬양의 밤</h2></div><button class="ib" data-act="gclose" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <button type="button" class="btn prall" data-pr="all">처음부터 이어 듣기</button>
+/* 하단 메뉴의 찬양 탭 */
+function renderPraise(){const v=$('#v-praise');if(!v.firstElementChild){const tot=Math.round(PRS.reduce((s,x)=>s+x[1],0)/60);
+  v.innerHTML=`<div class="prtop"><p>2026 · 찬양 16곡 · 약 ${tot}분</p><h2>광주교회 찬양의 밤</h2></div>
+  <button type="button" class="prall" data-pr="all">처음부터 이어 듣기</button>
   <ol class="prl">${PRS.map((x,i)=>`<li><button type="button" data-pr="song" data-i="${i}"><span class="prn">${i===15?'앵콜':i+1}</span><b>${esc(x[0])}</b><span class="prt">${auT(x[1])}</span><span class="pri" aria-hidden="true"></span></button></li>`).join('')}</ol>
-  <p class="src">찬양: 광주교회찬양대 · 허락을 받아 담았어요</p>`;const d=$('#gdlg');if(!d.open)d.showModal();d.scrollTop=0;prTick()}
+  <p class="prsrc">찬양: 광주교회찬양대 · 허락을 받아 담았어요</p>`}prTick()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;e.stopPropagation();const k=b.dataset.pr;
-  if(k==='open')openPR();else if(k==='all'){if(PR.i===0){PR.el.currentTime=0;PR.el.play().catch(()=>{})}else prPlay(0)}else if(k==='song')prPlay(+b.dataset.i);else if(k==='play')prPlay(PR.i);else if(k==='prev')prPlay(PR.i-1);else if(k==='next')prPlay(PR.i+1);else if(k==='stop')prStop();else if(k==='rep'){PR.rep=PR.rep?0:1;prTick()}},true);
+  if(k==='all'){if(PR.i===0){PR.el.currentTime=0;PR.el.play().catch(()=>{})}else prPlay(0)}else if(k==='song')prPlay(+b.dataset.i);else if(k==='play')prPlay(PR.i);else if(k==='prev')prPlay(PR.i-1);else if(k==='next')prPlay(PR.i+1);else if(k==='stop')prStop();else if(k==='rep'){PR.rep=PR.rep?0:1;prTick()}},true);
 document.addEventListener('input',e=>{if(e.target.matches('.prs')&&PR.i>=0)PR.el.currentTime=+e.target.value});
-/* 녹음이 없는 곳(클로드 화면 등)에서는 카드를 감춤 */
-if(/^(appassets\.androidplatform\.net|localhost|[\w-]+\.github\.io)$/.test(location.hostname))document.querySelectorAll('.prcard').forEach(x=>x.hidden=false);
-{const d=$('#gdlg');d.addEventListener('close',()=>{if(PR.i>=0)prStop()});new MutationObserver(()=>{if(PR.i>=0&&!d.querySelector('.prl'))prStop()}).observe($('#gBody'),{childList:true});
-  const s=document.createElement('style');s.textContent=`.medcard.prcard{background:linear-gradient(135deg,#6E2A4B 0%,#A8483F 60%,#C98A3A 100%);color:#fff;box-shadow:0 14px 28px -14px #6E2A4B}.medcard.prcard[hidden]{display:none}.medcard.prcard::before{background:linear-gradient(125deg,#3E1530 0%,transparent 55%,#8A5A1E 120%)}
-.gp .prall{background:#8A3548;color:#fff;border:0;font-weight:800;min-height:52px}
-.gp .prl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.gp .prl button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 14px;border:0;border-radius:16px;background:var(--soft);color:var(--ink,#2A2118);font:inherit;text-align:left;cursor:pointer}
-.gp .prn{flex:none;min-width:38px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--line);font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}.gp .prl b{flex:1;min-width:0;font-size:16.5px;font-weight:700;line-height:1.4;word-break:keep-all;text-wrap:balance}.gp .prt{flex:none;font-size:13px;opacity:.75;font-variant-numeric:tabular-nums}.gp .pri{flex:none;display:grid}.gp .pri svg{width:22px;height:22px;fill:currentColor}
-.gp .prl button.on{background:#8A3548;color:#fff}.gp .prl button.on .prn{background:rgba(255,255,255,.2)}.gp .prl button.on .prt{opacity:.95}
-.prf{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 20px));box-sizing:border-box;z-index:40;background:#3B1C2B;color:#F8EFE9;border-radius:20px;padding:10px 14px 12px;box-shadow:0 14px 40px rgba(0,0,0,.42);word-break:keep-all}
+/* 녹음이 없는 곳(클로드 화면 등)에서는 찬양 탭을 감춤 */
+if(/^(appassets\.androidplatform\.net|localhost|[\w-]+\.github\.io)$/.test(location.hostname))document.querySelector('.nav [data-v=praise]').hidden=false;
+addEventListener('hashchange',()=>{if(PR.i>=0)prTick()});
+{const s=document.createElement('style');s.textContent=`#v-praise .prtop{padding:22px 20px;border-radius:24px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,#6E2A4B 0%,#A8483F 65%,#B9742C 100%);word-break:keep-all}#v-praise .prtop p{margin:0 0 4px;font-size:14px;font-weight:700}#v-praise .prtop h2{margin:0;font-size:23px;font-weight:800;color:#fff}
+#v-praise .prall{display:block;width:100%;margin-bottom:12px;border-radius:16px;background:#8A3548;color:#fff;border:0;font:inherit;font-size:16.5px;font-weight:800;min-height:54px;cursor:pointer}#v-praise .prsrc{font-size:13px;color:var(--sub);margin:14px 4px}
+.prl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.prl button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.prn{flex:none;min-width:38px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--line);font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}.prl b{flex:1;min-width:0;font-size:16.5px;font-weight:700;line-height:1.4;word-break:keep-all;text-wrap:balance}.prt{flex:none;font-size:13px;opacity:.75;font-variant-numeric:tabular-nums}.pri{flex:none;display:grid}.pri svg{width:22px;height:22px;fill:currentColor}
+.prl button.on{background:#8A3548;border-color:#8A3548;color:#fff}.prl button.on .prn{background:rgba(255,255,255,.2)}.prl button.on .prt{opacity:.95}
+.prf{position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(540px,calc(100% - 20px));box-sizing:border-box;z-index:7;background:#3B1C2B;color:#F8EFE9;border-radius:20px;padding:10px 14px 12px;box-shadow:0 14px 40px rgba(0,0,0,.42);word-break:keep-all}
 .prf .prh{display:flex;align-items:center;gap:10px}.prf .prh b{flex:1;min-width:0;font-size:16px;line-height:1.35}.prf .prh span{flex:none;font-size:13.5px;font-variant-numeric:tabular-nums}.prf .prs{display:block;width:100%;height:24px;margin:2px 0 4px;accent-color:#E8B45A}
 .prf .prc{display:flex;align-items:center;justify-content:center;gap:8px}.prf button{font:inherit;font-size:14px;font-weight:800;white-space:nowrap;color:inherit;background:rgba(255,255,255,.13);border:0;border-radius:12px;height:44px;padding:0 11px;display:inline-grid;place-items:center;cursor:pointer}.prf button:disabled{opacity:.4;cursor:default}
-.prf .prh button{width:44px;padding:0;flex:none}.prf .prh svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.prf .prp{width:56px;height:48px;padding:0;background:#E8B45A;color:#2B1420}.prf .prp svg{width:24px;height:24px;fill:currentColor}.prf [aria-pressed=true]{background:#F8EFE9;color:#3B1C2B}
-.prf button:focus-visible,.prf .prs:focus-visible,.gp .prl button:focus-visible{outline:3px solid #E8B45A;outline-offset:2px}.prplay .gp{padding-bottom:180px}.prplay #gdlg .totop,.prplay .toast{bottom:190px}`;document.head.appendChild(s)}
-/*/TTS*/
+.prf .prh button{width:44px;padding:0;flex:none}.prf .prh svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.prf .prp{width:56px;height:48px;padding:0;background:#E8B45A;color:#2B1420}.prf .prp svg{width:24px;height:24px;fill:currentColor;stroke:none}.prf [aria-pressed=true]{background:#F8EFE9;color:#3B1C2B}
+.prf .prm{display:none}.prf.mini{padding:7px 10px}.prf.mini .prm{display:inline-grid;height:44px}.prf.mini .prs,.prf.mini .prc,.prf.mini .prh span{display:none}.prf.mini .prh b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prf button:focus-visible,.prf .prs:focus-visible,.prl button:focus-visible,#v-praise .prall:focus-visible{outline:3px solid #E8B45A;outline-offset:2px}.prplay main{padding-bottom:90px}.prplay:has(#v-praise.on) main{padding-bottom:180px}.prplay .toast{bottom:270px}`;document.head.appendChild(s)}/*/TTS*/
 addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612290300'</script>
+<script>window.MANNA_VER='202612290901'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
