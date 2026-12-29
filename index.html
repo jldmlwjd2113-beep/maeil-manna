@@ -5543,14 +5543,17 @@ document.addEventListener('input',e=>{if(e.target.matches('.aus')&&AU.el&&AU.cur
 .aufl .afc{display:flex;align-items:center;justify-content:center;gap:10px}.aufl button{font:inherit;font-size:14px;font-weight:800;color:inherit;background:rgba(255,255,255,.12);border:0;border-radius:12px;min-width:60px;height:44px;padding:0 10px;display:inline-grid;place-items:center;cursor:pointer}
 .aufl .aft button{min-width:44px;padding:0}.aufl .aft svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.aufl .aup{width:56px;min-width:56px;height:48px;background:#E0B24A;color:#21261F}.aufl .aup svg{width:24px;height:24px;fill:currentColor}.aufl button:focus-visible,.aufl .aus:focus-visible{outline:3px solid #E0B24A;outline-offset:2px}
 .auplay .gp{padding-bottom:170px}.auplay .gp .hlbar{bottom:158px}.auplay #gdlg .totop{bottom:190px}.auplay .toast{bottom:190px}`;document.head.appendChild(s)}
-/* ===== 광주교회 찬양의 밤: 허락받은 찬양 16곡을 차례로 듣기 =====
-   파일은 audio/ch_01.mp3 ~ ch_16.mp3. 웹사이트에서는 저장소 maeil-manna-audio, 앱에서는 설치 파일 안에 있음. 고친 뒤 build-tts.ps1 을 실행하면 aud.js 뒤에 이어 붙음 */
-const PRS=[['찬양 그의 영광을',246],['오 주님 알기 원하네',276],['겸손',346],['I need Thee every hour',293],['여호와의 유월절',344],['모든 걸음 되시네 / 주품에',285],['일어나 걸어라',376],['어린 아이처럼',281],['베드로의 기도',342],['GOD',381],['El Shaddai',302],['주를 봐요',212],['광야를 지나며',360],['일어나라',282],['하나님의 사랑은',307],['나는 주를 섬기는 것에 후회가 없습니다',262]];
-const PR={i:-1,el:null,rep:0,url:'',n:0};
-const prSrc=i=>(/github\.io$/.test(location.hostname)?'/maeil-manna-audio/':'')+'audio/ch_'+String(i+1).padStart(2,'0')+'.mp3';
-const prNo=i=>i+1+'번';
+/* ===== 광주교회 찬양의 밤: 허락받은 찬양을 연도별로 차례로 듣기 =====
+   파일은 2026년 audio/ch_01.mp3 ~ ch_16.mp3, 2025년 cg_01.mp3 ~ cg_15.mp3(06 없음). 웹사이트에서는 저장소 maeil-manna-audio, 앱에서는 설치 파일 안에 있음. 고친 뒤 build-tts.ps1 을 실행하면 aud.js 뒤에 이어 붙음 */
+const PRA={2026:[['찬양 그의 영광을',246],['오 주님 알기 원하네',276],['겸손',346],['I need Thee every hour',293],['여호와의 유월절',344],['모든 걸음 되시네 / 주품에',285],['일어나 걸어라',376],['어린 아이처럼',281],['베드로의 기도',342],['GOD',381],['El Shaddai',302],['주를 봐요',212],['광야를 지나며',360],['일어나라',282],['하나님의 사랑은',307],['나는 주를 섬기는 것에 후회가 없습니다',262]],
+  2025:[['주님의 영광을 선포하라',277],['나를 통하여',277],['광야를 지날 때',379],['오 기쁜 소식을 전하는 자여',208],['비 준비하시니',340],['생명의 복음을 전하여라 (The Evangelist)',227,7],['Forever',358],['When you believe',289],['Praise',227],['겸손의 왕',358],['우리를 향한 주님의 계획',243],['마지막 주자',242],['어리석지 않아요',324],['찬양의 심포니',307]]};
+const PRY=['2026','2025'],PRS=PRY.flatMap(y=>{let n=0;return PRA[y].map(x=>({t:x[0],s:x[1],y,n:n=x[2]||n+1}))});/* x[2]: 건너뛴 번호 뒤의 첫 곡 번호 */
+const PR={y:PRY[0],i:-1,el:null,rep:0,url:'',n:0};
+const prSrc=i=>(/github\.io$/.test(location.hostname)?'/maeil-manna-audio/':'')+'audio/'+(PRS[i].y==='2026'?'ch_':'cg_')+String(PRS[i].n).padStart(2,'0')+'.mp3';
+/* 같은 해 안에서 앞뒤 곡. 없으면 -1 */const prTo=(i,d)=>PRS[i+d]&&PRS[i+d].y===PRS[i].y?i+d:-1;
+const prNo=i=>PRS[i].n+'번';
 function prEl(){if(PR.el)return PR.el;const a=PR.el=new Audio();a.preload='metadata';['timeupdate','loadedmetadata','play','pause'].forEach(e=>a.addEventListener(e,prTick));
-  a.addEventListener('ended',()=>{if(PR.i<0)return;if(PR.rep){a.currentTime=0;a.play().catch(()=>{})}else if(PR.i<PRS.length-1)prPlay(PR.i+1);else prStop()});
+  a.addEventListener('ended',()=>{if(PR.i<0)return;if(PR.rep){a.currentTime=0;a.play().catch(()=>{})}else{const n=prTo(PR.i,1);if(n>=0)prPlay(n);else prStop()}});
   a.addEventListener('error',()=>{if(PR.i>=0&&a.getAttribute('src')){prStop();toast(navigator.onLine===false?'인터넷에 연결되어야 들을 수 있어요':'찬양을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요')}});return a}
 function prStop(){PR.n++;const a=PR.el;PR.i=-1;if(a){a.pause();a.removeAttribute('src');a.load()}if(PR.url)URL.revokeObjectURL(PR.url);PR.url='';
   if('mediaSession' in navigator){navigator.mediaSession.metadata=null;['previoustrack','nexttrack'].forEach(k=>{try{navigator.mediaSession.setActionHandler(k,null)}catch(e){}})}prTick()}
@@ -5559,25 +5562,26 @@ async function prPlay(i){const a=prEl();if(PR.i===i&&a.getAttribute('src')){if(a
   if(auWeb){a.src=prSrc(i);auWatch(a,prSrc(i),()=>PR.n===n)}else{/* 앱에서는 구간 받기가 되지 않아 통째로 읽음 */a.removeAttribute('src');prTick();let b;try{const r=await fetch(prSrc(i));if(r.ok)b=await r.arrayBuffer()}catch(e){}if(PR.n!==n)return;if(!b){prStop();toast('찬양 파일을 찾지 못했어요');return}a.src=PR.url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}
   prTick();a.play().catch(e=>{if(e.name==='NotAllowedError')toast('재생 버튼을 한 번 더 눌러 주세요')});
   /* 휴대폰 잠금 화면에 곡 이름과 앞뒤 곡 단추를 보임 */
-  if('mediaSession' in navigator&&window.MediaMetadata){const m=navigator.mediaSession;m.metadata=new MediaMetadata({title:PRS[i][0],artist:'광주교회찬양대',album:'2026 광주교회 찬양의 밤'});try{m.setActionHandler('previoustrack',i>0?()=>prPlay(i-1):null);m.setActionHandler('nexttrack',i<PRS.length-1?()=>prPlay(i+1):null)}catch(e){}}}
+  if('mediaSession' in navigator&&window.MediaMetadata){const m=navigator.mediaSession;m.metadata=new MediaMetadata({title:PRS[i].t,artist:'광주교회찬양대',album:PRS[i].y+' 광주교회 찬양의 밤'});try{m.setActionHandler('previoustrack',prTo(i,-1)>=0?()=>prPlay(i-1):null);m.setActionHandler('nexttrack',prTo(i,1)>=0?()=>prPlay(i+1):null)}catch(e){}}}
 function prOff(){if(PR.i>=0)prStop()}
 /* 재생 막대: 찬양 탭에서는 모두, 다른 탭에서는 곡 이름과 재생·그만 단추만 작게 보임 */
-function prTick(){const a=PR.el,i=PR.i,run=i>=0&&a&&!a.paused,R=document.documentElement;document.querySelectorAll('.prl button').forEach((b,k)=>{const on=k===i;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');const s=on&&run?'1':'0';if(b.dataset.r!==s){b.dataset.r=s;b.querySelector('.pri').innerHTML=tic(s==='1'?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z')}});
+function prTick(){const a=PR.el,i=PR.i,run=i>=0&&a&&!a.paused,R=document.documentElement;document.querySelectorAll('.prl button').forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');const s=on&&run?'1':'0';if(b.dataset.r!==s){b.dataset.r=s;b.querySelector('.pri').innerHTML=tic(s==='1'?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z')}});
   let f=document.querySelector('.prf');R.classList.toggle('prplay',i>=0);if(i<0){if(f)f.remove();return}
   if(!f){f=document.createElement('div');f.className='prf';f.setAttribute('role','group');f.setAttribute('aria-label','찬양 재생');f.innerHTML=`<div class="prh"><button type="button" class="prp prm" data-pr="play"></button><b></b><span></span><button type="button" data-pr="stop" aria-label="그만 듣기">${tic('M6 6l12 12M18 6L6 18')}</button></div><input class="prs" type="range" min="0" max="1" step="any" value="0" aria-label="재생 위치"><div class="prc"><button type="button" data-pr="prev">이전 곡</button><button type="button" class="prp" data-pr="play"></button><button type="button" data-pr="next">다음 곡</button><button type="button" data-pr="rep" aria-pressed="false">한 곡 반복</button></div>`;document.body.appendChild(f)}
   f.classList.toggle('mini',!$('#v-praise').classList.contains('on'));
-  const t=a.getAttribute('src')?a.currentTime:0,D=a.getAttribute('src')&&isFinite(a.duration)?a.duration:0,r=f.querySelector('.prs'),nm=prNo(i)+' · '+PRS[i][0],h=f.querySelector('b');if(h.textContent!==nm)h.textContent=nm;
+  const t=a.getAttribute('src')?a.currentTime:0,D=a.getAttribute('src')&&isFinite(a.duration)?a.duration:0,r=f.querySelector('.prs'),nm=prNo(i)+' · '+PRS[i].t,h=f.querySelector('b');if(h.textContent!==nm)h.textContent=nm;
   f.querySelector('.prh span').textContent=D?auT(t)+' / '+auT(D):'불러오는 중';r.max=D||1;r.disabled=!D;if(!r.matches(':active'))r.value=t;r.setAttribute('aria-valuetext',auT(t));
   f.querySelectorAll('.prp').forEach(p=>{if(p.dataset.r!==String(run)){p.dataset.r=run;p.innerHTML=tic(run?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');p.setAttribute('aria-label',run?'잠시 멈춤':'재생')}});
-  f.querySelector('[data-pr=prev]').disabled=i===0;f.querySelector('[data-pr=next]').disabled=i===PRS.length-1;f.querySelector('[data-pr=rep]').setAttribute('aria-pressed',PR.rep?'true':'false')}
+  f.querySelector('[data-pr=prev]').disabled=prTo(i,-1)<0;f.querySelector('[data-pr=next]').disabled=prTo(i,1)<0;f.querySelector('[data-pr=rep]').setAttribute('aria-pressed',PR.rep?'true':'false')}
 /* 하단 메뉴의 찬양 탭 */
-function renderPraise(){const v=$('#v-praise');if(!v.firstElementChild){const tot=Math.round(PRS.reduce((s,x)=>s+x[1],0)/60);
-  v.innerHTML=`<div class="prtop"><p>2026 · 찬양 16곡 · 약 ${tot}분</p><h2>광주교회 찬양의 밤</h2></div>
+function renderPraise(){const v=$('#v-praise');if(v.dataset.y!==PR.y){v.dataset.y=PR.y;const L=PRS.map((x,i)=>[x,i]).filter(([x])=>x.y===PR.y),tot=Math.round(L.reduce((s,[x])=>s+x.s,0)/60);
+  v.innerHTML=`<div class="seg seg2" role="tablist" aria-label="찬양의 밤 연도">${PRY.map(y=>`<button role="tab" type="button" data-pr="year" data-y="${y}" aria-selected="${y===PR.y}">${y}년</button>`).join('')}</div>
+  <div class="prtop"><p>${PR.y} · 찬양 ${L.length}곡 · 약 ${tot}분</p><h2>광주교회 찬양의 밤</h2></div>
   <button type="button" class="prall" data-pr="all">처음부터 이어 듣기</button>
-  <ol class="prl">${PRS.map((x,i)=>`<li><button type="button" data-pr="song" data-i="${i}"><span class="prn">${i+1}</span><b>${esc(x[0])}</b><span class="prt">${auT(x[1])}</span><span class="pri" aria-hidden="true"></span></button></li>`).join('')}</ol>
+  <ol class="prl">${L.map(([x,i])=>`<li><button type="button" data-pr="song" data-i="${i}"><span class="prn">${x.n}</span><b>${esc(x.t)}</b><span class="prt">${auT(x.s)}</span><span class="pri" aria-hidden="true"></span></button></li>`).join('')}</ol>
   <p class="prsrc">찬양: 광주교회찬양대</p>`}prTick()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;e.stopPropagation();const k=b.dataset.pr;
-  if(k==='all'){if(PR.i===0){PR.el.currentTime=0;PR.el.play().catch(()=>{})}else prPlay(0)}else if(k==='song')prPlay(+b.dataset.i);else if(k==='play')prPlay(PR.i);else if(k==='prev')prPlay(PR.i-1);else if(k==='next')prPlay(PR.i+1);else if(k==='stop')prStop();else if(k==='rep'){PR.rep=PR.rep?0:1;prTick()}},true);
+  if(k==='year'){PR.y=b.dataset.y;renderPraise();window.scrollTo(0,0);const t=document.querySelector('#v-praise [aria-selected=true]');if(t)t.focus({preventScroll:true})}else if(k==='all'){const f=PRS.findIndex(x=>x.y===PR.y);if(PR.i===f){PR.el.currentTime=0;PR.el.play().catch(()=>{})}else prPlay(f)}else if(k==='song')prPlay(+b.dataset.i);else if(k==='play')prPlay(PR.i);else if(k==='prev')prPlay(PR.i-1);else if(k==='next')prPlay(PR.i+1);else if(k==='stop')prStop();else if(k==='rep'){PR.rep=PR.rep?0:1;prTick()}},true);
 document.addEventListener('input',e=>{if(e.target.matches('.prs')&&PR.i>=0)PR.el.currentTime=+e.target.value});
 /* 녹음이 없는 곳(클로드 화면 등)에서는 찬양 탭을 감춤 */
 if(/^(appassets\.androidplatform\.net|localhost|[\w-]+\.github\.io)$/.test(location.hostname))document.querySelector('.nav [data-v=praise]').hidden=false;
@@ -5597,7 +5601,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612290913'</script>
+<script>window.MANNA_VER='202612290943'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
