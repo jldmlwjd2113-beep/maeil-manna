@@ -5544,12 +5544,12 @@ document.addEventListener('input',e=>{if(e.target.matches('.aus')&&AU.el&&AU.cur
 .aufl .aft button{min-width:44px;padding:0}.aufl .aft svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.aufl .aup{width:56px;min-width:56px;height:48px;background:#E0B24A;color:#21261F}.aufl .aup svg{width:24px;height:24px;fill:currentColor}.aufl button:focus-visible,.aufl .aus:focus-visible{outline:3px solid #E0B24A;outline-offset:2px}
 .auplay .gp{padding-bottom:170px}.auplay .gp .hlbar{bottom:158px}.auplay #gdlg .totop{bottom:190px}.auplay .toast{bottom:190px}`;document.head.appendChild(s)}
 /* ===== 광주교회 찬양의 밤: 허락받은 찬양을 연도별로 차례로 듣기 =====
-   파일은 2026년 audio/ch_01.mp3 ~ ch_16.mp3, 2025년 cg_01.mp3 ~ cg_15.mp3(06 없음). 웹사이트에서는 저장소 maeil-manna-audio, 앱에서는 설치 파일 안에 있음. 고친 뒤 build-tts.ps1 을 실행하면 aud.js 뒤에 이어 붙음 */
+   파일은 2026년 audio/ch_01.mp3 ~ ch_16.mp3, 2025년 cg_01.mp3 ~ cg_15.mp3(06은 원래 없는 곡이라 화면에서는 1~14번). 웹사이트에서는 저장소 maeil-manna-audio, 앱에서는 설치 파일 안에 있음. 고친 뒤 build-tts.ps1 을 실행하면 aud.js 뒤에 이어 붙음 */
 const PRA={2026:[['찬양 그의 영광을',246],['오 주님 알기 원하네',276],['겸손',346],['I need Thee every hour',293],['여호와의 유월절',344],['모든 걸음 되시네 / 주품에',285],['일어나 걸어라',376],['어린 아이처럼',281],['베드로의 기도',342],['GOD',381],['El Shaddai',302],['주를 봐요',212],['광야를 지나며',360],['일어나라',282],['하나님의 사랑은',307],['나는 주를 섬기는 것에 후회가 없습니다',262]],
   2025:[['주님의 영광을 선포하라',277],['나를 통하여',277],['광야를 지날 때',379],['오 기쁜 소식을 전하는 자여',208],['비 준비하시니',340],['생명의 복음을 전하여라 (The Evangelist)',227,7],['Forever',358],['When you believe',289],['Praise',227],['겸손의 왕',358],['우리를 향한 주님의 계획',243],['마지막 주자',242],['어리석지 않아요',324],['찬양의 심포니',307]]};
-const PRY=['2026','2025'],PRS=PRY.flatMap(y=>{let n=0;return PRA[y].map(x=>({t:x[0],s:x[1],y,n:n=x[2]||n+1}))});/* x[2]: 건너뛴 번호 뒤의 첫 곡 번호 */
+const PRY=['2026','2025'],PRS=PRY.flatMap(y=>{let f=0;return PRA[y].map((x,k)=>({t:x[0],s:x[1],y,n:k+1,f:f=x[2]||f+1}))});/* n: 화면에 보이는 번호, f: 파일 번호(x[2]: 건너뛴 번호 뒤의 첫 파일) */
 const PR={y:PRY[0],i:-1,el:null,rep:0,url:'',n:0};
-const prSrc=i=>(/github\.io$/.test(location.hostname)?'/maeil-manna-audio/':'')+'audio/'+(PRS[i].y==='2026'?'ch_':'cg_')+String(PRS[i].n).padStart(2,'0')+'.mp3';
+const prSrc=i=>(/github\.io$/.test(location.hostname)?'/maeil-manna-audio/':'')+'audio/'+(PRS[i].y==='2026'?'ch_':'cg_')+String(PRS[i].f).padStart(2,'0')+'.mp3';
 /* 같은 해 안에서 앞뒤 곡. 없으면 -1 */const prTo=(i,d)=>PRS[i+d]&&PRS[i+d].y===PRS[i].y?i+d:-1;
 const prNo=i=>PRS[i].n+'번';
 function prEl(){if(PR.el)return PR.el;const a=PR.el=new Audio();a.preload='metadata';['timeupdate','loadedmetadata','play','pause'].forEach(e=>a.addEventListener(e,prTick));
@@ -5601,7 +5601,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612290943'</script>
+<script>window.MANNA_VER='202612292334'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
