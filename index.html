@@ -5548,7 +5548,7 @@ document.addEventListener('input',e=>{if(e.target.matches('.aus')&&AU.el&&AU.cur
 const PRS=[['찬양 그의 영광을',246],['오 주님 알기 원하네',276],['겸손',346],['I need Thee every hour',293],['여호와의 유월절',344],['모든 걸음 되시네 / 주품에',285],['일어나 걸어라',376],['어린 아이처럼',281],['베드로의 기도',342],['GOD',381],['El Shaddai',302],['주를 봐요',212],['광야를 지나며',360],['일어나라',282],['하나님의 사랑은',307],['나는 주를 섬기는 것에 후회가 없습니다',262]];
 const PR={i:-1,el:null,rep:0,url:'',n:0};
 const prSrc=i=>(/github\.io$/.test(location.hostname)?'/maeil-manna-audio/':'')+'audio/ch_'+String(i+1).padStart(2,'0')+'.mp3';
-const prNo=i=>i===15?'앵콜':i+1+'번';
+const prNo=i=>i+1+'번';
 function prEl(){if(PR.el)return PR.el;const a=PR.el=new Audio();a.preload='metadata';['timeupdate','loadedmetadata','play','pause'].forEach(e=>a.addEventListener(e,prTick));
   a.addEventListener('ended',()=>{if(PR.i<0)return;if(PR.rep){a.currentTime=0;a.play().catch(()=>{})}else if(PR.i<PRS.length-1)prPlay(PR.i+1);else prStop()});
   a.addEventListener('error',()=>{if(PR.i>=0&&a.getAttribute('src')){prStop();toast(navigator.onLine===false?'인터넷에 연결되어야 들을 수 있어요':'찬양을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요')}});return a}
@@ -5574,7 +5574,7 @@ function prTick(){const a=PR.el,i=PR.i,run=i>=0&&a&&!a.paused,R=document.documen
 function renderPraise(){const v=$('#v-praise');if(!v.firstElementChild){const tot=Math.round(PRS.reduce((s,x)=>s+x[1],0)/60);
   v.innerHTML=`<div class="prtop"><p>2026 · 찬양 16곡 · 약 ${tot}분</p><h2>광주교회 찬양의 밤</h2></div>
   <button type="button" class="prall" data-pr="all">처음부터 이어 듣기</button>
-  <ol class="prl">${PRS.map((x,i)=>`<li><button type="button" data-pr="song" data-i="${i}"><span class="prn">${i===15?'앵콜':i+1}</span><b>${esc(x[0])}</b><span class="prt">${auT(x[1])}</span><span class="pri" aria-hidden="true"></span></button></li>`).join('')}</ol>
+  <ol class="prl">${PRS.map((x,i)=>`<li><button type="button" data-pr="song" data-i="${i}"><span class="prn">${i+1}</span><b>${esc(x[0])}</b><span class="prt">${auT(x[1])}</span><span class="pri" aria-hidden="true"></span></button></li>`).join('')}</ol>
   <p class="prsrc">찬양: 광주교회찬양대</p>`}prTick()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;e.stopPropagation();const k=b.dataset.pr;
   if(k==='all'){if(PR.i===0){PR.el.currentTime=0;PR.el.play().catch(()=>{})}else prPlay(0)}else if(k==='song')prPlay(+b.dataset.i);else if(k==='play')prPlay(PR.i);else if(k==='prev')prPlay(PR.i-1);else if(k==='next')prPlay(PR.i+1);else if(k==='stop')prStop();else if(k==='rep'){PR.rep=PR.rep?0:1;prTick()}},true);
@@ -5597,7 +5597,7 @@ addEventListener('hashchange',show);
 show();
 }
 </script>
-<script>window.MANNA_VER='202612290912'</script>
+<script>window.MANNA_VER='202612290913'</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* 웹사이트용 안내: ① 카카오톡 등 앱 안의 브라우저 → 크롬/사파리로 열기 ② 바탕화면(홈 화면)에 추가하는 방법 */
